@@ -1,4 +1,4 @@
-// System architecture of cyc-monorepo main (commit 5ce62d1, 25 Nov 2026).
+// System architecture of cyc-monorepo main (commit 6d0593c, 29 Nov 2026, after PR #36).
 // Render: dot -Tpdf tools/diagrams/system-architecture.dot -o figures/ch3-methodology/system-architecture.pdf
 digraph ARCH {
   graph [rankdir=TB, nodesep=0.35, ranksep=0.5, fontname="TH Sarabun New", fontsize=20, newrank=true];
@@ -11,13 +11,14 @@ digraph ARCH {
     stake [label="Client, Developer, PM\nมุมมองและรายงาน"];
   }
   fe [label=<<b>Frontend</b> (Next.js 16, React 19)<br/>App Router: (auth), (dashboard), (legal)<br/>shadcn/ui, Tailwind CSS<br/>แสดงตัวอย่าง UI ใน iframe แบบ sandbox>];
-  be [label=<<b>Backend API</b> (NestJS 11)<br/>JWT guard, permission guard, rate limit, security header<br/>module: auth, access, users, workspaces, projects, design, rounds,<br/>generation, ai, testing, iteration, stakeholders, audit, health<br/>ร่าง prompt แบบ stream และส่งต่อความคืบหน้าของงานผ่าน SSE>];
+  be [label=<<b>Backend API</b> (NestJS 11)<br/>JWT guard, permission guard, rate limit, security header<br/>module: auth, access, users, workspaces, projects, design, rounds,<br/>generation, ai, testing, iteration, stakeholders, audit, health<br/>ส่งต่อความคืบหน้าของงานไปยังหน้าจอผ่าน SSE>];
   google [label="Google OAuth 2.0", style="rounded,dashed"];
   redis [label="Redis 7\nคิว BullMQ, queue event,\ncache ของ response", shape=cylinder, style=""];
-  pg [label="PostgreSQL 17\n(Prisma 7, 34 ตาราง)", shape=cylinder, style=""];
+  pg [label="PostgreSQL 17\n(Prisma 7, 35 ตาราง)", shape=cylinder, style=""];
   subgraph cluster_worker { label="AI Job Processor (BullMQ worker)"; style="rounded"; color="#888888";
+    draft [label="คิว prompt-draft\nร่าง structured prompt"];
     gen [label="คิว design-generation\nสร้าง UI variant, ตรวจและแก้,\nสังเคราะห์ persona"];
-    task [label="คิว ai-task\nร่าง user story,\nวิเคราะห์ข้อเสนอแนะ"];
+    task [label="คิว ai-tasks\nร่าง user story,\nวิเคราะห์ข้อเสนอแนะ"];
   }
   gateway [label="CPE AI Gateway (เข้าถึงผ่าน VPN)\nmuse-glimmer-30b, qwen3.8-27b", style="rounded,dashed"];
 
@@ -26,9 +27,8 @@ digraph ARCH {
   be -> google [style=dashed, label=" OAuth"];
   be -> redis [label=" เพิ่มงาน"];
   be -> pg;
-  redis -> {gen task} [label=" ดึงงาน / ส่งความคืบหน้า", dir=both];
-  {gen task} -> pg [constraint=false];
-  {gen task} -> gateway;
-  be -> gateway [style=dashed, label=" ร่าง prompt", constraint=false];
+  redis -> {draft gen task} [label=" ดึงงาน / ส่งความคืบหน้า", dir=both];
+  {draft gen task} -> pg [constraint=false];
+  {draft gen task} -> gateway;
   {rank=same; google; redis; pg}
 }

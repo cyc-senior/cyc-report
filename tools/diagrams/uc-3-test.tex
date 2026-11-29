@@ -1,0 +1,31 @@
+% Use case (UML): testing session and feedback analysis (hi-fi v2 screens 19-24, 5B, 28-36).
+\documentclass[border=6pt]{standalone}
+\input{uc-common}
+\begin{document}
+\begin{tikzpicture}
+  \node[uc] (setup) at (0,0) {Set up test: tasks,\\comparison point,\\questions, max rounds};
+  \node[uc] (open) at (4.3,0) {Open session and\\share tester codes};
+  \node[uc] (mon) at (0,-1.4) {Monitor testers and\\comment trends};
+  \node[uc] (step) at (4.3,-1.4) {Give direction when\\trend is unusual};
+  \node[uc] (themes) at (0,-2.7) {Review feedback themes\\(retag, merge, split,\\not fixing + reason)};
+  \node[uc] (cmp) at (0,-4.0) {Compare final UIs\\and approve};
+  \node[uc] (pers) at (0,-5.2) {Generate Persona\\Artifact};
+  \node[uc] (join) at (0,-6.7) {Join session with code\\(name and email)};
+  \node[uc] (cons) at (4.3,-6.8) {Give PDPA consent};
+  \node[uc] (task) at (0,-7.9) {Do task on\\Design 1 and 2};
+  \node[uc] (ans) at (0,-9.1) {Answer questions\\in chat};
+  \node[uc] (pin) at (4.3,-10.0) {Pin comment or\\comment on page};
+  \node[uc] (next) at (0,-10.4) {Test next round made\\from own feedback};
+  \node[sys, fit=(setup)(open)(next), label={[font=\fontsize{10}{12}\selectfont\bfseries]above:CYC Platform: Testing session and feedback analysis}] (box) {};
+  \actor{des}{-4.2,-2.4}{Designer}
+  \actor{tes}{-4.2,-8.4}{Usability Tester\\(no account)}
+  \actor{ai}{8.6,-7.5}{AI\\(CPE AI Gateway)}
+  \foreach \n in {setup,mon,themes,cmp,pers} \draw[assoc] (des-r) -- (\n.west);
+  \foreach \n in {join,task,ans,next} \draw[assoc] (tes-r) -- (\n.west);
+  \foreach \n in {themes,pers,next} \draw[assoc] (\n.east) -- (ai-l);
+  \draw[dep] (setup) -- (open) node[deplabel] {«include»};
+  \draw[dep] (step) -- (mon) node[deplabel] {«extend»};
+  \draw[dep] (join) -- (cons) node[deplabel] {«include»};
+  \draw[dep] (pin) -- (ans) node[deplabel] {«extend»};
+\end{tikzpicture}
+\end{document}

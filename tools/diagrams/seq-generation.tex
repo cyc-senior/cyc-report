@@ -1,5 +1,5 @@
 % Sequence: structured prompt drafting and A/B generation
-% Source of truth: cyc-monorepo apps/backend/src/modules/rounds, apps/backend/src/modules/generation
+% Source of truth: cyc-monorepo main 6d0593c, apps/backend/src/modules/rounds, apps/backend/src/modules/generation
 % Build: cd tools/diagrams && xelatex seq-generation.tex && mv seq-generation.pdf ../../figures/ch3-methodology/
 \documentclass[border=4pt]{standalone}
 \input{seq-common}
@@ -13,11 +13,17 @@
   \newinst[1.9]{gateway}{CPE AI Gateway}
   \newinst[1.0]{database}{PostgreSQL}
   \msg{designer}{เปิดหน้า Review prompt}{front}
+  \msg{front}{POST draft-prompt}{back}
+  \msg{back}{เพิ่มงานเข้าคิว prompt-draft}{queue}
   \msg{front}{SSE draft-prompt/events}{back}
-  \msg{back}{อ่าน user story, design intent, persona}{database}
-  \msg{back}{ขอ structured prompt (qwen3.8-27b)}{gateway}
-  \reply{gateway}{ความคิดและผลลัพธ์แบบ streaming}{back}
-  \reply{back}{สถานะและ prompt ที่ร่างแล้ว}{front}
+  \msg{queue}{ส่งงานให้ worker}{worker}
+  \msg{worker}{อ่าน user story, design intent, persona}{database}
+  \msg{worker}{ขอ structured prompt (qwen3.8-27b)}{gateway}
+  \reply{gateway}{ความคิดและผลลัพธ์แบบ streaming}{worker}
+  \msg{worker}{บันทึก prompt ที่ร่างแล้ว}{database}
+  \reply{worker}{ความคิดและจำนวน token}{queue}
+  \reply{queue}{queue events}{back}
+  \reply{back}{ความคืบหน้าและ prompt ที่ร่างแล้ว}{front}
   \msg{designer}{ตรวจ แก้ไข และ Approve \& generate}{front}
   \msg{front}{POST rounds, POST generation-jobs}{back}
   \msg{back}{DesignRound, GenerationJob (QUEUED)}{database}

@@ -60,7 +60,7 @@
   \label{fig:seq-auth}
 \end{figure}
 \thaijustify{
-  รูปที่~\ref{fig:seq-generation} แสดงการร่าง prompt และการสร้าง UI variant เมื่อนักออกแบบเปิดหน้าตรวจ prompt backend อ่าน user story, design intent และ persona แล้วให้โมเดลร่าง structured prompt โดยส่งผลลัพธ์กลับมาแบบ real-time ผ่าน SSE เมื่อนักออกแบบอนุมัติ backend สร้างรอบการออกแบบและงานสร้าง UI แล้วส่งงานเข้าคิว BullMQ ทันที โดยไม่รอให้งานเสร็จ AI Job Processor รับงานจากคิวไปสร้าง UI ทีละ variant พร้อมตรวจและให้โมเดลแก้ไข ส่วนความคืบหน้าของแต่ละขั้นส่งผ่าน Redis กลับมาที่ backend และต่อไปยังหน้าจอผ่าน SSE
+  รูปที่~\ref{fig:seq-generation} แสดงการร่าง prompt และการสร้าง UI variant เมื่อนักออกแบบเปิดหน้าตรวจ prompt backend เพิ่มงานร่าง structured prompt เข้าคิว BullMQ แล้ว AI Job Processor อ่าน user story, design intent และ persona และให้โมเดลร่าง prompt โดยส่งความคิดของโมเดลและจำนวน token กลับมาแบบ real-time ผ่าน SSE หากนักออกแบบปิดหรือโหลดหน้าใหม่ งานร่างยังทำต่อ และหน้าจอกลับมาเชื่อมต่อกับงานเดิมได้ เมื่อนักออกแบบอนุมัติ backend สร้างรอบการออกแบบและงานสร้าง UI แล้วส่งงานเข้าคิว BullMQ ทันที โดยไม่รอให้งานเสร็จ AI Job Processor รับงานจากคิวไปสร้าง UI ทีละ variant พร้อมตรวจและให้โมเดลแก้ไข ส่วนความคืบหน้าของแต่ละขั้นส่งผ่าน Redis กลับมาที่ backend และต่อไปยังหน้าจอผ่าน SSE
 }
 \begin{figure}[H]
   \centering
@@ -71,13 +71,13 @@
 
 \subsection{ER Diagram}\label{sec:er-diagram}
 \thaijustify{
-  ฐานข้อมูลของแพลตฟอร์มใช้ PostgreSQL และกำหนดโครงสร้างผ่าน Prisma schema ประกอบด้วย 34 ตารางและ 25 ชนิดข้อมูลแบบ enum เพื่อให้อ่านง่าย จึงแบ่ง ER diagram ออกเป็นสี่กลุ่มตามส่วนของระบบ (รูปที่~\ref{fig:er-workspace-project} ถึง~\ref{fig:er-analysis-report}) ในแต่ละตารางแสดง primary key (PK), foreign key (FK) และคอลัมน์หลักบางส่วน ส่วนตารางสีเทาเป็นตารางจากกลุ่มอื่นที่แสดงไว้เพื่อให้เห็นความสัมพันธ์
+  ฐานข้อมูลของแพลตฟอร์มใช้ PostgreSQL และกำหนดโครงสร้างผ่าน Prisma schema ประกอบด้วย 35 ตารางและ 26 ชนิดข้อมูลแบบ enum เพื่อให้อ่านง่าย จึงแบ่ง ER diagram ออกเป็นสี่กลุ่มตามส่วนของระบบ (รูปที่~\ref{fig:er-workspace-project} ถึง~\ref{fig:er-analysis-report}) ในแต่ละตารางแสดง primary key (PK), foreign key (FK) และคอลัมน์หลักบางส่วน ส่วนตารางสีเทาเป็นตารางจากกลุ่มอื่นที่แสดงไว้เพื่อให้เห็นความสัมพันธ์
 }
 \thaijustify{
   รูปที่~\ref{fig:er-workspace-project} แสดงตารางส่วนผู้ใช้ workspace และโปรเจกต์ โดยผู้ใช้ (User) เข้าสู่ระบบผ่านบัญชีภายนอก (Account) และได้รับ refresh token ที่เก็บเป็นค่า hash แยกตามกลุ่มของการเข้าสู่ระบบ (familyId) ผู้ใช้สร้างหรือได้รับเชิญเข้า workspace โดยมีบทบาท ADMIN หรือ MEMBER (WorkspaceMember) ภายใน workspace มีหลายโปรเจกต์ (Project) และสมาชิกแต่ละคนมีบทบาทในโปรเจกต์ (ProjectMember) ได้แก่ Designer, Project Manager, Client และ Developer แต่ละโปรเจกต์มีความต้องการทางการออกแบบ (DesignIntent) หนึ่งชุด มี persona ได้หลายรายการ (UserPersona) และมีบันทึกกิจกรรม (AuditLog) สำหรับตรวจสอบย้อนหลัง
 }
 \thaijustify{
-  รูปที่~\ref{fig:er-design-generation} แสดงตารางส่วนการออกแบบและการสร้าง UI ด้วย AI โดยโปรเจกต์มี user story (UserStory) ที่นักออกแบบเขียนเองหรือให้ AI ร่าง (StoryGeneration) แต่ละรอบการออกแบบ (DesignRound) อ้างอิง user story หนึ่งเรื่อง และอ้างอิงรอบก่อนหน้าได้ (parentRoundId) เมื่อสั่งสร้าง UI ระบบสร้างงาน (GenerationJob) ที่เก็บ prompt และจำนวน variant ไว้ ผลลัพธ์คือ UI variant (UIVariant) ซึ่งเก็บ HTML และผลการตรวจการเข้าถึง เมื่อนักออกแบบปรับแก้ variant ระบบสร้าง variant ใหม่ที่อ้างอิงฉบับเดิม (parentVariantId) จึงย้อนดูประวัติแต่ละเวอร์ชันได้
+  รูปที่~\ref{fig:er-design-generation} แสดงตารางส่วนการออกแบบและการสร้าง UI ด้วย AI โดยโปรเจกต์มี user story (UserStory) ที่นักออกแบบเขียนเองหรือให้ AI ร่าง (StoryGeneration) แต่ละ user story เชื่อมกับ persona ได้หลายรายการผ่านตาราง UserStoryPersona และเก็บ structured prompt ที่ร่างไว้พร้อมสถานะของการร่าง แต่ละรอบการออกแบบ (DesignRound) อ้างอิง user story หนึ่งเรื่อง และอ้างอิงรอบก่อนหน้าได้ (parentRoundId) เมื่อสั่งสร้าง UI ระบบสร้างงาน (GenerationJob) ที่เก็บ prompt และจำนวน variant ไว้ ผลลัพธ์คือ UI variant (UIVariant) ซึ่งเก็บ HTML และผลการตรวจการเข้าถึง เมื่อนักออกแบบปรับแก้ variant ระบบสร้าง variant ใหม่ที่อ้างอิงฉบับเดิม (parentVariantId) จึงย้อนดูประวัติแต่ละเวอร์ชันได้
 }
 \thaijustify{
   รูปที่~\ref{fig:er-testing} แสดงตารางส่วนเซสชันการทดสอบ โดยเซสชันการทดสอบ (TestSession) ผูกกับรอบการออกแบบหนึ่งรอบ และเลือก variant ที่ใช้ทดสอบผ่านตาราง SessionVariant ผู้เข้าร่วมทดสอบ (SessionParticipant) ได้รับลิงก์เชิญที่เก็บเป็นค่า hash และต้องให้ความยินยอมตาม PDPA ก่อนเริ่ม ซึ่งบันทึกไว้ใน ConsentRecord พร้อมเวอร์ชันของข้อความที่ยินยอม ระหว่างทำภารกิจ (TestTask) ระบบบันทึกการทำภารกิจแต่ละครั้ง (TaskRun) พฤติกรรมการใช้งาน (InteractionEvent) และข้อเสนอแนะ (Feedback) ซึ่งระบุได้ว่าเป็นความเห็นต่อ component หรือต่อทั้งหน้าจอ
@@ -113,7 +113,7 @@
 
 \subsection{User Flow และแผนผังเว็บไซต์ (Site Map)}\label{sec:user-flow}
 \thaijustify{
-  User flow และแผนผังเว็บไซต์จัดทำตามหน้าจอ high-fidelity ใน Figma ตัวเลขในแต่ละกล่องคือหมายเลขหน้าจอ high-fidelity ซึ่งใช้อ้างอิงตรงกันระหว่างทีมออกแบบและทีมพัฒนา
+  User flow และแผนผังเว็บไซต์ ตัวเลขในแต่ละกล่องคือหมายเลขหน้าจอ high-fidelity ซึ่งใช้อ้างอิงตรงกันระหว่างทีมออกแบบและทีมพัฒนา
 }
 \thaijustify{
   รูปที่~\ref{fig:user-flow-designer} แสดง user flow ของ Designer โดยผู้ใช้ใหม่สมัครสมาชิกด้วยอีเมลหรือบัญชี Google สร้าง workspace แล้วสร้างโปรเจกต์ โดยกำหนดความต้องการทางการออกแบบและสมาชิกในทีม จากนั้นแต่ละ user story จะผ่านวงรอบการออกแบบ ได้แก่ เขียน user story ตรวจ prompt ให้ AI สร้าง A/B และปรับแก้จนพร้อมทดสอบ แล้วตั้งค่าการทดสอบและเปิดเซสชัน ระหว่างการทดสอบ นักออกแบบติดตามผู้เข้าร่วมทดสอบและเข้าไปกำหนดทิศทางเมื่อแนวโน้มความคิดเห็นของผู้เข้าร่วมทดสอบคนใดขึ้นลงผิดปกติ เมื่อทุกคนทดสอบเสร็จ นักออกแบบตรวจประเด็นจากข้อเสนอแนะ เปรียบเทียบ UI สุดท้าย แล้วเลือกอนุมัติหรือทดสอบอีกรอบ เมื่ออนุมัติแล้วจึงสร้างรายงานแยกตามบทบาท
@@ -125,7 +125,7 @@
   \label{fig:user-flow-designer}
 \end{figure}
 \thaijustify{
-  รูปที่~\ref{fig:user-flow-tester} แสดง user flow ของผู้เข้าร่วมทดสอบและผู้มีส่วนได้ส่วนเสีย โดยผู้เข้าร่วมทดสอบเข้าเซสชันด้วยรหัสหรือลิงก์โดยกรอกเพียงชื่อและอีเมล ให้ความยินยอมตาม PDPA ทำภารกิจบนทั้งสองดีไซน์ ตอบคำถามผ่านแชต และให้ความเห็น จากนั้นระบบเตรียม UI ของรอบถัดไปจากข้อเสนอแนะของผู้เข้าร่วมทดสอบคนนั้น ทำซ้ำจนครบจำนวนรอบหรือไม่มีความเห็นใหม่ แล้วจึงส่งผล ส่วน Client, Developer และ Project Manager เข้าดูรายงานของบทบาทตนเองจากหน้า Reports
+  รูปที่~\ref{fig:user-flow-tester} แสดง user flow ของผู้เข้าร่วมทดสอบและผู้มีส่วนได้ส่วนเสีย โดยผู้เข้าร่วมทดสอบเข้าเซสชันด้วยรหัสหรือลิงก์โดยกรอกเพียงชื่อและอีเมล ให้ความยินยอมตาม PDPA ทำภารกิจบน Design 1 และ Design 2 ตอบคำถามผ่านแชตว่าดีไซน์ใดดีกว่าพร้อมเหตุผลและคำถามเฉพาะจุด และให้ความเห็นด้วยการปักหมุดหรือเขียนต่อทั้งหน้า จากนั้นระบบเตรียม UI ของรอบถัดไปจากข้อเสนอแนะของผู้เข้าร่วมทดสอบคนนั้น หากแนวโน้มจำนวนความคิดเห็นขึ้นลงผิดปกติ ผู้เข้าร่วมทดสอบจะรอจนกว่านักออกแบบกำหนดทิศทางของรอบถัดไป ทำซ้ำจนครบจำนวนรอบหรือไม่มีความเห็นใหม่ แล้วจึงส่งข้อเสนอแนะ ส่วน Client, Developer และ Project Manager เข้าดูรายงานของบทบาทตนเองจากหน้า Reports
 }
 \begin{figure}[H]
   \centering
@@ -139,6 +139,6 @@
 \begin{figure}[p]
   \centering
   \includegraphics[width=0.92\textheight,height=\linewidth,keepaspectratio,angle=90]{figures/ch3-methodology/sitemap.pdf}
-  \caption{แผนผังเว็บไซต์ (ย่อหน้าเข้าไปคือหน้าหรือ dialog ที่อยู่ภายในหน้าด้านบน ส่วนเครื่องหมาย * คือหน้าที่ยังไม่มี high-fidelity)}
+  \caption{แผนผังเว็บไซต์}
   \label{fig:sitemap}
 \end{figure}

@@ -19,7 +19,7 @@ GROUPS = {
         "WorkspaceInvitation", "WorkspaceMember", "Project", "ProjectMember", "DesignIntent",
         "UserPersona", "AuditLog"],
     "er-design-generation": [
-        "Project", "UserPersona", "UserStory", "StoryGeneration", "DesignRound",
+        "Project", "UserPersona", "UserStory", "UserStoryPersona", "StoryGeneration", "DesignRound",
         "GenerationJob", "UIVariant"],
     "er-testing": [
         "DesignRound", "UIVariant", "TestSession", "SessionVariant", "SessionParticipant",

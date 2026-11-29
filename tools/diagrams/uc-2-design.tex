@@ -1,0 +1,29 @@
+% Use case (UML): Designer project setup and UI generation (hi-fi v2 screens 8-18).
+\documentclass[border=6pt]{standalone}
+\input{uc-common}
+\begin{document}
+\begin{tikzpicture}
+  \node[uc] (ws) at (0,0) {Create or switch\\workspace};
+  \node[uc] (inv) at (4.3,0) {Invite members};
+  \node[uc] (proj) at (0,-1.3) {Create project};
+  \node[uc] (team) at (4.3,-1.3) {Assign team\\and roles};
+  \node[uc] (intent) at (0,-2.7) {Set up design intent\\(persona, design system,\\brand, CI, tone of voice)};
+  \node[uc] (story) at (0,-4.1) {Write user story,\\problem statement\\and target devices};
+  \node[uc] (trace) at (4.3,-4.1) {Follow generation\\trace or cancel};
+  \node[uc] (prompt) at (0,-5.5) {Review structured\\prompt};
+  \node[uc] (gen) at (4.3,-5.5) {Generate\\two-alternative UI};
+  \node[uc] (refine) at (0,-6.8) {Refine UI by chat or\\selected element};
+  \node[uc] (hist) at (0,-8.1) {View version\\history};
+  \node[sys, fit=(ws)(inv)(hist), label={[font=\fontsize{10}{12}\selectfont\bfseries]above:CYC Platform: Project setup and UI generation}] (box) {};
+  \actor{des}{-4.2,-4.1}{Designer}
+  \actor{ai}{8.6,-5.5}{AI\\(CPE AI Gateway)}
+  \foreach \n in {ws,proj,intent,story,prompt,refine,hist} \draw[assoc] (des-r) -- (\n.west);
+  \draw[assoc] (gen.east) -- (ai-l);
+  \draw[assoc] (refine.east) -- (ai-l);
+  \draw[assoc] (prompt.south east) to[bend right=10] (ai-l);
+  \draw[dep] (inv) -- (ws) node[deplabel] {«extend»};
+  \draw[dep] (proj) -- (team) node[deplabel] {«include»};
+  \draw[dep] (prompt) -- (gen) node[deplabel] {«include»};
+  \draw[dep] (trace) -- (gen) node[deplabel] {«extend»};
+\end{tikzpicture}
+\end{document}

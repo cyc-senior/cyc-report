@@ -1,0 +1,28 @@
+% Shared preamble for the UML use case diagrams (TikZ), built as standalone PDFs.
+% Build from tools/diagrams: xelatex uc-1-auth.tex && mv uc-1-auth.pdf ../../figures/ch3-methodology/
+\usepackage{fontspec}
+\setmainfont{THSarabunNew.ttf}[Path=../../fonts/, BoldFont=THSarabunNew-Bold.ttf, Scale=1.23]
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric}
+\tikzset{
+  every node/.append style={font=\fontsize{9}{10.5}\selectfont},
+  uc/.style={ellipse, draw, align=center, minimum width=3.3cm, minimum height=1cm, inner sep=1pt},
+  sys/.style={draw, thick, inner sep=10pt},
+  assoc/.style={draw},
+  dep/.style={draw, dashed, -{Stealth[length=2mm]}},
+  deplabel/.style={midway, fill=white, inner sep=1pt, font=\fontsize{8}{9}\selectfont},
+}
+% \actor{name}{position}{label}: UML stick figure with its label under it;
+% lines attach at (name-r) for actors left of the system box and (name-l) for actors right of it
+\newcommand{\actor}[3]{%
+  \begin{scope}[shift={(#2)}, line width=0.9pt]
+    \draw (0,0.55) circle (0.17);
+    \draw (0,0.38) -- (0,-0.12);
+    \draw (-0.3,0.22) -- (0.3,0.22);
+    \draw (0,-0.12) -- (-0.22,-0.5);
+    \draw (0,-0.12) -- (0.22,-0.5);
+  \end{scope}
+  \node[coordinate] (#1) at (#2) {};
+  \node[coordinate] (#1-r) at ($(#2)+(0.45,0.1)$) {};
+  \node[coordinate] (#1-l) at ($(#2)+(-0.45,0.1)$) {};
+  \node[align=center, anchor=north] at ($(#2)+(0,-0.55)$) {#3};}

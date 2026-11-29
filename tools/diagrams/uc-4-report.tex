@@ -1,0 +1,28 @@
+% Use case (UML): project view and role reports (hi-fi v2 screens 25, 37-39).
+\documentclass[border=6pt]{standalone}
+\input{uc-common}
+\begin{document}
+\begin{tikzpicture}
+  \node[uc] (gen) at (0,0) {Generate, edit and\\publish role reports};
+  \node[uc] (list) at (4.3,0) {View project list\\(approved rounds)};
+  \node[uc] (ack) at (0,-1.4) {Acknowledge\\and comment};
+  \node[uc] (crep) at (4.3,-1.4) {View client report};
+  \node[uc] (exp) at (0,-2.8) {Export PDF or\\share link};
+  \node[uc] (hand) at (4.3,-2.8) {View developer\\handoff};
+  \node[uc] (prog) at (4.3,-4.2) {View round progress};
+  \node[sys, fit=(gen)(list)(prog), label={[font=\fontsize{10}{12}\selectfont\bfseries]above:CYC Platform: Project view and reports}] (box) {};
+  \actor{des}{-4.2,0}{Designer}
+  \actor{cl}{8.6,-0.7}{Client}
+  \actor{dev}{8.6,-2.8}{Developer}
+  \actor{pm}{8.6,-4.9}{Project Manager}
+  \draw[assoc] (des-r) -- (gen.west);
+  \foreach \a in {cl,dev,pm} \draw[assoc] (\a-l) -- (list.east);
+  \draw[assoc] (cl-l) -- (crep.east);
+  \draw[assoc] (dev-l) -- (hand.east);
+  \draw[assoc] (pm-l) -- (prog.east);
+  \draw[dep] (ack) -- (crep) node[deplabel] {«extend»};
+  \draw[dep] (exp) -- (crep) node[deplabel, pos=0.4] {«extend»};
+  \draw[dep] (exp) -- (hand) node[deplabel] {«extend»};
+  \draw[dep] (exp) -- (prog) node[deplabel, pos=0.45] {«extend»};
+\end{tikzpicture}
+\end{document}
