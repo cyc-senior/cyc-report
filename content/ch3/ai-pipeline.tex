@@ -20,8 +20,14 @@
 
 \subsection{การร่าง Structured Prompt}
 \thaijustify{
-  เมื่อนักออกแบบเลือก user story ระบบรวม design intent, persona และ user story เป็น context แล้วให้โมเดลร่าง structured prompt งานนี้รันเป็น background job บน BullMQ หน้าจอจึงกลับมาเชื่อมต่อกับงานเดิมผ่าน SSE ได้หากผู้ใช้ออกจากหน้าแล้วกลับมา ระบบแสดงจำนวน token ระหว่างร่าง และไม่บันทึกความคิดดิบของโมเดลลงฐานข้อมูล
+  เมื่อนักออกแบบเลือก user story ระบบรวม design intent, persona และ user story เป็น context แล้วให้โมเดลร่าง structured prompt งานนี้รันเป็น background job บน BullMQ หน้าจอจึงกลับมาเชื่อมต่อกับงานเดิมผ่าน SSE ได้หากผู้ใช้ออกจากหน้าแล้วกลับมา ระบบแสดงจำนวน token ระหว่างร่าง และไม่บันทึกความคิดดิบของโมเดลลงฐานข้อมูล (รูปที่~\ref{fig:screen-prompt-drafting})
 }
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{figures/ch3-methodology/screens/prompt-drafting-crop.png}
+  \caption{ระหว่างร่าง structured prompt หน้าจอแสดงความคิดของโมเดลและจำนวน token แบบ real-time}
+  \label{fig:screen-prompt-drafting}
+\end{figure}
 
 \subsection{การสร้าง UI Variant พร้อมการตรวจและแก้ไขอัตโนมัติ}
 \thaijustify{
@@ -36,17 +42,11 @@
 
 \subsection{Generation Trace}
 \thaijustify{
-  ระหว่างสร้าง UI หน้าจอแสดงความคิดของโมเดลและสถานะของแต่ละขั้นแบบ real-time ผ่าน SSE พร้อมเวลาที่ใช้จริงและผลการตรวจจริงของแต่ละ variant รอบการแก้ไขภายในจะไม่แสดงให้ผู้ใช้เห็น เพื่อให้ trace อ่านง่าย และหาก backend เริ่มสร้าง variant ใหม่ trace จะติดตามงานใหม่ต่อโดยอัตโนมัติ
+  ระหว่างสร้าง UI หน้าจอแสดงความคิดของโมเดลและสถานะของแต่ละขั้นแบบ real-time ผ่าน SSE พร้อมเวลาที่ใช้จริงและผลการตรวจจริงของแต่ละ variant รอบการแก้ไขภายในจะไม่แสดงให้ผู้ใช้เห็น เพื่อให้ trace อ่านง่าย และหาก backend เริ่มสร้าง variant ใหม่ trace จะติดตามงานใหม่ต่อโดยอัตโนมัติ (รูปที่~\ref{fig:screen-generate-trace})
 }
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/ch3-methodology/screens/prompt-drafting.png}
-  \caption{ระหว่างร่าง structured prompt หน้าจอแสดงความคิดของโมเดลและจำนวน token แบบ real-time}
-  \label{fig:screen-prompt-drafting}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.9\linewidth]{figures/ch3-methodology/screens/generate-trace.png}
+  \includegraphics[width=0.75\linewidth]{figures/ch3-methodology/screens/generate-trace-crop.png}
   \caption{Generation trace ระหว่างสร้าง variant A และ B}
   \label{fig:screen-generate-trace}
 \end{figure}
