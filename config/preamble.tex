@@ -16,6 +16,10 @@
 \usepackage{tikz}                       % Drawing graphs and symbols
 \usetikzlibrary{positioning, arrows.meta, fit, backgrounds}
 \usepackage{subfig}                     % Subfigures
+\usepackage{multicol}                   % Two-column lists (task breakdown)
+\usepackage{needspace}                  % \needspace: keep a heading with the lines after it
+%: \keeplistheads inside a list: no page or column break between an item's title line and its sub-list.
+\makeatletter\newcommand{\keeplistheads}{\@beginparpenalty\@M}\makeatother
 \usepackage{keyval}                     % Subfigures alignment
 \usepackage[export]{adjustbox}          % Subfigures aLignment
 \newcommand{\framedgraphic}[2][]{\adjustbox{max width=\linewidth}{\fbox{\includegraphics[#1]{#2}}}}
