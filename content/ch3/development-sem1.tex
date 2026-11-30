@@ -45,43 +45,49 @@
 
 \subsection{M2: Project Setup}
 \thaijustify{
-  ผู้ใช้สร้าง workspace ตั้งรูปประจำ workspace และเชิญสมาชิกด้วยอีเมลได้ ภายใน workspace นักออกแบบสร้างโปรเจกต์ กำหนดสมาชิกและบทบาทในโปรเจกต์ และค้นหาหรือกรองโปรเจกต์ได้ทั้งแบบรายการและแบบแกลเลอรี
-}
-\thaijustify{
-  ความต้องการทางการออกแบบของโปรเจกต์ประกอบด้วยเป้าหมายของการออกแบบ design system ที่เลือก (shadcn/ui หรือ MUI) มาตรฐานการเข้าถึง (ค่าเริ่มต้น WCAG 2.1 AA) แนวทางการออกแบบ สีแบรนด์ที่กำหนดเองได้ CI และ tone of voice ทุกครั้งที่แก้ไข ระบบจะเพิ่มเลขเวอร์ชันของความต้องการทางการออกแบบ และงานสร้าง UI แต่ละครั้งเก็บสำเนาของฉบับที่ใช้ไว้ ทำให้ความต้องการทางการออกแบบเป็น context ที่ AI นำไปใช้ซ้ำได้ และตรวจสอบย้อนหลังได้ว่า UI แต่ละชุดสร้างจากความต้องการทางการออกแบบฉบับใด นอกจากนี้นักออกแบบเพิ่ม persona ของผู้ใช้เป้าหมายเองได้ และหน้าภาพรวมของโปรเจกต์แสดงกิจกรรมล่าสุดจาก audit log
+  ผู้ใช้สร้าง workspace ตั้งรูปประจำ workspace และเชิญสมาชิกด้วยอีเมลได้ ภายใน workspace นักออกแบบสร้างโปรเจกต์ผ่าน wizard สามขั้น (รูปที่~\ref{fig:screen-project-new}) กำหนดสมาชิกและบทบาทในโปรเจกต์ และค้นหาหรือกรองโปรเจกต์ได้ทั้งแบบรายการและแบบแกลเลอรี
 }
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/ch3-methodology/screens/project-new.png}
+  \includegraphics[width=0.75\linewidth]{figures/ch3-methodology/screens/project-new-crop.png}
   \caption{หน้าจอสร้างโปรเจกต์ (ขั้นที่ 1 จาก 3 ของ wizard)}
   \label{fig:screen-project-new}
 \end{figure}
+\thaijustify{
+  ความต้องการทางการออกแบบของโปรเจกต์ประกอบด้วยเป้าหมายของการออกแบบ design system ที่เลือก (shadcn/ui หรือ MUI) มาตรฐานการเข้าถึง (ค่าเริ่มต้น WCAG 2.1 AA) แนวทางการออกแบบ สีแบรนด์ที่กำหนดเองได้ CI และ tone of voice (รูปที่~\ref{fig:screen-design-intent}) ทุกครั้งที่แก้ไข ระบบจะเพิ่มเลขเวอร์ชันของความต้องการทางการออกแบบ และงานสร้าง UI แต่ละครั้งเก็บสำเนาของฉบับที่ใช้ไว้ ทำให้ความต้องการทางการออกแบบเป็น context ที่ AI นำไปใช้ซ้ำได้ และตรวจสอบย้อนหลังได้ว่า UI แต่ละชุดสร้างจากความต้องการทางการออกแบบฉบับใด
+}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/ch3-methodology/screens/design-intent.png}
+  \includegraphics[width=0.7\linewidth]{figures/ch3-methodology/screens/design-intent-crop.png}
   \caption{หน้าจอกำหนดความต้องการทางการออกแบบ (design intent)}
   \label{fig:screen-design-intent}
 \end{figure}
+\thaijustify{
+  นอกจากนี้นักออกแบบเพิ่ม persona ของผู้ใช้เป้าหมายเองได้ และหน้าภาพรวมของโปรเจกต์แสดงกิจกรรมล่าสุดจาก audit log (รูปที่~\ref{fig:screen-project-overview})
+}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/ch3-methodology/screens/project-overview.png}
+  \includegraphics[width=0.7\linewidth]{figures/ch3-methodology/screens/project-overview-crop.png}
   \caption{หน้าภาพรวมของโปรเจกต์ แสดง user story และกิจกรรมล่าสุด}
   \label{fig:screen-project-overview}
 \end{figure}
 
 \subsection{M3: AI Design Generation}
 \thaijustify{
-  นักออกแบบเขียน user story และ problem statement ผ่านหน้าจอ จากนั้น AI ร่าง structured prompt จาก design intent, persona และ user story เป็นงานเบื้องหลังในคิว BullMQ และส่งความคิดของโมเดลพร้อมจำนวน token มาแสดงแบบ real-time ผ่าน SSE ซึ่งกลับมาติดตามต่อได้หากออกจากหน้าไปก่อน นักออกแบบเลือก persona ตรวจ และแก้ prompt ก่อนสั่งสร้าง UI (รูปที่~\ref{fig:screen-story} และ~\ref{fig:screen-prompt})
+  นักออกแบบเขียน user story และ problem statement ผ่านหน้าจอในรูปที่~\ref{fig:screen-story}
 }
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/ch3-methodology/screens/story-us4.png}
+  \includegraphics[width=0.7\linewidth]{figures/ch3-methodology/screens/story-us4-crop.png}
   \caption{หน้าจอเขียน user story และ problem statement}
   \label{fig:screen-story}
 \end{figure}
+\thaijustify{
+  จากนั้น AI ร่าง structured prompt จาก design intent, persona และ user story เป็นงานเบื้องหลังในคิว BullMQ และส่งความคิดของโมเดลพร้อมจำนวน token มาแสดงแบบ real-time ผ่าน SSE ซึ่งกลับมาติดตามต่อได้หากออกจากหน้าไปก่อน นักออกแบบเลือก persona ตรวจ และแก้ prompt ก่อนสั่งสร้าง UI (รูปที่~\ref{fig:screen-prompt})
+}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/ch3-methodology/screens/prompt.png}
+  \includegraphics[width=0.7\linewidth]{figures/ch3-methodology/screens/prompt-crop.png}
   \caption{หน้าจอตรวจ structured prompt ที่ AI ร่างก่อนสั่งสร้าง variant A และ B}
   \label{fig:screen-prompt}
 \end{figure}
@@ -89,7 +95,7 @@
   จากนั้นระบบสร้าง UI variant ตามขั้นตอนในหัวข้อ~\ref{sec:ai-pipeline} ระหว่างนั้นหน้าจอแสดง generation trace แบบ real-time (รูปที่~\ref{fig:screen-generate-trace}) และนักออกแบบยกเลิกงานได้
 }
 \thaijustify{
-  หลังได้ variant แล้ว นักออกแบบดูตัวอย่างหน้าจอและปรับแก้ผ่านแชต (chat-based refinement) การแก้แต่ละครั้งสร้าง variant เวอร์ชันใหม่ที่อ้างอิงฉบับเดิม จึงย้อนดูเวอร์ชันก่อนหน้าได้ เมื่อพอใจแล้วนักออกแบบอนุมัติ variant เพื่อนำไปทดสอบ
+  หลังได้ variant แล้ว นักออกแบบดูตัวอย่างหน้าจอและปรับแก้ผ่านแชต (chat-based refinement) ดังรูปที่~\ref{fig:screen-refine} การแก้แต่ละครั้งสร้าง variant เวอร์ชันใหม่ที่อ้างอิงฉบับเดิม จึงย้อนดูเวอร์ชันก่อนหน้าได้ เมื่อพอใจแล้วนักออกแบบอนุมัติ variant เพื่อนำไปทดสอบ
 }
 \begin{figure}[H]
   \centering
@@ -101,7 +107,16 @@
 
 \subsection{Application Program Interface}
 \thaijustify{
-  Backend ให้บริการผ่าน REST API ที่มีเอกสารแบบ OpenAPI ผ่าน Swagger UI API ส่วนใหญ่ต้องใช้ access token ของผู้ใช้ ส่วน API ของผู้เข้าร่วมทดสอบใช้ token ที่แลกได้จากลิงก์เชิญ ซึ่งมีอายุไม่เกินระยะเวลาของเซสชัน งานที่ใช้เวลานานมี endpoint แบบ SSE สำหรับติดตามความคืบหน้า กลุ่มของ API แสดงในตารางที่~\ref{tab:api-groups}
+  Backend ให้บริการผ่าน REST API ที่มีเอกสารแบบ OpenAPI ผ่าน Swagger UI (รูปที่~\ref{fig:screen-swagger}) API ส่วนใหญ่ต้องใช้ access token ของผู้ใช้ ส่วน API ของผู้เข้าร่วมทดสอบใช้ token ที่แลกได้จากลิงก์เชิญ ซึ่งมีอายุไม่เกินระยะเวลาของเซสชัน งานที่ใช้เวลานานมี endpoint แบบ SSE สำหรับติดตามความคืบหน้า
+}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/ch3-methodology/screens/swagger-crop.png}
+  \caption{เอกสาร API ผ่าน Swagger UI}
+  \label{fig:screen-swagger}
+\end{figure}
+\thaijustify{
+  กลุ่มของ API แสดงในตารางที่~\ref{tab:api-groups}
 }
 \begingroup
 \small
@@ -133,11 +148,5 @@
 \thaijustify{
   API กลุ่มเซสชันการทดสอบ การวิเคราะห์ข้อเสนอแนะ และรายงาน พัฒนาส่วน backend ไว้ล่วงหน้าแล้ว ส่วนหน้าจอที่ใช้ API เหล่านี้อยู่ในแผนของภาคการศึกษาที่ 2
 }
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.9\linewidth]{figures/ch3-methodology/screens/swagger.png}
-  \caption{เอกสาร API ผ่าน Swagger UI}
-  \label{fig:screen-swagger}
-\end{figure}
 
 \input{content/ch3/web-screens}

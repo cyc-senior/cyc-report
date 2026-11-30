@@ -95,6 +95,10 @@ node tools/capture_screens.mjs --config tools/screens.json --email ... --probe  
 - The ids in `vars` are local-DB ids; update them when the data changes. Each config hides the Next.js dev
   overlay through `beforeEach`.
 - Look at every PNG before using it (blank/skeleton states, overlays, wrong account).
+- `python tools/crop_screens.py` writes `<name>-crop.png` (app sidebar and empty space removed) next to each
+  original; the report uses the crops. Re-run it after recapturing. Boxes are in the script.
+- Placement: put each figure right after the paragraph that refers to it ("รูปที่~\ref{...}"), never several
+  figures in a row at the end of a subsection. Full-page screenshots at 0.7–0.75\linewidth, not 0.9.
 
 ## Playbook: new report type from an example PDF
 
