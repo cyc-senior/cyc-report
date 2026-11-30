@@ -31,7 +31,7 @@
 \providecommand{\todo}[1]{{\color{red}[#1]}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%% Page numbers %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%: Page number at the bottom centre of every page, chapter pages included.
+%: Page number at the bottom centre of every page except the first page of a chapter.
 \def\ps@plain{\let\@mkboth\@gobbletwo\def\@oddhead{}\def\@evenhead{}%
   \def\@oddfoot{\hfil\normalfont\thepage\hfil}\def\@evenfoot{\hfil\normalfont\thepage\hfil}}
 \pagestyle{plain}
@@ -51,7 +51,7 @@
   \nobreak\vskip 18\p@}
 
 %: Same as the class' \@chapter, but the ToC line is "1  บทนำ" (no "บทที่"),
-%: chapter pages keep their page number, and lists get a gap between chapters.
+%: the first page of a chapter has no page number (it still counts), and lists get a gap between chapters.
 \def\@chapter[#1]#2{\preludefalse\setarabic
   \refstepcounter{chapter}%
   \typeout{\@chapapp\space\thechapter.}%
@@ -60,7 +60,7 @@
   \addtocontents{lof}{\protect\addvspace{10\p@}}%
   \addtocontents{lot}{\protect\addvspace{10\p@}}%
   \addtocontents{lol}{\protect\addvspace{10\p@}}%
-  \pagestyle{plain}\thispagestyle{plain}%
+  \pagestyle{plain}\thispagestyle{empty}%
   \@makechapterhead{#2}\@afterheading}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%% Section headings %%%%%%%%%%%%%%%%%%%%%%%%%%

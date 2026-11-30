@@ -33,16 +33,15 @@
   แนวคิดนี้สอดคล้องกับ Amershi et al. \cite{amershi2019} ที่เสนอให้ระบบปัญญาประดิษฐ์เปิดเผยความสามารถและข้อจำกัด รวมถึงเปิดโอกาสให้ผู้ใช้แก้ไขผลลัพธ์เมื่อปัญญาประดิษฐ์ทำงานผิดพลาด โครงงานนี้จึงให้ผู้ใช้จริงเป็นผู้ทดสอบและให้ข้อเสนอแนะ ส่วนปัญญาประดิษฐ์ทำหน้าที่ช่วยรวบรวม วิเคราะห์ และสรุปข้อมูล โดยให้นักออกแบบเป็นผู้ตรวจสอบและตัดสินใจเมื่อปัญญาประดิษฐ์ไม่แน่ใจหรือต้องการการตัดสินใจจากมนุษย์
 }
 
-\subsection{ผลิตภัณฑ์และเครื่องมือในตลาดปัจจุบัน}
+\subsection{ผลิตภัณฑ์และเครื่องมือในตลาดปัจจุบัน}\label{sec:market-tools}
 \thaijustify{
   จากการสำรวจผลิตภัณฑ์ที่เกี่ยวข้อง ณ ปัจจุบัน พบว่าเครื่องมือแต่ละกลุ่มมีจุดเด่นและข้อจำกัดที่ต่างกัน ได้แก่
   \begin{itemize}
-    \item \textbf{เครื่องมือ A/B Testing (เช่น Kameleoon, Otter)} มักทำงานกับเว็บไซต์ที่พัฒนาเสร็จแล้ว (Live site) เพื่อวัดพฤติกรรมผู้ใช้ ซึ่งต่างจากโครงงานนี้ที่ทำงานกับต้นแบบก่อนการพัฒนา \cite{kameleoon, otterab}
+    \item \textbf{เครื่องมือ A/B Testing (เช่น Kameleoon, Otter)} มักทำงานกับเว็บไซต์ที่พัฒนาเสร็จแล้ว (Live site) เพื่อวัดพฤติกรรมผู้ใช้ ซึ่งต่างจากโครงงานนี้ที่ทำงานกับต้นแบบก่อนการพัฒนา~\cite{kameleoon, otterab} ตัวอย่างหน้าจอแสดงในรูปที่~\ref{fig:kameleoon}
       \begin{figure}[H]
         \centering
         \includegraphics[
-          width=0.5\textheight,
-          height=0.95\linewidth,
+          width=0.62\linewidth,
           keepaspectratio,
           origin=c
         ]{figures/ch2-literature-review/kameleoon.png}
@@ -50,12 +49,11 @@
         \label{fig:kameleoon}
       \end{figure}
 
-    \item \textbf{เครื่องมือทดสอบผู้ใช้ก่อนเขียนโค้ด (เช่น Lyssna, Useberry)} มีฟังก์ชัน Preference testing สำหรับเปรียบเทียบดีไซน์หลายแบบ~\cite{lyssna,useberry} และ Lyssna เริ่มมี AI ช่วยสรุปธีมหลักจากคำตอบของผู้เข้าร่วมแล้ว~\cite{lyssna_synthesize} แต่จากการสำรวจเครื่องมือกลุ่มนี้ยังไม่ใช้ AI สร้างทางเลือกการออกแบบ (Variants) และยังไม่แยกปัญหาการใช้งาน (Pain point) ออกจากความชอบของผู้ใช้ในระบบเดียวกัน
+    \item \textbf{เครื่องมือทดสอบผู้ใช้ก่อนเขียนโค้ด (เช่น Lyssna, Useberry)} มีฟังก์ชัน Preference testing สำหรับเปรียบเทียบดีไซน์หลายแบบ~\cite{lyssna,useberry} และ Lyssna เริ่มมี AI ช่วยสรุปธีมหลักจากคำตอบของผู้เข้าร่วมแล้ว~\cite{lyssna_synthesize} แต่จากการสำรวจเครื่องมือกลุ่มนี้ยังไม่ใช้ AI สร้างทางเลือกการออกแบบ (Variants) และยังไม่แยกปัญหาการใช้งาน (Pain point) ออกจากความชอบของผู้ใช้ในระบบเดียวกัน (รูปที่~\ref{fig:lyssna})
       \begin{figure}[H]
         \centering
         \includegraphics[
-          width=0.5\textheight,
-          height=0.95\linewidth,
+          width=0.62\linewidth,
           keepaspectratio,
           origin=c
         ]{figures/ch2-literature-review/lyssna.png}
@@ -63,12 +61,11 @@
         \label{fig:lyssna}
       \end{figure}
 
-    \item \textbf{เครื่องมือออกแบบที่มีปัญญาประดิษฐ์เป็นตัวช่วยในการทำงาน (เช่น Figma Make, Figma Agent)} สามารถสร้างต้นแบบหรือ Variants จากคำสั่งได้ โดย agent ของ Figma สร้าง Variants สำหรับ split test จาก component, token และ style ของ Design System~\cite{figma_agent} อย่างไรก็ตาม จากการสำรวจเครื่องมือกลุ่มนี้ยังไม่มีระบบรวบรวมข้อเสนอแนะจากผู้ทดสอบหลายกลุ่มเพื่อนำมาวิเคราะห์ร่วมกัน\cite{figma_agent}
+    \item \textbf{เครื่องมือออกแบบที่มีปัญญาประดิษฐ์เป็นตัวช่วยในการทำงาน (เช่น Figma Make, Figma Agent)} สามารถสร้างต้นแบบหรือ Variants จากคำสั่งได้ โดย agent ของ Figma สร้าง Variants สำหรับ split test จาก component, token และ style ของ Design System~\cite{figma_agent} อย่างไรก็ตาม จากการสำรวจเครื่องมือกลุ่มนี้ยังไม่มีระบบรวบรวมข้อเสนอแนะจากผู้ทดสอบหลายกลุ่มเพื่อนำมาวิเคราะห์ร่วมกัน ไม่ได้ทดสอบ UI ที่สร้างกับผู้ใช้จริง และสืบย้อนไม่ได้ว่าการเปลี่ยนแปลงแต่ละครั้งมาจากข้อเสนอแนะใด ซึ่งเป็นส่วนที่โครงงานนี้เพิ่มเข้ามา (รูปที่~\ref{fig:figma-make})
       \begin{figure}[H]
         \centering
         \includegraphics[
-          width=0.5\textheight,
-          height=0.95\linewidth,
+          width=0.62\linewidth,
           keepaspectratio,
           origin=c
         ]{figures/ch2-literature-review/figma-make.png}

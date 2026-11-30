@@ -44,6 +44,9 @@ Content files start at `\section` (chapter intros are `intro.tex`, plain paragra
 - **Never commit PDFs at the repo root.** That covers example reports and build output (`/*.pdf` is in `.gitignore`).
   Only `figures/**.pdf` (diagrams) are tracked.
 - Never edit `reports/proposal/` or `proposal.tex` content. It is the submitted version.
+- Progress reports: chapters + references must fit in **50 pages** (arabic page numbers; front matter and
+  appendices do not count). Check the page of the last reference after every change; move large figures
+  (full-page diagrams, screen galleries) to an appendix rather than shrinking text.
 - Text that differs by report belongs in its own content file (e.g. `ch4/sem2/...`), and the spine picks it.
   Use `\termphrase` (defined in each spine, e.g. "ในภาคการศึกษาที่ 1") only for short phrases in shared intros.
   Avoid `\if` switches in content.
