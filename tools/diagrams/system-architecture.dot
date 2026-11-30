@@ -14,7 +14,7 @@ digraph ARCH {
   be [label=<<b>Backend API</b> (NestJS 11)<br/>JWT guard, permission guard, rate limit, security header<br/>module: auth, access, users, workspaces, projects, design, rounds,<br/>generation, ai, testing, iteration, stakeholders, audit, health<br/>ส่งต่อความคืบหน้าของงานไปยังหน้าจอผ่าน SSE>];
   google [label="Google OAuth 2.0", style="rounded,dashed"];
   redis [label="Redis 7\nคิว BullMQ, queue event,\ncache ของ response", shape=cylinder, style=""];
-  pg [label="PostgreSQL 17\n(Prisma 7, 35 ตาราง)", shape=cylinder, style=""];
+  pg [label="PostgreSQL 17\n(Prisma 7)", shape=cylinder, style=""];
   subgraph cluster_worker { label="AI Job Processor (BullMQ worker)"; style="rounded"; color="#888888";
     draft [label="คิว prompt-draft\nร่าง structured prompt"];
     gen [label="คิว design-generation\nสร้าง UI variant, ตรวจและแก้,\nสังเคราะห์ persona"];

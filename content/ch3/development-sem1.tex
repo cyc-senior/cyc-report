@@ -2,7 +2,7 @@
 % 3.x การพัฒนาระบบ: work done in semester 1 (M0-M3)
 \section{การพัฒนาระบบ}
 \thaijustify{
-  ในภาคการศึกษาที่ 1 การพัฒนาระบบดำเนินการตาม milestone M0 ถึง M3 โดยใช้ GitHub เป็นที่เก็บซอร์สโค้ด ทุกการเปลี่ยนแปลงผ่าน pull request และตั้งชื่อตามรูปแบบ conventional commit จนถึงวันที่ 29 พฤศจิกายน 2569 มีการ commit ใน branch หลักทั้งหมด 218 ครั้ง รายละเอียดของแต่ละ milestone มีดังนี้
+  ในภาคการศึกษาที่ 1 การพัฒนาระบบดำเนินการตาม milestone M0 ถึง M3 โดยใช้ GitHub เป็นที่เก็บซอร์สโค้ด ทุกการเปลี่ยนแปลงผ่าน pull request และตั้งชื่อตามรูปแบบ conventional commit รายละเอียดของแต่ละ milestone มีดังนี้
 }
 
 \subsection{M0: Foundation}
@@ -14,7 +14,7 @@
     \item \textbf{สภาพแวดล้อมสำหรับพัฒนา}\\*
       ใช้ Docker Compose รัน PostgreSQL และ Redis มีสคริปต์สร้างไฟล์ตั้งค่า สร้างผู้ใช้ทดสอบ และออก token สำหรับทดสอบ API โดยไม่ต้องเข้าสู่ระบบผ่าน Google
     \item \textbf{Data model}\\*
-      ออกแบบ schema ของฐานข้อมูลครอบคลุมทุก milestone ตั้งแต่ผู้ใช้จนถึงรายงาน (หัวข้อ~\ref{sec:er-diagram}) และจัดการการเปลี่ยนแปลงด้วย migration ซึ่งมีทั้งหมด 11 ชุด โดยกำหนดให้ migration ที่ merge แล้วแก้ไขไม่ได้ เพื่อให้ฐานข้อมูลของทุกคนตรงกัน
+      ออกแบบ schema ของฐานข้อมูลครอบคลุมทุก milestone ตั้งแต่ผู้ใช้จนถึงรายงาน (หัวข้อ~\ref{sec:er-diagram}) และจัดการการเปลี่ยนแปลงด้วย migration โดยกำหนดให้ migration ที่ merge แล้วแก้ไขไม่ได้ เพื่อให้ฐานข้อมูลของทุกคนตรงกัน
     \item \textbf{Design system}\\*
       ใช้ shadcn/ui เป็นพื้นฐานของหน้าจอแพลตฟอร์ม และเตรียม UI kit สองชุด คือ shadcn/ui และ MUI ให้ AI ใช้สร้างหน้าจอตามที่นักออกแบบเลือก
     \item \textbf{PDPA}\\*
