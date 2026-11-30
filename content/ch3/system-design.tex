@@ -71,7 +71,7 @@
 
 \subsection{ER Diagram}\label{sec:er-diagram}
 \thaijustify{
-  ฐานข้อมูลของแพลตฟอร์มใช้ PostgreSQL และกำหนดโครงสร้างผ่าน Prisma schema ประกอบด้วย 35 ตารางและ 26 ชนิดข้อมูลแบบ enum เพื่อให้อ่านง่าย จึงแบ่ง ER diagram ออกเป็นสี่กลุ่มตามส่วนของระบบ (รูปที่~\ref{fig:er-workspace-project} ถึง~\ref{fig:er-analysis-report}) ในแต่ละตารางแสดง primary key (PK), foreign key (FK) และคอลัมน์หลักบางส่วน ส่วนตารางสีเทาเป็นตารางจากกลุ่มอื่นที่แสดงไว้เพื่อให้เห็นความสัมพันธ์
+  ฐานข้อมูลของแพลตฟอร์มใช้ PostgreSQL และกำหนดโครงสร้างผ่าน Prisma schema ประกอบด้วย 35 ตารางและ 26 ชนิดข้อมูลแบบ enum เพื่อให้อ่านง่าย จึงแบ่ง ER diagram ออกเป็นสี่กลุ่มตามส่วนของระบบ (รูปที่~\ref{fig:er-workspace-project} ถึง~\ref{fig:er-analysis-report} ในภาคผนวก~\ref{app:er-diagrams}) ในแต่ละตารางแสดง primary key (PK), foreign key (FK) และคอลัมน์หลักบางส่วน ส่วนตารางสีเทาเป็นตารางจากกลุ่มอื่นที่แสดงไว้เพื่อให้เห็นความสัมพันธ์
 }
 \thaijustify{
   รูปที่~\ref{fig:er-workspace-project} แสดงตารางส่วนผู้ใช้ workspace และโปรเจกต์ โดยผู้ใช้ (User) เข้าสู่ระบบผ่านบัญชีภายนอก (Account) และได้รับ refresh token ที่เก็บเป็นค่า hash แยกตามกลุ่มของการเข้าสู่ระบบ (familyId) ผู้ใช้สร้างหรือได้รับเชิญเข้า workspace โดยมีบทบาท ADMIN หรือ MEMBER (WorkspaceMember) ภายใน workspace มีหลายโปรเจกต์ (Project) และสมาชิกแต่ละคนมีบทบาทในโปรเจกต์ (ProjectMember) ได้แก่ Designer, Project Manager, Client และ Developer แต่ละโปรเจกต์มีความต้องการทางการออกแบบ (DesignIntent) หนึ่งชุด มี persona ได้หลายรายการ (UserPersona) และมีบันทึกกิจกรรม (AuditLog) สำหรับตรวจสอบย้อนหลัง
@@ -86,30 +86,6 @@
   รูปที่~\ref{fig:er-analysis-report} แสดงตารางส่วนการวิเคราะห์ข้อเสนอแนะและรายงาน โดยผลการวิเคราะห์ข้อเสนอแนะด้วย AI เก็บใน FeedbackAnalysis และแยกเป็นประเด็น (FeedbackTheme) ที่เชื่อมกับข้อเสนอแนะต้นทางผ่าน ThemeFeedback นักออกแบบรวม แยก หรือตัดสินใจไม่แก้ไขประเด็นได้ ทุกการตัดสินใจถูกบันทึกใน DesignDecision และประเด็นที่เลือกไปปรับปรุงเชื่อมกับรอบการออกแบบถัดไปผ่าน RoundFeedbackLink ทำให้สืบย้อนได้ว่าการเปลี่ยนแปลงแต่ละครั้งมาจากข้อเสนอแนะใด ผู้มีส่วนได้ส่วนเสียแสดงความเห็นและรับทราบรอบที่อนุมัติแล้วได้ (RoundComment, RoundAcknowledgement) และระบบสร้างรายงาน (Report) แยกตามบทบาท
 }
 
-\begin{figure}[p]
-  \centering
-  \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{figures/ch3-methodology/er-workspace-project.pdf}
-  \caption{ER diagram ส่วนผู้ใช้ workspace และโปรเจกต์}
-  \label{fig:er-workspace-project}
-\end{figure}
-\begin{figure}[p]
-  \centering
-  \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{figures/ch3-methodology/er-design-generation.pdf}
-  \caption{ER diagram ส่วนการออกแบบและการสร้าง UI ด้วย AI}
-  \label{fig:er-design-generation}
-\end{figure}
-\begin{figure}[p]
-  \centering
-  \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{figures/ch3-methodology/er-testing.pdf}
-  \caption{ER diagram ส่วนเซสชันการทดสอบ}
-  \label{fig:er-testing}
-\end{figure}
-\begin{figure}[p]
-  \centering
-  \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{figures/ch3-methodology/er-analysis-report.pdf}
-  \caption{ER diagram ส่วนการวิเคราะห์ข้อเสนอแนะและรายงาน}
-  \label{fig:er-analysis-report}
-\end{figure}
 
 \subsection{User Flow และแผนผังเว็บไซต์ (Site Map)}\label{sec:user-flow}
 \thaijustify{
