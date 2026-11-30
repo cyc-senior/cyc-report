@@ -3,11 +3,11 @@
 % Data sources are models/fields in apps/backend/prisma/schema.prisma on cyc-monorepo main.
 \section{แนวทางการวัดผล}\label{sec:metrics}
 \thaijustify{
-  ตารางที่~\ref{tab:metrics} กำหนดตัวชี้วัดของวัตถุประสงค์แต่ละข้อ ตัวชี้วัดส่วนใหญ่คำนวณได้จากข้อมูลที่ระบบบันทึกอยู่แล้ว จึงวัดซ้ำได้ทุกรอบการทดสอบ ส่วนตัวชี้วัดที่ต้องเทียบกับการทำงานแบบเดิมจะวัดระหว่างการทดลองใช้งานกับทีมจริงใน M7 ค่าเป้าหมายกำหนดหลังวัดค่าเริ่มต้นจากชุดข้อมูลประเมินและการทดลองใช้งานรอบแรก
+  ตารางที่~\ref{tab:metrics} กำหนดตัวชี้วัดของวัตถุประสงค์แต่ละข้อ ส่วนใหญ่คำนวณจากข้อมูลที่ระบบบันทึกอยู่แล้วจึงวัดซ้ำได้ทุกรอบการทดสอบ ส่วนที่ต้องเทียบกับการทำงานแบบเดิมจะวัดในการทดลองใช้งานกับทีมจริง (M7) และกำหนดค่าเป้าหมายหลังวัดค่าเริ่มต้น
 }
 \begingroup
 \small
-\begin{xltabular}{\linewidth}{|>{\RaggedRight\arraybackslash}p{0.2\linewidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{0.34\linewidth}|}
+\begin{xltabular}{\linewidth}{|>{\RaggedRight\arraybackslash}p{0.22\linewidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{0.27\linewidth}|}
   \caption{ตัวชี้วัดของวัตถุประสงค์แต่ละข้อ}\label{tab:metrics}\\
   \hline
   \textbf{วัตถุประสงค์} & \textbf{ตัวชี้วัด} & \textbf{แหล่งข้อมูล} \\ \hline
@@ -21,15 +21,15 @@
   DesignDecision, RoundFeedbackLink \\ \hline
   2. ลดภาระในการสร้าง two-alternative UI &
   เวลาตั้งแต่สั่งสร้างจนได้ UI สองแบบ เทียบกับเวลาที่นักออกแบบทำเองในโจทย์เดียวกัน และจำนวนครั้งที่ปรับแก้ผ่านแชตก่อนอนุมัติ &
-  GenerationJob (startedAt, finishedAt), ลำดับเวอร์ชันของ UIVariant, การทดลองใช้งานใน M7 \\ \hline
+  GenerationJob, เวอร์ชันของ UIVariant, การทดลองใช้งาน (M7) \\ \hline
   3. ทดสอบได้บ่อยขึ้นในเวลาจำกัด &
   จำนวนรอบการทดสอบต่อ user story และระยะเวลาระหว่างรอบ เทียบกับกระบวนการเดิมของทีมที่ทดลองใช้ &
-  DesignRound (roundNumber, approvedAt), การสัมภาษณ์ทีมใน M7 \\ \hline
+  DesignRound, การสัมภาษณ์ทีม (M7) \\ \hline
   4. ข้อเสนอแนะมีบริบทมากขึ้น &
   สัดส่วนข้อเสนอแนะที่ระบุ component เทียบกับความเห็นทั้งหน้าจอ สัดส่วนที่ผู้เข้าร่วมทดสอบข้าม และเวลาที่ใช้ต่อภารกิจ &
   Feedback (scope, skipped), TaskRun (durationMs) \\ \hline
   5. ลดภาระการวิเคราะห์ข้อเสนอแนะ &
   สัดส่วนผลวิเคราะห์ที่นักออกแบบอนุมัติโดยไม่ต้องแก้ จำนวนประเด็นที่ต้องรวมหรือแยกใหม่ และเวลาที่ใช้ตรวจเทียบกับการอ่านข้อเสนอแนะเอง &
-  DesignDecision (ANALYSIS\_APPROVED, ANALYSIS\_REJECTED), FeedbackTheme, การทดลองใช้งานใน M7 \\ \hline
+  DesignDecision, FeedbackTheme, การทดลองใช้งาน (M7) \\ \hline
 \end{xltabular}
 \endgroup
