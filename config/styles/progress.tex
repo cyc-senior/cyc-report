@@ -35,6 +35,10 @@
 \def\ps@plain{\let\@mkboth\@gobbletwo\def\@oddhead{}\def\@evenhead{}%
   \def\@oddfoot{\hfil\normalfont\thepage\hfil}\def\@evenfoot{\hfil\normalfont\thepage\hfil}}
 \pagestyle{plain}
+%: No page numbers from the reference list to the end of the report (appendices included).
+%: The pages still count, so the ToC keeps their numbers. \global because biblatex runs this inside a group.
+\AtBeginBibliography{\global\let\ps@plain\ps@empty
+  \gdef\@oddhead{}\gdef\@evenhead{}\gdef\@oddfoot{}\gdef\@evenfoot{}\thispagestyle{empty}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%% Chapter headings %%%%%%%%%%%%%%%%%%%%%%%%%%
 \thsz\thsz@chapter{134}{160}

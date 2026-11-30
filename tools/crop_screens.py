@@ -30,6 +30,9 @@ CROPS = {
 }
 
 
+MAX_WIDTH = 1800
+
+
 def main(names):
     for name in names or CROPS:
         left, top, right, bottom = CROPS[name]
@@ -38,8 +41,11 @@ def main(names):
         w, h = im.size
         box = (round(left * w), round(top * h), round(right * w), round(bottom * h))
         out = SCREENS / f"{name}-crop.png"
-        im.crop(box).save(out, optimize=True)
-        print(f"{out.name}: {box[2] - box[0]}x{box[3] - box[1]}")
+        crop = im.crop(box)
+        if crop.width > MAX_WIDTH:  # ~400 dpi at 0.85\linewidth; keeps the PDF small
+            crop = crop.resize((MAX_WIDTH, round(crop.height * MAX_WIDTH / crop.width)), Image.LANCZOS)
+        crop.save(out, optimize=True)
+        print(f"{out.name}: {crop.width}x{crop.height}")
 
 
 if __name__ == "__main__":
