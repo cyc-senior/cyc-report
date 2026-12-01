@@ -1,4 +1,5 @@
 // Tester and stakeholder user flow, from the tester screens 5B and 28-36 on the Figma page "Hi-fi v2" (29 Nov 2026).
+// Small empty diamonds (m*) are merge points, where several paths join before a screen.
 // Render: python tools/dot_to_pdf.py tools/diagrams/user-flow-tester.dot figures/ch3-methodology/user-flow-tester.pdf  (dot -Tpdf mis-shapes Thai on macOS)
 digraph UF {
   graph [rankdir=TB, nodesep=0.3, ranksep=0.25, fontname="TH Sarabun New", fontsize=20, newrank=true];
@@ -11,13 +12,14 @@ digraph UF {
     t30a [label="30A Why, targeted question"]; t30b [label="30B Targeted component"];
     t31 [label="31 Free feedback\n(ปักหมุดหรือทั้งหน้า)"]; t32 [label="32 Round done"];
     d6 [label="ครบรอบหรือไม่มี\nความเห็นใหม่?", shape=diamond, style="", width=1.9, margin="0.02,0.02"];
-    d5 [label="แนวโน้มความคิดเห็น?", shape=diamond, style="", width=1.6, margin="0.02,0.02"];
+    d5 [label="มีแนวโน้มขึ้นหรือลง?", shape=diamond, style="", width=1.6, margin="0.02,0.02"];
     t34 [label="34 Waiting for designer"]; t33 [label="33 Next round ready"];
     t35 [label="35 Last round, submit"]; t36 [label="36 Session complete"];
-    t5 -> t28 -> t29 -> t29a -> t30 -> t30a -> t30b -> t31 -> t32 -> d6;
+    m29 [shape=diamond, style="", label="", width=0.3, height=0.3, fixedsize=true]; m33 [shape=diamond, style="", label="", width=0.3, height=0.3, fixedsize=true];
+    t5 -> t28 -> m29 -> t29 -> t29a -> t30 -> t30a -> t30b -> t31 -> t32 -> d6;
     d6 -> t35 [label=" ใช่"]; t35 -> t36;
-    d6 -> d5 [label=" ไม่"]; d5 -> t33 [label=" ปกติ"]; d5 -> t34 [label="ผิดปกติ"]; t34 -> t33;
-    t33 -> t29 [constraint=false];
+    d6 -> d5 [label=" ไม่"]; d5 -> m33 [label=" ไม่"]; d5 -> t34 [label="ใช่"]; t34 -> m33; m33 -> t33;
+    t33 -> m29 [constraint=false];
     {rank=same; d5; t34} {rank=same; t35; t33}
   }
   subgraph cluster_s { label="Client, Developer และ Project Manager"; style="rounded,dashed"; color="#999999";
