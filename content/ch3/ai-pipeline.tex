@@ -4,7 +4,7 @@
 
 \section{การพัฒนา AI pipeline}\label{sec:ai-pipeline}
 \thaijustify{
-  AI ใน platform ทำงานสี่ส่วน ได้แก่ การร่าง user story การร่าง structured prompt การสร้าง UI variant และการวิเคราะห์ข้อเสนอแนะของผู้เข้าร่วมทดสอบ ในภาคการศึกษาที่ 1 คณะผู้จัดทำพัฒนาสามส่วนแรกจนใช้งานผ่านหน้าจอได้ และพัฒนาส่วนการวิเคราะห์ข้อเสนอแนะไว้ที่ backend
+  AI ในแพลตฟอร์มทำงานสี่ส่วน ได้แก่ การร่าง user story การร่าง structured prompt การสร้าง UI variant และการวิเคราะห์ข้อเสนอแนะของผู้เข้าร่วมทดสอบ ในภาคการศึกษาที่ 1 คณะผู้จัดทำพัฒนาสามส่วนแรกจนใช้งานผ่านหน้าจอได้ และพัฒนาส่วนการวิเคราะห์ข้อเสนอแนะไว้ที่ backend
 }
 
 \subsection{วิเคราะห์ความต้องการของระบบที่ใช้ AI}
@@ -12,17 +12,34 @@
   ผลลัพธ์ของ AI ต้องนำไปใช้ต่อในระบบได้ทันที จึงกำหนดให้โมเดลตอบเป็น JSON ตาม schema (structured output) และ UI ที่สร้างต้องเป็น HTML ที่ใช้ component ของ UI kit ที่นักออกแบบเลือก ใช้สีแบรนด์ตาม design intent และผ่านมาตรฐานการเข้าถึงที่กำหนด นอกจากนี้งานแต่ละชิ้นใช้เวลาหลายนาที ระบบจึงต้องแสดงความคืบหน้าแบบ real-time และให้ผู้ใช้ยกเลิกงานได้
 }
 
-\subsection{การเลือกโมเดลและบริการ AI}
+\subsection{การเลือกโมเดลและบริการ AI}\label{sec:model-selection}
 \thaijustify{
-  ระบบเรียกโมเดลผ่าน CPE AI Gateway ของภาควิชา ซึ่งให้บริการ API แบบเดียวกับ OpenAI จึงเปลี่ยนโมเดลได้ด้วยการตั้งค่า โดยไม่ต้องแก้โค้ด โมเดลที่ใช้ ได้แก่ muse-glimmer-30b สำหรับสร้าง UI และ qwen3.8-27b สำหรับงานที่ต้องการ structured output เช่น การร่าง prompt, user story, persona และการวิเคราะห์ข้อเสนอแนะ ระบบเปิดขั้นการคิด (reasoning) ของโมเดลไว้เป็นค่าเริ่มต้น เพื่อแสดงความคิดของโมเดลใน generation trace
-  คณะผู้จัดทำเลือกใช้โมเดลทั้งสองเนื่องจากเป็นโมเดลที่ภาควิชาเปิดให้ใช้ได้โดยไม่มีค่าใช้จ่าย จึงเหมาะกับช่วงพัฒนาที่ต้องเรียกโมเดลซ้ำหลายครั้ง
+  ระบบเรียกโมเดลผ่าน CPE AI Gateway ของภาควิชา ซึ่งให้บริการ API แบบเดียวกับ OpenAI จึงเปลี่ยนโมเดลได้ด้วยการตั้งค่า \texttt{LLM\_MODEL} และ \texttt{LLM\_ANALYSIS\_MODEL} โดยไม่ต้องแก้โค้ด ตารางที่~\ref{tab:model-tasks} สรุปโมเดลที่ใช้กับงานแต่ละประเภท ระบบเปิดขั้นการคิด (reasoning) ของโมเดลไว้เป็นค่าเริ่มต้นเพื่อแสดงความคิดของโมเดลใน generation trace
+}
+\begingroup
+\small
+\begin{xltabular}{\linewidth}{|>{\RaggedRight\arraybackslash}p{0.3\linewidth}|>{\RaggedRight\arraybackslash}p{0.17\linewidth}|>{\RaggedRight\arraybackslash}X|}
+  \caption{โมเดลที่ใช้กับงานแต่ละประเภท}\label{tab:model-tasks}\\
+  \hline
+  \textbf{งาน} & \textbf{โมเดล} & \textbf{เหตุผล} \\ \hline
+  \endfirsthead
+  \hline
+  \textbf{งาน} & \textbf{โมเดล} & \textbf{เหตุผล} \\ \hline
+  \endhead
+  สร้างและปรับแก้ UI (HTML) & muse-glimmer-30b & ออกแบบมาสำหรับงานเอเจนต์และใช้ทรัพยากรน้อย~\cite{meta2026museglimmer} เหมาะกับงานที่อาจต้องเรียกซ้ำเมื่อ UI ไม่ผ่านการตรวจ \\ \hline
+  ร่าง structured prompt, user story และ persona ของผู้ใช้เป้าหมาย & qwen3.8-27b & ต้องการผลลัพธ์เป็น JSON ตาม schema ที่ระบบนำไปใช้ต่อได้ทันที \\ \hline
+  วิเคราะห์ข้อเสนอแนะ และสังเคราะห์ Persona Artifact (ภาคการศึกษาที่ 2) & qwen3.8-27b & context window ยาว จึงส่งข้อเสนอแนะของผู้เข้าร่วมทดสอบหลายคนในคำขอเดียวได้~\cite{qwentheam2026qwen38} \\ \hline
+\end{xltabular}
+\endgroup
+\thaijustify{
+  คณะผู้จัดทำเลือกโมเดลทั้งสองเนื่องจากภาควิชาเปิดให้ใช้ผ่าน gateway โดยไม่มีค่าใช้จ่าย ซึ่งเหมาะกับช่วงพัฒนาที่ต้องเรียกโมเดลซ้ำหลายครั้ง และไม่ต้องส่งข้อเสนอแนะของผู้เข้าร่วมทดสอบไปยังผู้ให้บริการภายนอก ในภาคการศึกษาที่ 2 คณะผู้จัดทำจะประเมินคุณภาพผลลัพธ์ของทั้งสองโมเดลด้วยชุดข้อมูลประเมิน โดยเทียบกับ Frontier Model เป็นเกณฑ์อ้างอิง (หัวข้อ~\ref{sec:llm})
 }
 
 \subsection{การร่าง Structured Prompt}
 \thaijustify{
-  เมื่อนักออกแบบเลือก user story ระบบรวม design intent, persona และ user story เป็น context แล้วให้โมเดลร่าง structured prompt งานนี้รันเป็น background job บน BullMQ หน้าจอจึงกลับมาเชื่อมต่อกับงานเดิมผ่าน SSE ได้หากผู้ใช้ออกจากหน้าแล้วกลับมา ระบบแสดงจำนวน token ระหว่างร่าง และไม่บันทึกความคิดดิบของโมเดลลงฐานข้อมูล (รูปที่~\ref{fig:screen-prompt-drafting})
+  เมื่อนักออกแบบเลือก user story ระบบรวม design intent, persona ของผู้ใช้เป้าหมาย และ user story เป็น context แล้วให้โมเดลร่าง structured prompt งานนี้รันเป็น background job บน BullMQ หน้าจอจึงกลับมาเชื่อมต่อกับงานเดิมผ่าน SSE ได้หากผู้ใช้ออกจากหน้าแล้วกลับมา ระบบแสดงจำนวน token ระหว่างร่าง และไม่บันทึกความคิดดิบของโมเดลลงฐานข้อมูล (รูปที่~\ref{fig:screen-prompt-drafting})
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=0.7\linewidth]{figures/ch3-methodology/screens/prompt-drafting-crop.png}
   \caption{ระหว่างร่าง structured prompt หน้าจอแสดงความคิดของโมเดลและจำนวน token แบบ real-time}
@@ -31,9 +48,9 @@
 
 \subsection{การสร้าง UI Variant พร้อมการตรวจและแก้ไขอัตโนมัติ}
 \thaijustify{
-  การสร้าง UI เป็นไปตามขั้นตอนในรูปที่~\ref{fig:generation-pipeline} ระบบสร้าง persona artifact จาก prompt ก่อน (ข้ามขั้นนี้ได้หากนักออกแบบเลือก persona ไว้แล้ว) จากนั้นสร้างหน้าจอแบบ high-fidelity เป็น HTML ทีละ variant ค่าเริ่มต้นคือสอง variant (A และ B) สำหรับ comparative usability testing HTML ที่ได้จะถูก sanitize และตรวจโครงสร้าง การใช้ component ของ UI kit สีแบรนด์ การรองรับอุปกรณ์ และการเข้าถึงตามมาตรฐานใน design intent หากไม่ผ่าน ระบบส่งปัญหาที่พบกลับให้โมเดลแก้ได้สูงสุดสองครั้ง และหากยังไม่ผ่านจะเริ่มสร้าง variant นั้นใหม่อีกหนึ่งครั้งโดยแจ้งโมเดลว่าครั้งก่อนผิดพลาดตรงไหน
+  การสร้าง UI เป็นไปตามขั้นตอนในรูปที่~\ref{fig:generation-pipeline} หากนักออกแบบยังไม่ได้เลือก persona ของผู้ใช้เป้าหมาย ระบบให้ AI ร่าง persona จาก prompt ก่อน จากนั้นสร้างหน้าจอแบบ high-fidelity เป็น HTML ทีละ variant ค่าเริ่มต้นคือสอง variant (A และ B) สำหรับ comparative usability testing HTML ที่ได้จะถูก sanitize และตรวจโครงสร้าง การใช้ component ของ UI kit สีแบรนด์ การรองรับอุปกรณ์ และการเข้าถึงตามมาตรฐานใน design intent หากไม่ผ่าน ระบบส่งปัญหาที่พบกลับให้โมเดลแก้ได้สูงสุดสองครั้ง และหากยังไม่ผ่านจะเริ่มสร้าง variant นั้นใหม่อีกหนึ่งครั้งโดยแจ้งโมเดลว่าครั้งก่อนผิดพลาดตรงไหน
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=0.78\linewidth]{figures/ch3-methodology/generation-pipeline.pdf}
   \caption{ขั้นตอนการสร้าง UI variant ด้วย AI}
@@ -44,7 +61,7 @@
 \thaijustify{
   ระหว่างสร้าง UI หน้าจอแสดงความคิดของโมเดลและสถานะของแต่ละขั้นแบบ real-time ผ่าน SSE พร้อมเวลาที่ใช้จริงและผลการตรวจจริงของแต่ละ variant รอบการแก้ไขภายในจะไม่แสดงให้ผู้ใช้เห็น เพื่อให้ trace อ่านง่าย และหาก backend เริ่มสร้าง variant ใหม่ trace จะติดตามงานใหม่ต่อโดยอัตโนมัติ (รูปที่~\ref{fig:screen-generate-trace})
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=0.75\linewidth]{figures/ch3-methodology/screens/generate-trace-crop.png}
   \caption{Generation trace ระหว่างสร้าง variant A และ B}

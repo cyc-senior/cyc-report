@@ -16,7 +16,7 @@
     \item \textbf{Data model}\\*
       ออกแบบ schema ของฐานข้อมูลครอบคลุมทุก milestone ตั้งแต่ผู้ใช้จนถึงรายงาน (หัวข้อ~\ref{sec:er-diagram}) และจัดการการเปลี่ยนแปลงด้วย migration โดยกำหนดให้ migration ที่ merge แล้วแก้ไขไม่ได้ เพื่อให้ฐานข้อมูลของทุกคนตรงกัน
     \item \textbf{Design system}\\*
-      ใช้ shadcn/ui เป็นพื้นฐานของหน้าจอ platform และเตรียม UI kit สองชุด คือ shadcn/ui และ MUI ให้ AI ใช้สร้างหน้าจอตามที่นักออกแบบเลือก
+      ใช้ shadcn/ui เป็นพื้นฐานของหน้าจอแพลตฟอร์มและเตรียม UI kit สองชุด คือ shadcn/ui และ MUI ให้ AI ใช้สร้างหน้าจอตามที่นักออกแบบเลือก
     \item \textbf{PDPA}\\*
       ออกแบบการเก็บความยินยอมของผู้เข้าร่วมทดสอบพร้อมเวอร์ชันของข้อความ เพื่อใช้ใน M4
     \item \textbf{CI}\\*
@@ -83,7 +83,7 @@
   \label{fig:screen-story}
 \end{figure}
 \thaijustify{
-  จากนั้น AI ร่าง structured prompt จาก design intent, persona และ user story เป็นงานเบื้องหลังในคิว BullMQ และส่งความคิดของโมเดลพร้อมจำนวน token มาแสดงแบบ real-time ผ่าน SSE ซึ่งกลับมาติดตามต่อได้หากออกจากหน้าไปก่อน นักออกแบบเลือก persona ตรวจ และแก้ prompt ก่อนสั่งสร้าง UI (รูปที่~\ref{fig:screen-prompt})
+  จากนั้น AI ร่าง structured prompt จาก design intent, persona และ user story เป็นงานเบื้องหลังในคิว BullMQ และส่งความคิดของโมเดลพร้อมจำนวน token มาแสดงแบบ real-time ผ่าน SSE ซึ่งกลับมาติดตามต่อได้หากออกจากหน้าไปก่อน นักออกแบบเลือก persona ของผู้ใช้เป้าหมาย ตรวจ และแก้ prompt ก่อนสั่งสร้าง UI (รูปที่~\ref{fig:screen-prompt})
 }
 \begin{figure}[H]
   \centering

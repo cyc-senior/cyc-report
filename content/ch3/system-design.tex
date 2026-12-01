@@ -1,15 +1,15 @@
 % !TeX root = ../../progress-sem1.tex
 % 3.x การออกแบบระบบ (System Design)
-\section{การออกแบบระบบ (System Design)}
+\section{การออกแบบระบบ (System Design)}\label{sec:system-design}
 \subsection{Use Case Diagram}
 \thaijustify{
-  แผนภาพกรณีการใช้งาน (Use case diagram) แสดงความสัมพันธ์ระหว่างผู้ใช้งานแต่ละบทบาทกับฟังก์ชันของ platform ตาม user flow ของหน้าจอ high-fidelity ล่าสุด (หัวข้อ~\ref{sec:user-flow}) โดยแบ่งออกเป็น 4 ส่วน ได้แก่ การยืนยันตัวตน การตั้งค่าโปรเจกต์และการสร้าง UI การทดสอบและการวิเคราะห์ข้อเสนอแนะ และการดูโปรเจกต์และรายงาน
+  แผนภาพกรณีการใช้งาน (Use case diagram) แสดงความสัมพันธ์ระหว่างผู้ใช้งานแต่ละบทบาทกับฟังก์ชันของแพลตฟอร์มตาม user flow ของหน้าจอ high-fidelity ล่าสุด (หัวข้อ~\ref{sec:user-flow}) โดยแบ่งออกเป็น 4 ส่วน ได้แก่ การยืนยันตัวตน การตั้งค่าโปรเจกต์และการสร้าง UI การทดสอบและการวิเคราะห์ข้อเสนอแนะ และการดูโปรเจกต์และรายงาน
 }
 \subsubsection{Authentication}
 \thaijustify{
-  รูปที่~\ref{fig:UC-1} แสดงกรณีการใช้งานของการยืนยันตัวตน ผู้ใช้ที่มีบัญชี ได้แก่ Designer, Client, Developer และ Project Manager เข้าสู่ระบบด้วยบัญชี Google หรือสมัครสมาชิกด้วยอีเมลและรหัสผ่านซึ่งต้องยืนยันอีเมล และรีเซ็ตรหัสผ่านผ่านลิงก์ที่ส่งทางอีเมลได้ ส่วนผู้เข้าร่วมทดสอบไม่ต้องมีบัญชี
+  รูปที่~\ref{fig:UC-1} แสดงกรณีการใช้งานของการยืนยันตัวตน ผู้ใช้ที่มีบัญชี ได้แก่ Designer, Client, Developer และ Project Manager เข้าสู่ระบบด้วยบัญชี Google หรือสมัครสมาชิกด้วยอีเมลและรหัสผ่านซึ่งต้องยืนยันอีเมล และรีเซ็ตรหัสผ่านผ่านลิงก์ที่ส่งทางอีเมลได้ ส่วนผู้เข้าร่วมทดสอบไม่ต้องมีบัญชี แผนภาพนี้ครอบคลุม FR-01 ถึง FR-03
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=0.8\linewidth,height=0.42\textheight,keepaspectratio]{figures/ch3-methodology/uc-1-auth.pdf}
   \caption{Use case diagram ของการยืนยันตัวตน}
@@ -17,9 +17,9 @@
 \end{figure}
 \subsubsection{Designer: Project setup \& UI Generation}
 \thaijustify{
-  รูปที่~\ref{fig:UC-2} แสดงกรณีการใช้งานของ Designer ในการตั้งค่าโปรเจกต์และสร้าง UI ได้แก่ การสร้างหรือสลับ workspace และเชิญสมาชิก การสร้างโปรเจกต์พร้อมกำหนดทีมและบทบาท การกำหนด design intent การเขียน user story พร้อมเลือกอุปกรณ์ที่ต้องการทดสอบ การตรวจ structured prompt ที่ AI ร่าง การสร้าง two-alternative UI ซึ่งติดตามขั้นตอนของ AI หรือยกเลิกได้ การปรับแก้ UI ผ่านแชตหรือเลือก element และการย้อนดูเวอร์ชันก่อนหน้า
+  รูปที่~\ref{fig:UC-2} แสดงกรณีการใช้งานของ Designer ในการตั้งค่าโปรเจกต์และสร้าง UI ได้แก่ การสร้างหรือสลับ workspace และเชิญสมาชิก การสร้างโปรเจกต์พร้อมกำหนดทีมและบทบาท การกำหนด design intent การเขียน user story พร้อมเลือกอุปกรณ์ที่ต้องการทดสอบ การตรวจ structured prompt ที่ AI ร่าง การสร้าง two-alternative UI ซึ่งติดตามขั้นตอนของ AI หรือยกเลิกได้ การปรับแก้ UI ผ่านแชตหรือเลือก element และการย้อนดูเวอร์ชันก่อนหน้า แผนภาพนี้ครอบคลุม FR-04 ถึง FR-10
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{figures/ch3-methodology/uc-2-design.pdf}
   \caption{Use case diagram ของการตั้งค่าโปรเจกต์และการสร้าง UI}
@@ -27,9 +27,9 @@
 \end{figure}
 \subsubsection{Designer and Tester: Testing session and Feedback analysis}
 \thaijustify{
-  รูปที่~\ref{fig:UC-3} แสดงกรณีการใช้งานของการทดสอบและการวิเคราะห์ข้อเสนอแนะ ผู้เข้าร่วมทดสอบเข้าเซสชันด้วยรหัสหรือลิงก์โดยกรอกชื่อและอีเมล ให้ความยินยอมตาม PDPA ทำภารกิจบน Design 1 และ 2 ตอบคำถามผ่านแชต ปักหมุดความคิดเห็น และทดสอบ A/B ของรอบถัดไปที่ AI สร้างจากข้อเสนอแนะของตนเอง ส่วน Designer กำหนดการทดสอบและเปิดเซสชัน ติดตามแนวโน้มความคิดเห็นและเข้าไปกำหนดทิศทางเมื่อแนวโน้มผิดปกติ ตรวจประเด็นที่ AI จัดกลุ่ม เปรียบเทียบ UI สุดท้ายเพื่ออนุมัติ และสร้าง Persona Artifact
+  รูปที่~\ref{fig:UC-3} แสดงกรณีการใช้งานของการทดสอบและการวิเคราะห์ข้อเสนอแนะ ผู้เข้าร่วมทดสอบไม่ต้องมีบัญชี เข้าเซสชันด้วยรหัสหรือลิงก์เชิญเฉพาะของตนโดยกรอกชื่อและอีเมล ให้ความยินยอมตาม PDPA ทำภารกิจบน Design 1 และ 2 ตอบคำถามผ่านแชต ปักหมุดความคิดเห็น และทดสอบ A/B ของรอบถัดไปที่ AI สร้างจากข้อเสนอแนะของตนเอง ส่วน Designer กำหนดการทดสอบและเปิดเซสชัน ติดตามแนวโน้มความคิดเห็นและเข้าไปกำหนดทิศทางเมื่อแนวโน้มผิดปกติ ตรวจประเด็นที่ AI จัดกลุ่ม เปรียบเทียบ UI สุดท้ายเพื่ออนุมัติ และสังเคราะห์ Persona Artifact จากข้อมูลการทดสอบ แผนภาพนี้ครอบคลุม FR-11 ถึง FR-18
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{figures/ch3-methodology/uc-3-test.pdf}
   \caption{Use case diagram ของการทดสอบและการวิเคราะห์ข้อเสนอแนะ}
@@ -37,9 +37,9 @@
 \end{figure}
 \subsubsection{Client, Developer, and Project Manager: Project view and Report}
 \thaijustify{
-  รูปที่~\ref{fig:UC-4} แสดงกรณีการใช้งานของการดูโปรเจกต์และรายงาน Designer สร้าง แก้ไข และเผยแพร่รายงานตามบทบาทจากรอบที่อนุมัติแล้ว Client, Developer และ Project Manager ดูรายการโปรเจกต์แบบอ่านอย่างเดียวและดูรายงานของบทบาทตนเอง ได้แก่ รายงานผลสำหรับ Client ซึ่งรับทราบและแสดงความเห็นได้ เอกสารส่งมอบงานสำหรับ Developer และความคืบหน้าของรอบการทดสอบสำหรับ Project Manager โดยส่งออกรายงานเป็น PDF หรือแชร์เป็นลิงก์ได้
+  รูปที่~\ref{fig:UC-4} แสดงกรณีการใช้งานของการดูโปรเจกต์และรายงาน Designer สร้าง แก้ไข และเผยแพร่รายงานตามบทบาทจากรอบที่อนุมัติแล้ว Client, Developer และ Project Manager ดูรายการโปรเจกต์แบบอ่านอย่างเดียวและดูรายงานของบทบาทตนเอง ได้แก่ รายงานผลสำหรับ Client ซึ่งรับทราบและแสดงความเห็นได้ เอกสารส่งมอบงานสำหรับ Developer และความคืบหน้าของรอบการทดสอบสำหรับ Project Manager โดยส่งออกรายงานเป็น PDF หรือแชร์เป็นลิงก์ได้ แผนภาพนี้ครอบคลุม FR-19 ถึง FR-21 ความเชื่อมโยงระหว่าง FR, use case และหน้าจอ high-fidelity แสดงในตารางที่~\ref{tab:traceability} ภาคผนวก~\ref{app:traceability}
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=0.85\linewidth,height=0.42\textheight,keepaspectratio]{figures/ch3-methodology/uc-4-report.pdf}
   \caption{Use case diagram ของการดูโปรเจกต์และรายงาน}
@@ -51,18 +51,18 @@
   Sequence diagram แสดงลำดับการทำงานระหว่างผู้ใช้กับส่วนต่าง ๆ ของระบบในกระบวนการหลักสองกระบวนการที่พัฒนาในภาคการศึกษาที่ 1 ได้แก่ การเข้าสู่ระบบ และการร่าง prompt จนถึงการสร้าง UI variant
 }
 \thaijustify{
-  รูปที่~\ref{fig:seq-auth} แสดงการเข้าสู่ระบบด้วยบัญชี Google โดย backend ส่งผู้ใช้ไปยืนยันตัวตนกับ Google เมื่อได้ข้อมูลโปรไฟล์แล้ว ระบบสร้างหรืออัปเดตบัญชีผู้ใช้ เก็บค่า hash ของ refresh token ลงฐานข้อมูล และส่ง refresh token กลับไปใน cookie แบบ httpOnly จากนั้น frontend ใช้ cookie นี้ขอ access token ที่มีอายุ 15 นาทีเพื่อเรียก API ทุกครั้งที่ขอ token ใหม่ ระบบจะยกเลิก refresh token เดิมและออก token ใหม่แทน
+  รูปที่~\ref{fig:seq-auth} แสดงการเข้าสู่ระบบด้วยบัญชี Google โดย backend ส่งผู้ใช้ไปยืนยันตัวตนกับ Google เมื่อได้ข้อมูลโปรไฟล์แล้ว ระบบสร้างหรืออัปเดตบัญชีผู้ใช้ เก็บค่า hash ของ refresh token ลงฐานข้อมูล และส่ง refresh token กลับไปใน cookie แบบ httpOnly จากนั้น frontend ใช้ cookie นี้ขอ access token ที่มีอายุ 15 นาทีเพื่อเรียก API ทุกครั้งที่ขอ token ใหม่ ระบบจะยกเลิก refresh token เดิมและออก token ใหม่แทน แผนภาพนี้ครอบคลุม FR-01, FR-03 และ NFR-01
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth]{figures/ch3-methodology/seq-auth.pdf}
   \caption{Sequence diagram ของการเข้าสู่ระบบด้วยบัญชี Google}
   \label{fig:seq-auth}
 \end{figure}
 \thaijustify{
-  รูปที่~\ref{fig:seq-generation} แสดงการร่าง prompt และการสร้าง UI variant เมื่อนักออกแบบเปิดหน้าตรวจ prompt backend เพิ่มงานร่าง structured prompt เข้าคิว BullMQ แล้ว AI Job Processor อ่าน user story, design intent และ persona และให้โมเดลร่าง prompt โดยส่งความคิดของโมเดลและจำนวน token กลับมาแบบ real-time ผ่าน SSE หากนักออกแบบปิดหรือโหลดหน้าใหม่ งานร่างยังทำต่อ และหน้าจอกลับมาเชื่อมต่อกับงานเดิมได้ เมื่อนักออกแบบอนุมัติ backend สร้างรอบการออกแบบและงานสร้าง UI แล้วส่งงานเข้าคิว BullMQ ทันที โดยไม่รอให้งานเสร็จ AI Job Processor รับงานจากคิวไปสร้าง UI ทีละ variant พร้อมตรวจและให้โมเดลแก้ไข ส่วนความคืบหน้าของแต่ละขั้นส่งผ่าน Redis กลับมาที่ backend และต่อไปยังหน้าจอผ่าน SSE
+  รูปที่~\ref{fig:seq-generation} แสดงการร่าง prompt และการสร้าง UI variant เมื่อนักออกแบบเปิดหน้าตรวจ prompt backend เพิ่มงานร่าง structured prompt เข้าคิว BullMQ แล้ว AI Job Processor อ่าน user story, design intent และ persona ของผู้ใช้เป้าหมาย และให้โมเดลร่าง prompt โดยส่งความคิดของโมเดลและจำนวน token กลับมาแบบ real-time ผ่าน SSE หากนักออกแบบปิดหรือโหลดหน้าใหม่ งานร่างยังทำต่อ และหน้าจอกลับมาเชื่อมต่อกับงานเดิมได้ เมื่อนักออกแบบอนุมัติ backend สร้างรอบการออกแบบและงานสร้าง UI แล้วส่งงานเข้าคิว BullMQ ทันที โดยไม่รอให้งานเสร็จ AI Job Processor รับงานจากคิวไปสร้าง UI ทีละ variant พร้อมตรวจและให้โมเดลแก้ไข ส่วนความคืบหน้าของแต่ละขั้นส่งผ่าน Redis กลับมาที่ backend และต่อไปยังหน้าจอผ่าน SSE แผนภาพนี้ครอบคลุม FR-08, FR-09, NFR-03 และ NFR-04
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth]{figures/ch3-methodology/seq-generation.pdf}
   \caption{Sequence diagram ของการร่าง structured prompt และการสร้าง UI variant}
@@ -71,10 +71,10 @@
 
 \subsection{ER Diagram}\label{sec:er-diagram}
 \thaijustify{
-  ฐานข้อมูลของ platform ใช้ PostgreSQL และกำหนดโครงสร้างผ่าน Prisma schema โดยแบ่ง ER diagram ออกเป็นสี่กลุ่มตามส่วนของระบบเพื่อให้อ่านง่าย (รูปที่~\ref{fig:er-workspace-project} ถึง~\ref{fig:er-analysis-report} ในภาคผนวก~\ref{app:er-diagrams}) ในแต่ละตารางแสดง primary key (PK), foreign key (FK) และคอลัมน์หลักบางส่วน ส่วนตารางสีเทาเป็นตารางจากกลุ่มอื่นที่แสดงไว้เพื่อให้เห็นความสัมพันธ์
+  ฐานข้อมูลของแพลตฟอร์มใช้ PostgreSQL และกำหนดโครงสร้างผ่าน Prisma schema โดยแบ่ง ER diagram ออกเป็นสี่กลุ่มตามส่วนของระบบเพื่อให้อ่านง่าย (รูปที่~\ref{fig:er-workspace-project} ถึง~\ref{fig:er-analysis-report} ในภาคผนวก~\ref{app:er-diagrams}) ในแต่ละตารางแสดง primary key (PK), foreign key (FK) และคอลัมน์หลักบางส่วน ส่วนตารางสีเทาเป็นตารางจากกลุ่มอื่นที่แสดงไว้เพื่อให้เห็นความสัมพันธ์
 }
 \thaijustify{
-  รูปที่~\ref{fig:er-workspace-project} แสดงตารางส่วนผู้ใช้ workspace และโปรเจกต์ โดยผู้ใช้ (User) เข้าสู่ระบบผ่านบัญชีภายนอก (Account) และได้รับ refresh token ที่เก็บเป็นค่า hash แยกตามกลุ่มของการเข้าสู่ระบบ (familyId) ผู้ใช้สร้างหรือได้รับเชิญเข้า workspace โดยมีบทบาท ADMIN หรือ MEMBER (WorkspaceMember) ภายใน workspace มีหลายโปรเจกต์ (Project) และสมาชิกแต่ละคนมีบทบาทในโปรเจกต์ (ProjectMember) ได้แก่ Designer, Project Manager, Client และ Developer แต่ละโปรเจกต์มีความต้องการทางการออกแบบ (DesignIntent) หนึ่งชุด มี persona ได้หลายรายการ (UserPersona) และมีบันทึกกิจกรรม (AuditLog) สำหรับตรวจสอบย้อนหลัง
+  รูปที่~\ref{fig:er-workspace-project} แสดงตารางส่วนผู้ใช้ workspace และโปรเจกต์ โดยผู้ใช้ (User) เข้าสู่ระบบผ่านบัญชีภายนอก (Account) และได้รับ refresh token ที่เก็บเป็นค่า hash แยกตามกลุ่มของการเข้าสู่ระบบ (familyId) ผู้ใช้สร้างหรือได้รับเชิญเข้า workspace โดยมีบทบาท ADMIN หรือ MEMBER (WorkspaceMember) ภายใน workspace มีหลายโปรเจกต์ (Project) และสมาชิกแต่ละคนมีบทบาทในโปรเจกต์ (ProjectMember) ได้แก่ Designer, Project Manager, Client และ Developer แต่ละโปรเจกต์มีความต้องการทางการออกแบบ (DesignIntent) หนึ่งชุด มี persona ของผู้ใช้เป้าหมายได้หลายรายการ (UserPersona) และมีบันทึกกิจกรรม (AuditLog) สำหรับตรวจสอบย้อนหลัง
 }
 \thaijustify{
   รูปที่~\ref{fig:er-design-generation} แสดงตารางส่วนการออกแบบและการสร้าง UI ด้วย AI โดยโปรเจกต์มี user story (UserStory) ที่นักออกแบบเขียนเองหรือให้ AI ร่าง (StoryGeneration) แต่ละ user story เชื่อมกับ persona ได้หลายรายการผ่านตาราง UserStoryPersona และเก็บ structured prompt ที่ร่างไว้พร้อมสถานะของการร่าง แต่ละรอบการออกแบบ (DesignRound) อ้างอิง user story หนึ่งเรื่อง และอ้างอิงรอบก่อนหน้าได้ (parentRoundId) เมื่อสั่งสร้าง UI ระบบสร้างงาน (GenerationJob) ที่เก็บ prompt และจำนวน variant ไว้ ผลลัพธ์คือ UI variant (UIVariant) ซึ่งเก็บ HTML และผลการตรวจการเข้าถึง เมื่อนักออกแบบปรับแก้ variant ระบบสร้าง variant ใหม่ที่อ้างอิงฉบับเดิม (parentVariantId) จึงย้อนดูประวัติแต่ละเวอร์ชันได้
@@ -92,21 +92,21 @@
   User flow และแผนผังเว็บไซต์ ตัวเลขในแต่ละกล่องคือหมายเลขหน้าจอ high-fidelity ซึ่งใช้อ้างอิงตรงกันระหว่างทีมออกแบบและทีมพัฒนา
 }
 \thaijustify{
-  รูปที่~\ref{fig:user-flow-designer} แสดง user flow ของ Designer โดยผู้ใช้ใหม่สมัครสมาชิกด้วยอีเมลหรือบัญชี Google สร้าง workspace แล้วสร้างโปรเจกต์ โดยกำหนดความต้องการทางการออกแบบและสมาชิกในทีม จากนั้นแต่ละ user story จะผ่านวงรอบการออกแบบ ได้แก่ เขียน user story ตรวจ prompt ให้ AI สร้าง A/B และปรับแก้จนพร้อมทดสอบ แล้วตั้งค่าการทดสอบและเปิดเซสชัน ระหว่างการทดสอบ นักออกแบบติดตามผู้เข้าร่วมทดสอบและเข้าไปกำหนดทิศทางเมื่อแนวโน้มความคิดเห็นของผู้เข้าร่วมทดสอบคนใดขึ้นลงผิดปกติ เมื่อทุกคนทดสอบเสร็จ นักออกแบบตรวจประเด็นจากข้อเสนอแนะ เปรียบเทียบ UI สุดท้าย แล้วเลือกอนุมัติหรือทดสอบอีกรอบ เมื่ออนุมัติแล้วจึงสร้างรายงานแยกตามบทบาท
+  รูปที่~\ref{fig:user-flow-designer} แสดง user flow ของ Designer โดยผู้ใช้ใหม่สมัครสมาชิกด้วยอีเมลหรือบัญชี Google สร้าง workspace แล้วสร้างโปรเจกต์ โดยกำหนดความต้องการทางการออกแบบและสมาชิกในทีม จากนั้นแต่ละ user story จะผ่านวงรอบการออกแบบ ได้แก่ เขียน user story ตรวจ prompt ให้ AI สร้าง A/B และปรับแก้จนพร้อมทดสอบ แล้วตั้งค่าการทดสอบและเปิดเซสชัน ระหว่างการทดสอบ นักออกแบบติดตามผู้เข้าร่วมทดสอบและเข้าไปกำหนดทิศทางเมื่อแนวโน้มความคิดเห็นของผู้เข้าร่วมทดสอบคนใดผิดปกติ ซึ่งหมายถึงจำนวนความคิดเห็นใหม่ในรอบล่าสุดเพิ่มขึ้นหรือลดลงจากรอบก่อนเกินเกณฑ์ที่กำหนด \todo{ระบุเกณฑ์ของแนวโน้มผิดปกติ เช่น ร้อยละที่เปลี่ยนจากรอบก่อน ยังไม่มีในโค้ด} เมื่อทุกคนทดสอบเสร็จ นักออกแบบตรวจประเด็นจากข้อเสนอแนะ เปรียบเทียบ UI สุดท้าย แล้วเลือกอนุมัติหรือทดสอบอีกรอบ เมื่ออนุมัติแล้วจึงสร้างรายงานแยกตามบทบาท
 }
 \begin{figure}[p]
   \centering
   \includegraphics[width=0.92\textheight,height=\linewidth,keepaspectratio,angle=90]{figures/ch3-methodology/user-flow-designer.pdf}
-  \caption{User flow ของ Designer}
+  \caption{User flow ของ Designer (สี่เหลี่ยมมุมมนคือหน้าจอพร้อมหมายเลขหน้าจอ high-fidelity สี่เหลี่ยมข้าวหลามตัดคือจุดตัดสินใจ)}
   \label{fig:user-flow-designer}
 \end{figure}
 \thaijustify{
-  รูปที่~\ref{fig:user-flow-tester} แสดง user flow ของผู้เข้าร่วมทดสอบและผู้มีส่วนได้ส่วนเสีย โดยผู้เข้าร่วมทดสอบเข้าเซสชันด้วยรหัสหรือลิงก์โดยกรอกเพียงชื่อและอีเมล ให้ความยินยอมตาม PDPA ทำภารกิจบน Design 1 และ Design 2 ตอบคำถามผ่านแชตว่าดีไซน์ใดดีกว่าพร้อมเหตุผลและคำถามเฉพาะจุด และให้ความเห็นด้วยการปักหมุดหรือเขียนต่อทั้งหน้า จากนั้นระบบเตรียม UI ของรอบถัดไปจากข้อเสนอแนะของผู้เข้าร่วมทดสอบคนนั้น หากแนวโน้มจำนวนความคิดเห็นขึ้นลงผิดปกติ ผู้เข้าร่วมทดสอบจะรอจนกว่านักออกแบบกำหนดทิศทางของรอบถัดไป ทำซ้ำจนครบจำนวนรอบหรือไม่มีความเห็นใหม่ แล้วจึงส่งข้อเสนอแนะ ส่วน Client, Developer และ Project Manager เข้าดูรายงานของบทบาทตนเองจากหน้า Reports
+  รูปที่~\ref{fig:user-flow-tester} แสดง user flow ของผู้เข้าร่วมทดสอบและผู้มีส่วนได้ส่วนเสีย โดยผู้เข้าร่วมทดสอบเข้าเซสชันด้วยรหัสหรือลิงก์โดยกรอกเพียงชื่อและอีเมล ให้ความยินยอมตาม PDPA ทำภารกิจบน Design 1 และ Design 2 ตอบคำถามผ่านแชตว่าดีไซน์ใดดีกว่าพร้อมเหตุผลและคำถามเฉพาะจุด และให้ความเห็นด้วยการปักหมุดหรือเขียนต่อทั้งหน้า จากนั้นระบบเตรียม UI ของรอบถัดไปจากข้อเสนอแนะของผู้เข้าร่วมทดสอบคนนั้น หากแนวโน้มความคิดเห็นผิดปกติตามเกณฑ์ข้างต้น ผู้เข้าร่วมทดสอบจะรอจนกว่านักออกแบบกำหนดทิศทางของรอบถัดไป ทำซ้ำจนครบจำนวนรอบหรือไม่มีความเห็นใหม่ แล้วจึงส่งข้อเสนอแนะ ส่วน Client, Developer และ Project Manager เข้าดูรายงานของบทบาทตนเองจากหน้า Reports
 }
-\begin{figure}[H]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=0.8\linewidth]{figures/ch3-methodology/user-flow-tester.pdf}
-  \caption{User flow ของผู้เข้าร่วมทดสอบและผู้มีส่วนได้ส่วนเสีย}
+  \caption{User flow ของผู้เข้าร่วมทดสอบและผู้มีส่วนได้ส่วนเสีย (สี่เหลี่ยมข้าวหลามตัดคือจุดตัดสินใจ)}
   \label{fig:user-flow-tester}
 \end{figure}
 \thaijustify{

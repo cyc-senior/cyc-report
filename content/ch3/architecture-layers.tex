@@ -5,7 +5,7 @@
 
 \subsection{Client Side (ส่วนผู้ใช้งาน)}
 \thaijustify{
-  ผู้ใช้ทุกบทบาทเข้าใช้งานผ่านเว็บเบราว์เซอร์ นักออกแบบ (Designer) ใช้หน้าจอหลักของ platform ตั้งแต่การสร้างโปรเจกต์จนถึงการปรับแก้ UI ผู้เข้าร่วมทดสอบ (Usability Tester) เข้าร่วมเซสชันผ่านลิงก์เชิญโดยไม่ต้องสมัครสมาชิก ส่วน Client, Developer และ Project Manager ใช้มุมมองสำหรับติดตามสถานะ รับมอบงาน และดูรายงาน
+  ผู้ใช้ทุกบทบาทเข้าใช้งานผ่านเว็บเบราว์เซอร์ นักออกแบบ (Designer) ใช้หน้าจอหลักของแพลตฟอร์มตั้งแต่การสร้างโปรเจกต์จนถึงการปรับแก้ UI ผู้เข้าร่วมทดสอบ (Usability Tester) เข้าร่วมเซสชันผ่านลิงก์เชิญโดยไม่ต้องสมัครสมาชิก ส่วน Client, Developer และ Project Manager ใช้มุมมองสำหรับติดตามสถานะ รับมอบงาน และดูรายงาน
 }
 
 \subsection{Frontend Layer}
@@ -20,7 +20,7 @@
 
 \subsection{AI Job Processor Layer}
 \thaijustify{
-  งานที่ใช้เวลานานถูกส่งเข้าคิวของ BullMQ บน Redis แทนการประมวลผลใน request โดยตรง โดยแบ่งเป็นสามคิว ได้แก่ คิว prompt-draft สำหรับการร่าง structured prompt คิว design-generation สำหรับการสร้าง UI variant และการสังเคราะห์ persona และคิว ai-tasks สำหรับการร่าง user story และการวิเคราะห์ข้อเสนอแนะ worker ดึงงานจากคิว เรียกโมเดลผ่าน CPE AI Gateway ซึ่งมี API แบบเดียวกับ OpenAI และส่งความคืบหน้ากลับไปยังหน้าจอผ่าน SSE ผู้ใช้จึงปิดหน้าจอแล้วกลับมาติดตามงานเดิมต่อได้ รายละเอียดอยู่ในหัวข้อ~\ref{sec:ai-pipeline}
+  งานที่ใช้เวลานานถูกส่งเข้าคิวของ BullMQ บน Redis แทนการประมวลผลใน request โดยตรง โดยแบ่งเป็นสามคิว ได้แก่ คิว prompt-draft สำหรับการร่าง structured prompt คิว design-generation สำหรับการสร้าง UI variant และการร่าง persona ของผู้ใช้เป้าหมาย และคิว ai-tasks สำหรับการร่าง user story และการวิเคราะห์ข้อเสนอแนะ worker ดึงงานจากคิว เรียกโมเดลผ่าน CPE AI Gateway ซึ่งมี API แบบเดียวกับ OpenAI และส่งความคืบหน้ากลับไปยังหน้าจอผ่าน SSE ผู้ใช้จึงปิดหน้าจอแล้วกลับมาติดตามงานเดิมต่อได้ รายละเอียดอยู่ในหัวข้อ~\ref{sec:ai-pipeline}
 }
 
 \subsection{Data \& External Services Layer}
