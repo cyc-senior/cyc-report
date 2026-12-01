@@ -38,22 +38,11 @@
 %: So recompile from scratch (Remove aux and bbl file and recompile)
 %: Everytime you stopped using biblatex
 
-\usepackage[
-  backend=biber,      % Biber or Bibtex
-  style=ieee,         % Bib standard
-  sorting=none,       % Sort by appearance in paper
-  % sorting=ynt,       % Sort by year, name...
-  % sortcites=true,    % Some other  example options ...
-  dateabbrev=true,
-  urldate=long,
-  block=none,
-  indexing=false,
-  citereset=none,
-  isbn=true,
-  url=true,
-  doi=true,           % Prints DOI
-  natbib=true         % if you need Natbib functions
-]{biblatex}
+%: Citations: each entry file may set \reportcitestyle (progress/final use numeric-comp, so [3], [4], [5]
+%: prints as [3--5]); the submitted proposal keeps the plain IEEE citations. The list is always IEEE.
+\providecommand\reportcitestyle{ieee}
+\edef\cycbiblatexoptions{bibstyle=ieee,citestyle=\reportcitestyle,backend=biber,sorting=none,dateabbrev=true,urldate=long,block=none,indexing=false,citereset=none,isbn=true,url=true,doi=true,natbib=true}
+\expandafter\usepackage\expandafter[\cycbiblatexoptions]{biblatex}
 
 %%%%%%%%%%%%%%%%%% Custom Macros & Settings %%%%%%%%%%%%%%%%%%%%%%%
 %: From this part to \begin{document}
