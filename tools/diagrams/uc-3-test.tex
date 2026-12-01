@@ -18,7 +18,7 @@
   \node[uc] (next) at (0,-10.4) {Test next round made\\from own feedback};
   \node[sys, fit=(setup)(open)(next), label={[font=\fontsize{10}{12}\selectfont\bfseries]above:CYC Platform: Testing session and feedback analysis}] (box) {};
   \actor{des}{-4.2,-2.4}{Designer}
-  \actor{tes}{-4.2,-8.4}{Usability Tester\\(no account)}
+  \actor{tes}{-4.2,-8.4}{Usability Tester\\(invite code or link,\\no account needed)}
   \actor{ai}{8.6,-7.5}{AI\\(CPE AI Gateway)}
   \foreach \n in {setup,mon,themes,cmp,pers} \draw[assoc] (des-r) -- (\n.west);
   \foreach \n in {join,task,ans,next} \draw[assoc] (tes-r) -- (\n.west);

@@ -1,5 +1,5 @@
 // System architecture of cyc-monorepo main (commit 6d0593c, 29 Nov 2026, after PR #36).
-// Render: dot -Tpdf tools/diagrams/system-architecture.dot -o figures/ch3-methodology/system-architecture.pdf
+// Render: python tools/dot_to_pdf.py tools/diagrams/system-architecture.dot figures/ch3-methodology/system-architecture.pdf  (dot -Tpdf mis-shapes Thai on macOS)
 digraph ARCH {
   graph [rankdir=TB, nodesep=0.35, ranksep=0.5, fontname="TH Sarabun New", fontsize=20, newrank=true];
   node  [shape=box, style="rounded", fontname="TH Sarabun New", fontsize=17, margin="0.12,0.05"];
@@ -17,7 +17,7 @@ digraph ARCH {
   pg [label="PostgreSQL 17\n(Prisma 7)", shape=cylinder, style=""];
   subgraph cluster_worker { label="AI Job Processor (BullMQ worker)"; style="rounded"; color="#888888";
     draft [label="คิว prompt-draft\nร่าง structured prompt"];
-    gen [label="คิว design-generation\nสร้าง UI variant, ตรวจและแก้,\nสังเคราะห์ persona"];
+    gen [label="คิว design-generation\nสร้าง UI variant, ตรวจและแก้,\nร่าง persona ผู้ใช้เป้าหมาย"];
     task [label="คิว ai-tasks\nร่าง user story,\nวิเคราะห์ข้อเสนอแนะ"];
   }
   gateway [label="CPE AI Gateway (เข้าถึงผ่าน VPN)\nmuse-glimmer-30b, qwen3.8-27b", style="rounded,dashed"];
