@@ -20,7 +20,7 @@ digraph ARCH {
     gen [label="คิว design-generation\nสร้าง UI variant, ตรวจและแก้,\nร่าง persona ผู้ใช้เป้าหมาย"];
     task [label="คิว ai-tasks\nร่าง user story,\nวิเคราะห์ข้อเสนอแนะ"];
   }
-  gateway [label="CPE AI Gateway (เข้าถึงผ่าน VPN)\nmuse-glimmer-30b, qwen3.8-27b", style="rounded,dashed"];
+  gateway [label="CPE AI Gateway (เข้าถึงผ่าน VPN)\nqwen3.8-27b", style="rounded,dashed"];
 
   {designer tester stake} -> fe;
   fe -> be [label=" REST API / SSE", dir=both];
