@@ -47,13 +47,14 @@ def render_tex():
 def changed(base):
     files = set(subprocess.run(['git', 'diff', '--name-only', base, 'HEAD'], cwd=ROOT, check=True,
                                capture_output=True, text=True).stdout.split())
+    everything = 'tools/render_diagrams.py' in files  # a new renderer re-renders every diagram
     outs = set()
     for src, out in dot_sources():
-        if src in files or 'tools/dot_to_pdf.py' in files:
+        if everything or src in files or 'tools/dot_to_pdf.py' in files:
             outs.add(out)
     for src, out in tex_sources():
         prefix = pathlib.Path(src).stem.split('-')[0]  # seq-auth -> seq, uc-1-auth -> uc
-        if src in files or f'{DIAGRAMS}/{prefix}-common.tex' in files:
+        if everything or src in files or f'{DIAGRAMS}/{prefix}-common.tex' in files:
             outs.add(out)
     print('\n'.join(sorted(outs)))
 
