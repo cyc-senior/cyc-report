@@ -2,7 +2,12 @@ name: Build report PDF
 
 # Push/PR: build the current report (and any report whose spine file changed).
 # Manual run (Actions -> Build report PDF -> Run workflow): pick which report(s) to build.
-# The PDFs are attached to the run as artifacts ("Artifacts" at the bottom of the run page).
+#
+# 1. diagrams: re-render every diagram from tools/ (Graphviz + TikZ). On a push to main, the PDFs whose
+#    sources changed are committed back to figures/ch3-methodology by github-actions[bot].
+# 2. build:    compile the report(s) with the freshly rendered diagrams. The PDFs are run artifacts.
+# 3. release:  on a push to main or a manual run, publish each PDF as the GitHub Release "<report>-latest"
+#              (replaced on every run, so the link always points at the newest build).
 on:
   push:
     branches: [main]
@@ -20,6 +25,9 @@ on:
 env:
   # The report the team is writing now. Keep in sync with @default_files in .latexmkrc.
   CURRENT_REPORT: progress-sem1
+
+permissions:
+  contents: write  # commit rendered diagrams, publish releases
 
 concurrency:
   group: build-${{ github.ref }}
@@ -55,8 +63,46 @@ jobs:
           echo "reports=$list" >> "$GITHUB_OUTPUT"
           echo "Building: $list"
 
+  diagrams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Render Graphviz diagrams (*.dot, through Chrome for correct Thai shaping)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq graphviz > /dev/null
+          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+          python3 tools/render_diagrams.py dot
+      - name: Render TikZ diagrams (seq-*.tex, uc-*.tex) with XeLaTeX
+        run: |
+          docker run --rm -v "$PWD":/w -w /w ghcr.io/xu-cheng/texlive-full:latest sh -c '
+            command -v python3 > /dev/null || apk add -q python3 || (apt-get update -qq && apt-get install -y -qq python3)
+            python3 tools/render_diagrams.py tex'
+          sudo chown -R "$(id -u):$(id -g)" figures tools
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagrams
+          path: figures/ch3-methodology/*.pdf
+      - name: Commit diagrams whose sources changed
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          git cat-file -e "$BASE" 2>/dev/null || { echo "No base commit to compare with"; exit 0; }
+          outs=$(python3 tools/render_diagrams.py changed "$BASE")
+          [ -n "$outs" ] || { echo "No diagram source changed"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $outs
+          git diff --cached --quiet && { echo "Rendered PDFs are unchanged"; exit 0; }
+          git commit -q -m "Render diagrams changed in ${GITHUB_SHA::7}" -m "$outs"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          echo "::error::Could not push the rendered diagrams"; exit 1
+
   build:
-    needs: pick
+    needs: [pick, diagrams]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -64,38 +110,17 @@ jobs:
         report: ${{ fromJSON(needs.pick.outputs.reports) }}
     steps:
       - uses: actions/checkout@v4
-      # Diagrams are rebuilt from their sources on every run, so the PDF never shows a stale
-      # figure. This only replaces the copies in the CI workspace; the committed PDFs in
-      # figures/ stay as they are (download the "diagrams" files from the artifact to update them).
-      - name: Render Graphviz diagrams (tools/**/*.dot)
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq graphviz > /dev/null
-          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
-          out=figures/ch3-methodology
-          for f in tools/diagrams/*.dot; do
-            python3 tools/dot_to_pdf.py "$f" "$out/$(basename "$f" .dot).pdf"
-          done
-          python3 tools/dot_to_pdf.py tools/generation_pipeline.dot "$out/generation-pipeline.pdf"
+      - name: Use the diagrams rendered in this run
+        uses: actions/download-artifact@v4
+        with:
+          name: diagrams
+          path: figures/ch3-methodology
       - name: Compile ${{ matrix.report }}.tex (XeLaTeX + Biber)
         uses: xu-cheng/latex-action@v3
         with:
           root_file: ${{ matrix.report }}.tex
           latexmk_use_xelatex: true
           args: -file-line-error -halt-on-error -interaction=nonstopmode
-          # Sequence and use case diagrams (TikZ) need XeLaTeX, which only this container has.
-          pre_compile: |
-            (
-              cd tools/diagrams
-              for f in seq-*.tex uc-*.tex; do
-                case "$f" in *-common.tex) continue ;; esac
-                if ! xelatex -interaction=nonstopmode -halt-on-error "$f" > /dev/null; then
-                  tail -40 "${f%.tex}.log"; exit 1
-                fi
-                mv "${f%.tex}.pdf" ../../figures/ch3-methodology/
-                echo "rendered $f"
-              done
-            )
       - name: Count \todo placeholders left
         if: always()
         run: |
@@ -108,5 +133,31 @@ jobs:
           path: |
             ${{ matrix.report }}.pdf
             ${{ matrix.report }}.log
-            figures/ch3-methodology/*.pdf
           if-no-files-found: warn
+
+  release:
+    needs: [pick, build]
+    # Publish whatever built, even when another report in the matrix failed.
+    if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-pdf'
+      - name: Publish each PDF as the release "<report>-latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for dir in *-pdf; do
+            r=${dir%-pdf}
+            pdf="$dir/$r.pdf"
+            [ -f "$pdf" ] || { echo "::warning::$r did not build, its release is left as it was"; continue; }
+            tag="$r-latest"
+            gh release delete "$tag" --cleanup-tag --yes 2>/dev/null || true
+            latest=false; [ "$r" = "$CURRENT_REPORT" ] && latest=true
+            gh release create "$tag" "$pdf" --target "$GITHUB_SHA" --latest="$latest" \
+              --title "$r ($(date -u +%Y-%m-%d), ${GITHUB_SHA::7})" \
+              --notes "Built by CI from ${GITHUB_SHA::7}. This release is replaced on every push to main."
+            echo "Published $tag"
+          done

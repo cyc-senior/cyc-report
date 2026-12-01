@@ -71,6 +71,12 @@ latexmk final.tex          # one report
 Requires TeX Live (xelatex, biber, latexmk); fonts are loaded from `fonts/`. There may be no TeX on the
 machine. In that case use CI: **GitHub Actions → "Build report PDF" → Run workflow → pick a report** (or `all`).
 Push/PR builds the current report plus any report whose spine changed. PDFs come out as run artifacts.
+CI also re-renders every diagram from source before compiling (`python tools/render_diagrams.py dot|tex`:
+`tools/**/*.dot` through `tools/dot_to_pdf.py`, `tools/diagrams/seq-*.tex` and `uc-*.tex` with XeLaTeX).
+Editing a diagram source is enough: on a push to main, github-actions[bot] commits the PDFs whose sources
+changed into `figures/ch3-methodology/` (run `git pull` afterwards). ER diagrams (`tools/er_diagram.py`) are not
+re-rendered. Each push to main (and each manual run) also publishes the PDF as the GitHub Release
+`<report>-latest` (e.g. `progress-sem1-latest`), replaced on every run.
 
 When the semester changes, update the "current report" in **both** `.latexmkrc` (`@default_files`) and
 `.github/workflows/build.yml` (`CURRENT_REPORT`), and the `% !TeX root` lines of shared files
