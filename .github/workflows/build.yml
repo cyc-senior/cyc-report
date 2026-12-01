@@ -98,6 +98,9 @@ jobs:
           git add $outs
           git diff --cached --quiet && { echo "Rendered PDFs are unchanged"; exit 0; }
           git commit -q -m "Render diagrams changed in ${GITHUB_SHA::7}" -m "$outs"
+          # Every diagram was re-rendered, but only those whose source changed are committed. The rest differ
+          # byte-wise (timestamps) and would make "git pull --rebase" refuse, so drop them; the artifact has them.
+          git checkout -- . && git clean -fdq figures tools
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
           echo "::error::Could not push the rendered diagrams"; exit 1
 
