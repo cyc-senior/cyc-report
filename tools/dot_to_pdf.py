@@ -6,7 +6,7 @@ machine, which shapes Thai correctly. Needs `dot` on the PATH and the TH Sarabun
 
     python tools/dot_to_pdf.py tools/diagrams/user-flow-tester.dot figures/ch3-methodology/user-flow-tester.pdf
 """
-import pathlib, re, shutil, subprocess, sys, tempfile
+import os, pathlib, re, shutil, subprocess, sys, tempfile
 
 BROWSERS = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -33,7 +33,9 @@ def main(src, dst):
     with tempfile.TemporaryDirectory() as tmp:
         page = pathlib.Path(tmp, "diagram.html"); page.write_text(html, encoding="utf-8")
         out = pathlib.Path(tmp, "diagram.pdf")
-        subprocess.run([browser(), "--headless", "--disable-gpu", "--no-pdf-header-footer",
+        # GitHub's Ubuntu runners block Chrome's sandbox (AppArmor), so CI runs without it.
+        sandbox = ["--no-sandbox"] if os.environ.get("CI") else []
+        subprocess.run([browser(), *sandbox, "--headless", "--disable-gpu", "--no-pdf-header-footer",
                         f"--user-data-dir={tmp}/profile", f"--print-to-pdf={out}", page.as_uri()],
                        check=True, capture_output=True)
         shutil.copy(out, dst)

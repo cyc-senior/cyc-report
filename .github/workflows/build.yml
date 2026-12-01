@@ -64,12 +64,38 @@ jobs:
         report: ${{ fromJSON(needs.pick.outputs.reports) }}
     steps:
       - uses: actions/checkout@v4
+      # Diagrams are rebuilt from their sources on every run, so the PDF never shows a stale
+      # figure. This only replaces the copies in the CI workspace; the committed PDFs in
+      # figures/ stay as they are (download the "diagrams" files from the artifact to update them).
+      - name: Render Graphviz diagrams (tools/**/*.dot)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq graphviz > /dev/null
+          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+          out=figures/ch3-methodology
+          for f in tools/diagrams/*.dot; do
+            python3 tools/dot_to_pdf.py "$f" "$out/$(basename "$f" .dot).pdf"
+          done
+          python3 tools/dot_to_pdf.py tools/generation_pipeline.dot "$out/generation-pipeline.pdf"
       - name: Compile ${{ matrix.report }}.tex (XeLaTeX + Biber)
         uses: xu-cheng/latex-action@v3
         with:
           root_file: ${{ matrix.report }}.tex
           latexmk_use_xelatex: true
           args: -file-line-error -halt-on-error -interaction=nonstopmode
+          # Sequence and use case diagrams (TikZ) need XeLaTeX, which only this container has.
+          pre_compile: |
+            (
+              cd tools/diagrams
+              for f in seq-*.tex uc-*.tex; do
+                case "$f" in *-common.tex) continue ;; esac
+                if ! xelatex -interaction=nonstopmode -halt-on-error "$f" > /dev/null; then
+                  tail -40 "${f%.tex}.log"; exit 1
+                fi
+                mv "${f%.tex}.pdf" ../../figures/ch3-methodology/
+                echo "rendered $f"
+              done
+            )
       - name: Count \todo placeholders left
         if: always()
         run: |
@@ -82,4 +108,5 @@ jobs:
           path: |
             ${{ matrix.report }}.pdf
             ${{ matrix.report }}.log
+            figures/ch3-methodology/*.pdf
           if-no-files-found: warn
