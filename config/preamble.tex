@@ -200,7 +200,7 @@
   %   \newline % If counter is set, no newline
   % \fi
   \par\hspace{30pt}\justifying
-  #1
+  \ignorespaces#1% skip the space a line break after "{" would add to the indent
   % \vspace{1mm}
   % \setcounter{isfigure}{0}%
 }
