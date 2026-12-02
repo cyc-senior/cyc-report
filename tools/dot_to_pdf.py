@@ -30,8 +30,20 @@ def _attrs(text, head):
     return m
 
 
-def _pt(attrs, key):
-    return [float(v) for v in re.search(rf'\b{key}="?([\d.,-]+)"?', attrs).group(1).split(",")]
+def _pt(attrs, key, default=None):
+    m = re.search(rf'\b{key}="?([\d.,-]+)"?', attrs)
+    if m is None:
+        if default is None:
+            sys.exit(f"dot_to_pdf: no {key}= in [{attrs}]")
+        return default
+    return [float(v) for v in m.group(1).split(",")]
+
+
+def _default_width(laid):
+    """Graphviz writes a node's width only when it differs from the `node [width=...]` default
+    (newer versions, e.g. on CI), so fall back to that default, then to Graphviz's own 0.75in."""
+    m = _attrs(laid, "node")
+    return _pt(m.group(1), "width", [0.75]) if m else [0.75]
 
 
 def layout_svg(src):
@@ -43,11 +55,12 @@ def layout_svg(src):
         return subprocess.run(["dot", "-Tsvg", src], check=True, capture_output=True, text=True).stdout
     laid = subprocess.run(["dot", "-Tdot", src], check=True, capture_output=True, text=True).stdout
     laid = laid.replace("\\\n", "")
+    dw = _default_width(laid)
     for tail, head in re.findall(r"(?m)^\s*(\w+)\s*->\s*(\w+)\s*\[[^\]]*scurve=true", laid):
         box = {}
         for n in (tail, head):
             a = _attrs(laid, n).group(1)
-            (x, y), w = _pt(a, "pos"), _pt(a, "width")[0] * 72
+            (x, y), w = _pt(a, "pos"), _pt(a, "width", dw)[0] * 72
             box[n] = (x, y, w)
         tx, ty = box[tail][0] + box[tail][2] / 2, box[tail][1]
         hx, hy = box[head][0] - box[head][2] / 2, box[head][1]
