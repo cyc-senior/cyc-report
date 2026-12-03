@@ -83,7 +83,7 @@
   \label{fig:screen-story}
 \end{figure}
 \thaijustify{
-  จากนั้น AI ร่าง structured prompt จาก design intent, persona และ user story เป็นงานเบื้องหลังในคิว BullMQ และส่งความคิดของโมเดลพร้อมจำนวน token มาแสดงแบบ real-time ผ่าน SSE ซึ่งกลับมาติดตามต่อได้หากออกจากหน้าไปก่อน นักออกแบบเลือก persona ของผู้ใช้เป้าหมาย ตรวจ และแก้ prompt ก่อนสั่งสร้าง UI (รูปที่~\ref{fig:screen-prompt})
+  จากนั้น AI ร่าง structured prompt จาก design intent, persona และ user story เป็นงานเบื้องหลังในคิว BullMQ และส่งความคิดของโมเดลพร้อมจำนวน token มาแสดงแบบ real-time ผ่าน SSE ซึ่งกลับมาติดตามต่อได้หากออกจากหน้าไปก่อน นักออกแบบหยุดการร่างได้ เลือก persona ของผู้ใช้เป้าหมาย ตรวจ และแก้ prompt ก่อนสั่งสร้าง UI (รูปที่~\ref{fig:screen-prompt})
 }
 \begin{figure}[H]
   \centering
@@ -95,7 +95,7 @@
   เมื่ออนุมัติ prompt ระบบเปิดหน้า refine แล้วสร้าง UI variant ตามขั้นตอนในหัวข้อ~\ref{sec:ai-pipeline} นักออกแบบติดตามการสร้างแต่ละ variant ได้ในแชตและหน้าตัวอย่างของหน้านั้น (รูปที่~\ref{fig:screen-generate-trace}) และยกเลิกงานได้
 }
 \thaijustify{
-  หลังได้ variant แล้ว นักออกแบบดูตัวอย่างหน้าจอและปรับแก้ผ่านแชต (chat-based refinement) ดังรูปที่~\ref{fig:screen-refine} การแก้แต่ละครั้งสร้าง variant เวอร์ชันใหม่ที่อ้างอิงฉบับเดิม จึงย้อนดูเวอร์ชันก่อนหน้าได้ เมื่อพอใจแล้วนักออกแบบอนุมัติ variant เพื่อนำไปทดสอบ
+  หลังได้ variant แล้ว นักออกแบบดูตัวอย่างหน้าจอและปรับแก้ผ่านแชต (chat-based refinement) ดังรูปที่~\ref{fig:screen-refine} การแก้แต่ละครั้งสร้าง variant เวอร์ชันใหม่ที่อ้างอิงฉบับเดิม จึงย้อนดูเวอร์ชันก่อนหน้าได้ การแก้ที่ปักหมุดบน element หนึ่งจะมีผลกับทุกที่ที่ใช้ component เดียวกัน เมื่อพอใจแล้วนักออกแบบอนุมัติ variant เพื่อนำไปทดสอบ
 }
 \begin{figure}[H]
   \centering
@@ -134,7 +134,7 @@
   \texttt{/projects}, \texttt{/projects/:id/members} & จัดการโปรเจกต์และสมาชิกในโปรเจกต์ \\ \hline
   \texttt{/projects/:id/design-intent}, \texttt{personas}, \texttt{user-stories} & ความต้องการทางการออกแบบ, persona และ user story \\ \hline
   \texttt{/projects/:id/story-generations} & ให้ AI ร่าง user story (มี SSE) \\ \hline
-  \texttt{/projects/:id/rounds} & รอบการออกแบบ, การร่าง prompt (งานในคิวพร้อม SSE) และการอนุมัติรอบ \\ \hline
+  \texttt{/projects/:id/rounds} & รอบการออกแบบ, การร่างและหยุดการร่าง prompt (งานในคิวพร้อม SSE) และการอนุมัติรอบ \\ \hline
   \texttt{/projects/:id/rounds/:id/generation-jobs} & สั่ง ติดตาม (SSE) และยกเลิกงานสร้าง UI \\ \hline
   \texttt{/projects/:id/variants} & ดู ปรับแก้ อนุมัติ และดูประวัติเวอร์ชันของ variant \\ \hline
   \texttt{/projects/:id/test-sessions} & เซสชันการทดสอบ ภารกิจ ผู้เข้าร่วม และผลการทดสอบ \\ \hline
@@ -143,6 +143,7 @@
   \texttt{/projects/:id/rounds/:id/iterate}, \texttt{decisions} & เริ่มรอบถัดไปจากประเด็นที่เลือก และประวัติการตัดสินใจ \\ \hline
   \texttt{/projects/:id/shared-rounds}, \texttt{handoff}, \texttt{status}, \texttt{reports} & มุมมองและรายงานของ Client, Developer และ Project Manager \\ \hline
   \texttt{/projects/:id/audit-logs}, \texttt{/health} & บันทึกกิจกรรม และตรวจสถานะระบบ \\ \hline
+  \texttt{/admin/llm-jobs} & ผู้ดูแลแพลตฟอร์มดูงาน AI ทั้งระบบพร้อมเวลาที่ใช้ และสั่งหยุดงาน \\ \hline
 \end{xltabular}
 \endgroup
 \thaijustify{

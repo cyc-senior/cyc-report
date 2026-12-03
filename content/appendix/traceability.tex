@@ -1,13 +1,13 @@
 % !TeX root = ../../progress-sem1.tex
-% Appendix: requirements traceability (FR -> use case -> hi-fi screen). Screen numbers follow the Figma "Hi-fi v2" page.
+% Appendix: requirements traceability (FR -> use case -> hi-fi screen). Screen names follow the Figma "Hi-fi v2" page.
 \makeatletter\protected@edef\@currentlabel{\thechapter}\makeatother
 \label{app:traceability}
 \thaijustify{
-  ตารางที่~\ref{tab:traceability} แสดงความเชื่อมโยงระหว่าง functional requirement ในตารางที่~\ref{tab:functional-requirements} use case diagram ในหัวข้อ~\ref{sec:system-design} และหมายเลขหน้าจอ high-fidelity ในภาคผนวก~\ref{app:ui-screens}
+  ตารางที่~\ref{tab:traceability} แสดงความเชื่อมโยงระหว่าง functional requirement ในตารางที่~\ref{tab:functional-requirements} use case diagram ในหัวข้อ~\ref{sec:system-design} และหน้าจอ high-fidelity ในภาคผนวก~\ref{app:ui-screens}
 }
 \begingroup
 \small
-\begin{xltabular}{\linewidth}{|p{0.1\linewidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{0.17\linewidth}|>{\RaggedRight\arraybackslash}p{0.2\linewidth}|}
+\begin{xltabular}{\linewidth}{|p{0.1\linewidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{0.17\linewidth}|>{\RaggedRight\arraybackslash}p{0.3\linewidth}|}
   \caption{ความเชื่อมโยงระหว่าง requirement, use case และหน้าจอ}\label{tab:traceability}\\
   \hline
   \textbf{FR} & \textbf{สรุป} & \textbf{Use case} & \textbf{หน้าจอ} \\ \hline
@@ -16,26 +16,26 @@
   \hline
   \textbf{FR} & \textbf{สรุป} & \textbf{Use case} & \textbf{หน้าจอ} \\ \hline
   \endhead
-  FR-01 & สมัครสมาชิกและเข้าสู่ระบบ & รูปที่~\ref{fig:UC-1} & 2, 3, 4 \\ \hline
-  FR-02 & รีเซ็ตรหัสผ่าน & รูปที่~\ref{fig:UC-1} & 2 \\ \hline
-  FR-03 & สิทธิ์ตามบทบาท & รูปที่~\ref{fig:UC-1} & 13 \\ \hline
-  FR-04 & workspace และการเชิญสมาชิก & รูปที่~\ref{fig:UC-2} & 6, 8 \\ \hline
-  FR-05 & โปรเจกต์ สมาชิก และบทบาท & รูปที่~\ref{fig:UC-2} & 10, 11, 13 \\ \hline
-  FR-06 & design intent & รูปที่~\ref{fig:UC-2} & 12 \\ \hline
-  FR-07 & user story และอุปกรณ์ & รูปที่~\ref{fig:UC-2} & 15 \\ \hline
-  FR-08 & ร่างและตรวจ structured prompt & รูปที่~\ref{fig:UC-2} & 16 \\ \hline
-  FR-09 & สร้าง two-alternative UI & รูปที่~\ref{fig:UC-2} & 17 \\ \hline
-  FR-10 & ปรับแก้ UI และเวอร์ชัน & รูปที่~\ref{fig:UC-2} & 18 \\ \hline
-  FR-11 & ตั้งค่าการทดสอบ & รูปที่~\ref{fig:UC-3} & 19 \\ \hline
-  FR-12 & รหัสหรือลิงก์เชิญ & รูปที่~\ref{fig:UC-3} & 20, 5B \\ \hline
-  FR-13 & ความยินยอมตาม PDPA & รูปที่~\ref{fig:UC-3} & 28 \\ \hline
-  FR-14 & ทำภารกิจและให้ความเห็น & รูปที่~\ref{fig:UC-3} & 29--31 \\ \hline
-  FR-15 & ติดตามและกำหนดทิศทาง & รูปที่~\ref{fig:UC-3} & 21, 22, 34 \\ \hline
-  FR-16 & ตรวจประเด็นจาก AI & รูปที่~\ref{fig:UC-3} & 23 \\ \hline
-  FR-17 & เลือกประเด็นและรอบถัดไป & รูปที่~\ref{fig:UC-3} & 23, 24, 33 \\ \hline
+  FR-01 & สมัครสมาชิกและเข้าสู่ระบบ & รูปที่~\ref{fig:UC-1} & Sign in, Register, Verify email \\ \hline
+  FR-02 & รีเซ็ตรหัสผ่าน & รูปที่~\ref{fig:UC-1} & Sign in \\ \hline
+  FR-03 & สิทธิ์ตามบทบาท & รูปที่~\ref{fig:UC-1} & Team \& roles \\ \hline
+  FR-04 & workspace และการเชิญสมาชิก & รูปที่~\ref{fig:UC-2} & First run, Create workspace \\ \hline
+  FR-05 & โปรเจกต์ สมาชิก และบทบาท & รูปที่~\ref{fig:UC-2} & Projects, Create project, Team \& roles \\ \hline
+  FR-06 & ความต้องการทางการออกแบบ & รูปที่~\ref{fig:UC-2} & Design intent \\ \hline
+  FR-07 & user story และอุปกรณ์ & รูปที่~\ref{fig:UC-2} & User story \\ \hline
+  FR-08 & ร่างและตรวจ structured prompt & รูปที่~\ref{fig:UC-2} & Review structured prompt \\ \hline
+  FR-09 & สร้าง two-alternative UI & รูปที่~\ref{fig:UC-2} & Generating A/B \\ \hline
+  FR-10 & ปรับแก้ UI และเวอร์ชัน & รูปที่~\ref{fig:UC-2} & Refine A/B \\ \hline
+  FR-11 & ตั้งค่าการทดสอบ & รูปที่~\ref{fig:UC-3} & Test setup \\ \hline
+  FR-12 & รหัสหรือลิงก์เชิญ & รูปที่~\ref{fig:UC-3} & Open session \& share, Add your details \\ \hline
+  FR-13 & ความยินยอมตาม PDPA & รูปที่~\ref{fig:UC-3} & Welcome and consent (PDPA) \\ \hline
+  FR-14 & ทำภารกิจและให้ความเห็น & รูปที่~\ref{fig:UC-3} & Task on Design 1 ถึง Free feedback \\ \hline
+  FR-15 & ติดตามและกำหนดทิศทาง & รูปที่~\ref{fig:UC-3} & Monitor testers, Step in, Waiting for designer \\ \hline
+  FR-16 & ตรวจประเด็นจาก AI & รูปที่~\ref{fig:UC-3} & Review feedback themes \\ \hline
+  FR-17 & เลือกประเด็นและรอบถัดไป & รูปที่~\ref{fig:UC-3} & Review feedback themes, Compare final UIs, Next round ready \\ \hline
   FR-18 & สังเคราะห์ Persona Artifact & รูปที่~\ref{fig:UC-3} & ยังไม่ได้ออกแบบ (พัฒนาใน M5) \\ \hline
-  FR-19 & สร้างรายงานตามบทบาท & รูปที่~\ref{fig:UC-4} & 25 \\ \hline
-  FR-20 & ดูและรับทราบรายงาน & รูปที่~\ref{fig:UC-4} & 37--39 \\ \hline
-  FR-21 & ส่งออกและแชร์รายงาน & รูปที่~\ref{fig:UC-4} & 25, 37--39 \\ \hline
+  FR-19 & สร้างรายงานตามบทบาท & รูปที่~\ref{fig:UC-4} & Role reports \\ \hline
+  FR-20 & ดูและรับทราบรายงาน & รูปที่~\ref{fig:UC-4} & Client report, Developer handoff, PM round progress \\ \hline
+  FR-21 & ส่งออกและแชร์รายงาน & รูปที่~\ref{fig:UC-4} & Role reports, Client report, Developer handoff, PM round progress \\ \hline
 \end{xltabular}
 \endgroup

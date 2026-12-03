@@ -1,6 +1,6 @@
 // Designer user flow, redrawn from the Figma board "User flow (Hi-fi v2)"
 // (Hi-Fidelity Wireframe file, Happy flow page) so it stays readable in print.
-// Numbers are hi-fi screen numbers. Small empty circles (m*) are merge points; scurve=true draws "New user story" as one smooth curve into the left side of 15 (see tools/dot_to_pdf.py). Render:
+// Screen numbers are left out because they only exist in Figma. Small empty circles (m*) are merge points; scurve=true draws "New project" and "New user story" as smooth curves into the left side of Create project and User story (see tools/dot_to_pdf.py). Render:
 //   python tools/dot_to_pdf.py tools/diagrams/user-flow-designer.dot figures/ch3-methodology/user-flow-designer.pdf  (dot -Tpdf mis-shapes Thai on macOS)
 digraph UF {
   graph [rankdir=TB, nodesep=0.3, ranksep=0.25, fontname="TH Sarabun New", fontsize=20, newrank=true];
@@ -8,34 +8,34 @@ digraph UF {
   edge  [fontname="TH Sarabun New", fontsize=15, color="#555555", arrowsize=0.6];
 
   subgraph cluster_a { label="เริ่มต้นใช้งาน"; style="rounded,dashed"; color="#999999";
-    n1 [label="1 Landing"]; d1 [label="สมัครด้วยวิธีไหน?", shape=diamond, style="", width=1.8, margin="0.02,0.02"];
-    n3 [label="3 Register"]; n4 [label="4 Verify email"]; n6 [label="6 First run"]; n8 [label="8 Create workspace"]; n10 [label="10 Projects"];
+    n1 [label="Landing"]; d1 [label="สมัครด้วยวิธีไหน?", shape=diamond, style="", width=1.8, margin="0.02,0.02"];
+    n3 [label="Register"]; n4 [label="Verify email"]; n6 [label="First run"]; n8 [label="Create workspace"]; n10 [label="Projects"];
     m6 [shape=circle, style="", label="", width=0.2, height=0.2, fixedsize=true]; m10 [shape=circle, style="", label="", width=0.2, height=0.2, fixedsize=true];
     n1 -> d1; d1 -> n3 [label=" อีเมล"]; n3 -> n4 -> m6 -> n6; n6 -> n8 -> m10 -> n10;
     d1 -> m6 [label=" Google"];
-    n2 [label="2 Sign in (ผู้ใช้เดิม)"];
+    n2 [label="Sign in (ผู้ใช้เดิม)"];
   }
   n2 -> m10 [constraint=false];
   subgraph cluster_b { label="ตั้งค่าโปรเจกต์"; style="rounded,dashed"; color="#999999";
-    n11 [label="11 Create project"]; n12 [label="12 Design intent"]; n13 [label="13 Team & roles"]; n14 [label="14 Overview"];
+    n11 [label="Create project"]; n12 [label="Design intent"]; n13 [label="Team & roles"]; n14 [label="Overview"];
     n11 -> n12 -> n13 -> n14;
   }
   subgraph cluster_c { label="Design cycle ของ user story"; style="rounded,dashed"; color="#999999";
-    n15 [label="15 User story"]; n16 [label="16 Review prompt"]; n17 [label="17 Generating A/B"]; n18 [label="18 Refine A/B"];
-    d2 [label="พร้อมทดสอบ?", shape=diamond, style="", width=1.6, margin="0.02,0.02"]; n19 [label="19 Test setup"]; n20 [label="20 Open session & share"];
+    n15 [label="User story"]; n16 [label="Review prompt"]; n17 [label="Generating A/B"]; n18 [label="Refine A/B"];
+    d2 [label="พร้อมทดสอบ?", shape=diamond, style="", width=1.6, margin="0.02,0.02"]; n19 [label="Test setup"]; n20 [label="Open session & share"];
     m18 [shape=circle, style="", label="", width=0.2, height=0.2, fixedsize=true]; m19 [shape=circle, style="", label="", width=0.2, height=0.2, fixedsize=true];
     n15 -> n16 -> n17 -> m18 -> n18 -> d2; d2 -> m19 [label=" พร้อม"]; m19 -> n19 -> n20;
     d2 -> m18 [label="ยัง", constraint=false];
   }
   subgraph cluster_d { label="ทดสอบและรายงาน"; style="rounded,dashed"; color="#999999";
-    m21 [shape=circle, style="", label="", width=0.2, height=0.2, fixedsize=true]; n21 [label="21 Monitor testers"]; d3 [label="แนวโน้มความคิดเห็น?", shape=diamond, style="", width=1.6, margin="0.02,0.02"];
-    n22 [label="22 Step in"]; n21a [label="21A All testers done"]; n23 [label="23 Review themes"]; n24 [label="24 Compare final UIs"];
-    d4 [label="Approve?", shape=diamond, style="", width=1.3, margin="0.02,0.02"]; n25 [label="25 Role reports"];
+    m21 [shape=circle, style="", label="", width=0.2, height=0.2, fixedsize=true]; n21 [label="Monitor testers"]; d3 [label="แนวโน้มความคิดเห็น?", shape=diamond, style="", width=1.6, margin="0.02,0.02"];
+    n22 [label="Step in"]; n21a [label="All testers done"]; n23 [label="Review themes"]; n24 [label="Compare final UIs"];
+    d4 [label="Approve?", shape=diamond, style="", width=1.3, margin="0.02,0.02"]; n25 [label="Generate & send reports"];
     m21 -> n21 -> d3; d3 -> n21a [label=" ทุกคนเสร็จ"]; n21a -> n23 -> n24 -> d4; d4 -> n25 [label=" อนุมัติ"];
     d3 -> n22 [label="ผิดปกติ"]; n22 -> m21 [constraint=false];
     {rank=same; d3; n22}
   }
-  n10 -> n11 [label="New project", constraint=false];
+  n10 -> n11 [label="New\nproject", constraint=false, scurve=true];
   n14 -> n15 [label="New\nuser story", constraint=false, scurve=true];
   n20 -> m21 [constraint=false];
   d4 -> m19 [label="ทดสอบอีกรอบ", constraint=false, style=dashed];

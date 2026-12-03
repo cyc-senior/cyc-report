@@ -11,7 +11,7 @@
   \node[uc] (rp) at (4.2,-3.9) {Reset password\\via email link};
   \node[uc] (so) at (0,-5.2) {Sign out};
   \node[sys, fit=(g)(rp)(so), label={[font=\fontsize{10}{12}\selectfont\bfseries]above:CYC Platform: Authentication}] (box) {};
-  \actor{user}{-4.2,-2.6}{User\\(Designer, Client,\\Developer, PM)}
+  \actor{user}{-4.2,-2.6}{User\\(Designer,\\Stakeholder)}
   \actor{google}{8.4,0}{Google OAuth}
   \foreach \n in {g,reg,si,fp,so} \draw[assoc] (user-r) -- (\n.west);
   \draw[assoc] (g.east) -- (google-l);

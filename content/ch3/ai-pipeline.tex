@@ -14,7 +14,6 @@
 
 \subsection{การเลือกโมเดลและบริการ AI}\label{sec:model-selection}
 \thaijustify{
-  ระบบเรียกโมเดลผ่าน CPE AI Gateway ของภาควิชา ซึ่งให้บริการ API แบบเดียวกับ OpenAI จึงเปลี่ยนโมเดลได้ด้วยการตั้งค่า \texttt{LLM\_MODEL} โดยไม่ต้องแก้โค้ด คณะผู้จัดทำใช้ qwen3.8-27b เพียงโมเดลเดียวสำหรับทุกงาน ดังสรุปในตารางที่~\ref{tab:model-tasks} และใช้ระบบเปิดขั้นการคิด (reasoning) ของโมเดลไว้เป็นค่าเริ่มต้นเพื่อแสดงความคิดของโมเดลใน generation trace
 }
 \begingroup
 \small
@@ -67,7 +66,6 @@
 
 \subsection{การสร้าง UI Variant พร้อมการตรวจและแก้ไขอัตโนมัติ}
 \thaijustify{
-  การสร้าง UI เป็นไปตามขั้นตอนในรูปที่~\ref{fig:generation-pipeline} หากนักออกแบบยังไม่ได้เลือก persona ของผู้ใช้เป้าหมาย ระบบให้ AI ร่าง persona จาก prompt ก่อน จากนั้นสร้างหน้าจอแบบ high-fidelity เป็น HTML ทีละ variant ค่าเริ่มต้นคือสอง variant (A และ B) สำหรับ comparative usability testing HTML ที่ได้จะถูก sanitize และตรวจโครงสร้าง การใช้ component ของ UI kit สีแบรนด์ การรองรับอุปกรณ์ และการเข้าถึงตามมาตรฐานใน design intent หากไม่ผ่าน ระบบส่งปัญหาที่พบกลับให้โมเดลแก้ได้สูงสุดสองครั้ง และหากยังไม่ผ่านจะเริ่มสร้าง variant นั้นใหม่อีกหนึ่งครั้งโดยแจ้งโมเดลว่าครั้งก่อนผิดพลาดตรงไหน
 }
 \begin{figure}[!htb]
   \centering

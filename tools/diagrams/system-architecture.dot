@@ -8,7 +8,7 @@ digraph ARCH {
   subgraph cluster_client { label="Client (เว็บเบราว์เซอร์)"; style="rounded,dashed"; color="#888888";
     designer [label="Designer\nworkspace, โปรเจกต์,\nสร้างและปรับแก้ UI"];
     tester [label="Usability Tester\nเข้าเซสชันด้วย\nรหัสหรือลิงก์"];
-    stake [label="Client, Developer, PM\nมุมมองและรายงาน"];
+    stake [label="Stakeholder (viewer)\nรายงานที่ Designer ส่งให้"];
   }
   fe [label=<<b>Frontend</b> (Next.js 16, React 19)<br/>App Router: (auth), (dashboard), (legal)<br/>shadcn/ui, Tailwind CSS<br/>แสดงตัวอย่าง UI ใน iframe แบบ sandbox>];
   be [label=<<b>Backend API</b> (NestJS 11)<br/>JWT guard, permission guard, rate limit, security header<br/>module: auth, access, users, workspaces, projects, design, rounds,<br/>generation, ai, testing, iteration, stakeholders, audit, health<br/>ส่งต่อความคืบหน้าของงานไปยังหน้าจอผ่าน SSE>];
