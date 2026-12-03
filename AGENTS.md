@@ -100,6 +100,10 @@ node tools/capture_screens.mjs --config tools/screens.json --email ... --probe  
   live only in the temporary browser profile). `tools/screens-live.json`: drafts a prompt for a story,
   clicks "Approve & generate" and snaps the generation trace while it runs. **This one writes to the DB and
   calls the AI gateway (KMUTT VPN)**: use a story made for the purpose and ask the user first.
+- Gateway model down? `node tools/mock_llm/server.mjs` serves an OpenAI-compatible stand-in on :4010; start the
+  backend with `LLM_BASE_URL=http://localhost:4010/v1 pnpm dev:backend` and run `screens-live.json`. Queue, checks,
+  SSE and UI are real; the reasoning text is scripted and the HTML is the real US4 output of 28 Nov 2026.
+  Fig 3.14 (`build-trace-2-crop.png`, 3 Dec 2026) was made this way. Restart the backend without the override after.
 - Opening a story's prompt page starts a prompt draft when the story has none saved (it does not overwrite).
 - The ids in `vars` are local-DB ids; update them when the data changes. Each config hides the Next.js dev
   overlay through `beforeEach`.
