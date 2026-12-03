@@ -1,248 +1,410 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Hermit Craft Booking — Seat Map &amp; Attendees</title><link data-ui-kit="mui" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" />
-<style data-ui-kit="mui">
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KMUTT Lib Space Booking – Find a Room</title>
+<link data-ui-kit="shadcn" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+<style data-ui-kit="shadcn">
 
 :root {
-  --mui-text-primary: rgba(0,0,0,0.87);
-  --mui-text-secondary: rgba(0,0,0,0.6);
-  --mui-text-disabled: rgba(0,0,0,0.38);
-  --mui-divider: rgba(0,0,0,0.12);
-  --mui-background: #ffffff;
-  --mui-background-default: #fafafa;
-  --mui-error: #d32f2f;
-  --mui-success: #2e7d32;
-  --mui-warning: #ed6c02;
-  --mui-info: #0288d1;
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  /* Darker than shadcn's #737373, which is only 4.35:1 on the muted surface (WCAG AA needs 4.5). */
+  --muted-foreground: #666666;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #e7000b;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
-*, ::before, ::after { box-sizing: border-box; }
+*, ::before, ::after { box-sizing: border-box; border-color: var(--border); }
 body {
-  margin: 0; background: var(--mui-background-default); color: var(--mui-text-primary);
-  font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-size: 1rem; line-height: 1.5; letter-spacing: 0.00938em;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-
-/* Layout primitives (also accepts MuiContainer-root) */
-[data-layout="container"] { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
-@media (max-width: 600px) { [data-layout="container"] { padding-inline: 16px; } }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.MuiToggleButtonGroup-root { display: inline-flex; flex-wrap: wrap; border-radius: 4px; }
-.MuiToggleButton-root {
-  display: inline-flex; align-items: center; justify-content: center; padding: 11px; min-width: 48px; cursor: pointer;
-  border: 1px solid rgba(0,0,0,0.12); background: transparent; color: rgba(0,0,0,0.54);
-  font-family: inherit; font-weight: 500; font-size: 0.875rem; line-height: 1.75; text-transform: uppercase;
+[data-slot] :where(svg) { flex-shrink: 0; }
+:where([data-slot]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
 }
-.MuiToggleButton-root + .MuiToggleButton-root { margin-left: -1px; }
-.MuiToggleButton-root.Mui-selected, .MuiToggleButton-root:has(input:checked) { background: color-mix(in srgb, var(--mui-primary) 12%, transparent); color: var(--mui-primary-text); }
 
-/* Typography */
-.MuiTypography-root { margin: 0; }
-.MuiTypography-h1 { font-weight: 300; font-size: 6rem; line-height: 1.167; letter-spacing: -0.01562em; }
-.MuiTypography-h2 { font-weight: 300; font-size: 3.75rem; line-height: 1.2; letter-spacing: -0.00833em; }
-.MuiTypography-h3 { font-weight: 400; font-size: 3rem; line-height: 1.167; }
-.MuiTypography-h4 { font-weight: 400; font-size: 2.125rem; line-height: 1.235; letter-spacing: 0.00735em; }
-.MuiTypography-h5 { font-weight: 400; font-size: 1.5rem; line-height: 1.334; }
-.MuiTypography-h6 { font-weight: 500; font-size: 1.25rem; line-height: 1.6; letter-spacing: 0.0075em; }
-.MuiTypography-subtitle1 { font-weight: 400; font-size: 1rem; line-height: 1.75; letter-spacing: 0.00938em; }
-.MuiTypography-subtitle2 { font-weight: 500; font-size: 0.875rem; line-height: 1.57; letter-spacing: 0.00714em; }
-.MuiTypography-body1 { font-weight: 400; font-size: 1rem; line-height: 1.5; letter-spacing: 0.00938em; }
-.MuiTypography-body2 { font-weight: 400; font-size: 0.875rem; line-height: 1.43; letter-spacing: 0.01071em; }
-.MuiTypography-caption { font-weight: 400; font-size: 0.75rem; line-height: 1.66; letter-spacing: 0.03333em; }
-.MuiTypography-overline { font-weight: 400; font-size: 0.75rem; line-height: 2.66; letter-spacing: 0.08333em; text-transform: uppercase; }
-.MuiTypography-colorTextSecondary, .MuiTypography-root.text-secondary { color: var(--mui-text-secondary); }
+/* Layout primitives */
+[data-layout="container"] { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 1.5rem; }
+@media (max-width: 640px) { [data-layout="container"] { padding-inline: 1rem; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Toggle group (segmented choices: a radio/checkbox per item, visually hidden) */
+[data-slot="toggle-group"] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
+[data-slot="toggle-group-item"] {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: 2.25rem; min-width: 2.25rem; padding: 0 0.75rem; cursor: pointer; user-select: none;
+  border: 1px solid var(--input); border-radius: calc(var(--radius) - 2px); background: transparent;
+  color: var(--foreground); font-family: inherit; font-size: 0.875rem; font-weight: 500; white-space: nowrap;
+  box-shadow: var(--shadow-xs); transition: background-color .15s, color .15s;
+}
+[data-slot="toggle-group-item"]:hover { background: var(--muted); }
+[data-slot="toggle-group-item"][data-state="on"],
+[data-slot="toggle-group-item"]:has(input:checked) { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+[data-slot="toggle-group-item"]:has(input:focus-visible) { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
 
 /* Button */
-.MuiButton-root {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; position: relative;
-  min-width: 64px; padding: 6px 16px; border: 0; border-radius: 4px; cursor: pointer; text-decoration: none;
-  font-family: inherit; font-weight: 500; font-size: 0.875rem; line-height: 1.75; letter-spacing: 0.02857em; text-transform: uppercase;
-  background: transparent; color: var(--mui-primary-text);
-  transition: background-color 250ms cubic-bezier(0.4,0,0.2,1), box-shadow 250ms cubic-bezier(0.4,0,0.2,1);
+[data-slot="button"] {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  white-space: nowrap; border-radius: calc(var(--radius) - 2px); border: 1px solid transparent;
+  font-family: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1.25rem; text-decoration: none;
+  height: 2.25rem; padding: 0.5rem 1rem; cursor: pointer;
+  background: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-xs);
+  transition: background-color .15s, color .15s, box-shadow .15s;
 }
-.MuiButton-root svg { width: 20px; height: 20px; }
-.MuiButton-text { padding: 6px 8px; }
-.MuiButton-text:hover, .MuiButton-outlined:hover { background: color-mix(in srgb, var(--mui-primary) 4%, transparent); }
-.MuiButton-contained { background: var(--mui-primary); color: var(--mui-primary-contrast); box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12); }
-.MuiButton-contained:hover { background: color-mix(in srgb, var(--mui-primary) 85%, #000); box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12); }
-.MuiButton-outlined { padding: 5px 15px; border: 1px solid color-mix(in srgb, var(--mui-primary) 50%, transparent); }
-.MuiButton-colorSecondary { color: var(--mui-secondary-text); }
-.MuiButton-contained.MuiButton-colorSecondary { background: var(--mui-secondary); color: var(--mui-secondary-contrast); }
-.MuiButton-outlined.MuiButton-colorSecondary { border-color: color-mix(in srgb, var(--mui-secondary) 50%, transparent); }
-.MuiButton-colorError { color: var(--mui-error); }
-.MuiButton-contained.MuiButton-colorError { background: var(--mui-error); color: #fff; }
-.MuiButton-sizeSmall { padding: 4px 10px; font-size: 0.8125rem; }
-.MuiButton-outlined.MuiButton-sizeSmall { padding: 3px 9px; }
-.MuiButton-sizeLarge { padding: 8px 22px; font-size: 0.9375rem; }
-.MuiButton-outlined.MuiButton-sizeLarge { padding: 7px 21px; }
-.MuiButton-fullWidth { width: 100%; }
-.MuiButton-root.Mui-disabled, .MuiButton-root:disabled { color: var(--mui-text-disabled); box-shadow: none; pointer-events: none; }
-.MuiButton-contained.Mui-disabled, .MuiButton-contained:disabled { background: rgba(0,0,0,0.12); }
-.MuiIconButton-root {
-  display: inline-flex; align-items: center; justify-content: center; padding: 8px; border: 0; border-radius: 50%;
-  background: transparent; color: rgba(0,0,0,0.54); cursor: pointer;
-}
-.MuiIconButton-root:hover { background: rgba(0,0,0,0.04); }
-.MuiIconButton-root svg { width: 24px; height: 24px; }
-.MuiIconButton-colorPrimary { color: var(--mui-primary-text); }
+[data-slot="button"] svg { width: 1rem; height: 1rem; }
+[data-slot="button"]:hover { background: color-mix(in oklab, var(--primary) 90%, transparent); }
+[data-slot="button"][data-variant="destructive"] { background: var(--destructive); color: #fff; }
+[data-slot="button"][data-variant="destructive"]:hover { background: color-mix(in oklab, var(--destructive) 90%, transparent); }
+[data-slot="button"][data-variant="outline"] { background: var(--background); color: var(--foreground); border-color: var(--border); }
+[data-slot="button"][data-variant="outline"]:hover,
+[data-slot="button"][data-variant="ghost"]:hover { background: var(--accent); color: var(--accent-foreground); }
+[data-slot="button"][data-variant="secondary"] { background: var(--secondary); color: var(--secondary-foreground); }
+[data-slot="button"][data-variant="secondary"]:hover { background: color-mix(in oklab, var(--secondary) 80%, var(--foreground) 5%); }
+[data-slot="button"][data-variant="ghost"] { background: transparent; color: var(--foreground); box-shadow: none; }
+[data-slot="button"][data-variant="link"] { background: transparent; color: var(--primary-text); box-shadow: none; text-underline-offset: 4px; }
+[data-slot="button"][data-variant="link"]:hover { text-decoration: underline; background: transparent; }
+[data-slot="button"][data-size="sm"] { height: 2rem; gap: 0.375rem; padding: 0 0.75rem; }
+[data-slot="button"][data-size="lg"] { height: 2.5rem; padding: 0 1.5rem; }
+[data-slot="button"][data-size="icon"] { width: 2.25rem; height: 2.25rem; padding: 0; }
+[data-slot="button"]:disabled, [data-slot="button"][aria-disabled="true"] { opacity: .5; pointer-events: none; }
 
-/* Surfaces */
-.MuiPaper-root { background: var(--mui-background); color: var(--mui-text-primary); border-radius: 4px; }
-.MuiPaper-elevation0 { box-shadow: none; }
-.MuiPaper-elevation1 { box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12); }
-.MuiPaper-elevation2 { box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12); }
-.MuiPaper-elevation4 { box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12); }
-.MuiPaper-elevation8 { box-shadow: 0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12); }
-.MuiPaper-outlined { border: 1px solid var(--mui-divider); box-shadow: none; }
-.MuiCard-root { overflow: hidden; background: var(--mui-background); border-radius: 4px; box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12); }
-.MuiCardHeader-root { display: flex; align-items: center; gap: 16px; padding: 16px; }
-.MuiCardHeader-content { flex: 1 1 auto; }
-.MuiCardHeader-title { margin: 0; font-size: 1.5rem; font-weight: 400; line-height: 1.334; }
-.MuiCardHeader-subheader { margin: 0; font-size: 0.875rem; color: var(--mui-text-secondary); }
-.MuiCardContent-root { padding: 16px; }
-.MuiCardContent-root:last-child { padding-bottom: 24px; }
-.MuiCardActions-root { display: flex; align-items: center; gap: 8px; padding: 8px; }
-.MuiAppBar-root {
-  display: flex; flex-direction: column; width: 100%; flex-shrink: 0; box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);
-  background: var(--mui-primary); color: var(--mui-primary-contrast);
+/* Form controls */
+[data-slot="label"] { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; line-height: 1; user-select: none; }
+[data-slot="input"], [data-slot="select"], [data-slot="textarea"] {
+  width: 100%; min-width: 0; border: 1px solid var(--input); border-radius: calc(var(--radius) - 2px);
+  background: transparent; color: var(--foreground); font: inherit; font-size: 0.875rem;
+  box-shadow: var(--shadow-xs); outline: none; transition: border-color .15s, box-shadow .15s;
 }
-.MuiAppBar-colorDefault { background: #f5f5f5; color: var(--mui-text-primary); }
-.MuiAppBar-colorSecondary { background: var(--mui-secondary); color: var(--mui-secondary-contrast); }
-.MuiToolbar-root { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 0 24px; }
-.MuiContainer-root { width: 100%; margin: 0 auto; padding: 0 16px; }
-.MuiContainer-maxWidthLg { max-width: 1200px; }
-.MuiContainer-maxWidthMd { max-width: 900px; }
-.MuiContainer-maxWidthSm { max-width: 600px; }
-@media (min-width: 600px) { .MuiContainer-root { padding: 0 24px; } .MuiToolbar-root { min-height: 64px; } }
+[data-slot="input"], [data-slot="select"] { height: 2.25rem; padding: 0.25rem 0.75rem; }
+[data-slot="textarea"] { min-height: 4rem; padding: 0.5rem 0.75rem; resize: vertical; }
+[data-slot="select"] {
+  appearance: none; padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.5rem center;
+}
+[data-slot="input"]::placeholder, [data-slot="textarea"]::placeholder { color: var(--muted-foreground); }
+[data-slot="input"]:focus-visible, [data-slot="select"]:focus-visible, [data-slot="textarea"]:focus-visible {
+  border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+[data-slot="input"][aria-invalid="true"], [data-slot="textarea"][aria-invalid="true"] { border-color: var(--destructive); }
+[data-slot="checkbox"], [data-slot="radio-group-item"] { width: 1rem; height: 1rem; accent-color: var(--primary); margin: 0; }
+[data-slot="switch"] {
+  display: inline-flex; align-items: center; width: 2rem; height: 1.15rem; padding: 1px;
+  border-radius: 9999px; border: 1px solid transparent; background: var(--input); box-shadow: var(--shadow-xs); cursor: pointer;
+}
+[data-slot="switch"][data-state="checked"] { background: var(--primary); }
+[data-slot="switch-thumb"] { display: block; width: 1rem; height: 1rem; border-radius: 9999px; background: var(--background); transition: transform .15s; }
+[data-slot="switch"][data-state="checked"] [data-slot="switch-thumb"] { transform: translateX(calc(100% - 2px)); }
+[data-slot="form-item"] { display: grid; gap: 0.5rem; }
+[data-slot="form-description"] { color: var(--muted-foreground); font-size: 0.875rem; margin: 0; }
+[data-slot="form-message"] { color: var(--destructive); font-size: 0.875rem; margin: 0; }
 
-/* Text fields (outlined, label kept visible above the value) */
-.MuiTextField-root, .MuiFormControl-root { display: inline-flex; flex-direction: column; position: relative; min-width: 0; margin: 0; border: 0; padding: 0; vertical-align: top; }
-.MuiFormControl-fullWidth { width: 100%; }
-.MuiInputLabel-root {
-  position: absolute; top: -8px; left: 10px; z-index: 1; padding: 0 4px; background: var(--mui-background);
-  font-size: 0.75rem; line-height: 1.4375em; letter-spacing: 0.00938em; color: var(--mui-text-secondary);
+/* Card */
+[data-slot="card"] {
+  display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem 0;
+  background: var(--card); color: var(--card-foreground);
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow-sm);
 }
-.MuiOutlinedInput-root, .MuiInputBase-root {
-  position: relative; display: inline-flex; align-items: center; width: 100%; border-radius: 4px;
-  border: 1px solid rgba(0,0,0,0.23); background: var(--mui-background); color: var(--mui-text-primary);
-}
-.MuiOutlinedInput-root:hover { border-color: var(--mui-text-primary); }
-.MuiOutlinedInput-root:focus-within { border-color: var(--mui-primary); box-shadow: inset 0 0 0 1px var(--mui-primary); }
-.MuiTextField-root:focus-within .MuiInputLabel-root { color: var(--mui-primary); }
-.MuiInputBase-input, .MuiOutlinedInput-input, .MuiNativeSelect-select {
-  width: 100%; min-width: 0; padding: 16.5px 14px; border: 0; outline: 0; background: transparent;
-  font: inherit; font-size: 1rem; color: inherit; appearance: none;
-}
-.MuiInputBase-sizeSmall .MuiInputBase-input, .MuiInputBase-sizeSmall .MuiOutlinedInput-input { padding: 8.5px 14px; }
-.MuiInputBase-multiline { padding: 0; }
-.MuiNativeSelect-select {
-  padding-right: 32px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='rgba(0,0,0,0.54)'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 7px center;
-}
-.MuiFormHelperText-root { margin: 3px 14px 0; font-size: 0.75rem; line-height: 1.66; letter-spacing: 0.03333em; color: var(--mui-text-secondary); }
-.MuiFormControl-root.Mui-error .MuiOutlinedInput-root, .MuiOutlinedInput-root.Mui-error { border-color: var(--mui-error); }
-.Mui-error .MuiInputLabel-root, .MuiFormHelperText-root.Mui-error { color: var(--mui-error); }
-.MuiFormControlLabel-root { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-.MuiCheckbox-input, .MuiRadio-input, .MuiSwitch-input { width: 18px; height: 18px; margin: 0 4px; accent-color: var(--mui-primary); }
-.MuiFormLabel-root { font-size: 1rem; color: var(--mui-text-secondary); }
+[data-slot="card-header"] { display: grid; grid-auto-rows: min-content; align-items: start; gap: 0.375rem; padding: 0 1.5rem; }
+[data-slot="card-header"]:has([data-slot="card-action"]) { grid-template-columns: 1fr auto; }
+[data-slot="card-title"] { margin: 0; font-weight: 600; line-height: 1; font-size: 1rem; }
+[data-slot="card-description"] { margin: 0; color: var(--muted-foreground); font-size: 0.875rem; }
+[data-slot="card-action"] { grid-column-start: 2; grid-row: span 2 / span 2; align-self: start; justify-self: end; }
+[data-slot="card-content"] { padding: 0 1.5rem; }
+[data-slot="card-footer"] { display: flex; align-items: center; gap: 0.5rem; padding: 0 1.5rem; }
 
-/* Chip */
-.MuiChip-root {
-  display: inline-flex; align-items: center; justify-content: center; height: 32px; max-width: 100%;
-  border-radius: 16px; border: 0; background: rgba(0,0,0,0.08); color: var(--mui-text-primary);
-  font-family: inherit; font-size: 0.8125rem; white-space: nowrap; vertical-align: middle;
+/* Badge */
+[data-slot="badge"] {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; width: fit-content;
+  white-space: nowrap; border-radius: calc(var(--radius) - 2px); border: 1px solid transparent;
+  padding: 0.125rem 0.5rem; font-size: 0.75rem; font-weight: 500; line-height: 1rem;
+  background: var(--primary); color: var(--primary-foreground);
 }
-.MuiChip-label { padding: 0 12px; overflow: hidden; text-overflow: ellipsis; }
-.MuiChip-outlined { background: transparent; border: 1px solid #bdbdbd; }
-.MuiChip-colorPrimary { background: var(--mui-primary); color: var(--mui-primary-contrast); }
-.MuiChip-outlined.MuiChip-colorPrimary { background: transparent; color: var(--mui-primary-text); border-color: color-mix(in srgb, var(--mui-primary) 70%, transparent); }
-.MuiChip-colorSecondary { background: var(--mui-secondary); color: var(--mui-secondary-contrast); }
-.MuiChip-colorSuccess { background: var(--mui-success); color: #fff; }
-.MuiChip-colorError { background: var(--mui-error); color: #fff; }
-.MuiChip-sizeSmall { height: 24px; }
-.MuiChip-sizeSmall .MuiChip-label { padding: 0 8px; }
+[data-slot="badge"] svg { width: 0.75rem; height: 0.75rem; }
+[data-slot="badge"][data-variant="secondary"] { background: var(--secondary); color: var(--secondary-foreground); }
+[data-slot="badge"][data-variant="destructive"] { background: var(--destructive); color: #fff; }
+[data-slot="badge"][data-variant="outline"] { background: transparent; color: var(--foreground); border-color: var(--border); }
 
 /* Alert */
-.MuiAlert-root { display: flex; padding: 6px 16px; border-radius: 4px; font-size: 0.875rem; line-height: 1.43; letter-spacing: 0.01071em; }
-.MuiAlert-icon { display: flex; margin-right: 12px; padding: 7px 0; opacity: 0.9; font-size: 22px; }
-.MuiAlert-icon svg { width: 22px; height: 22px; }
-.MuiAlert-message { padding: 8px 0; min-width: 0; overflow: auto; }
-.MuiAlert-action { display: flex; align-items: flex-start; margin-left: auto; padding: 4px 0 0 16px; margin-right: -8px; }
-.MuiAlertTitle-root { margin: -2px 0 0.35em; font-weight: 500; font-size: 1rem; line-height: 1.5; }
-.MuiAlert-standardSuccess { background: rgb(237,247,237); color: rgb(30,70,32); }
-.MuiAlert-standardInfo { background: rgb(229,246,253); color: rgb(1,67,97); }
-.MuiAlert-standardWarning { background: rgb(255,244,229); color: rgb(102,60,0); }
-.MuiAlert-standardError { background: rgb(253,237,237); color: rgb(95,33,32); }
-.MuiAlert-filledSuccess { background: var(--mui-success); color: #fff; }
-.MuiAlert-filledError { background: var(--mui-error); color: #fff; }
+[data-slot="alert"] {
+  position: relative; display: grid; grid-template-columns: 0 1fr; align-items: start; row-gap: 0.125rem;
+  width: 100%; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1rem;
+  font-size: 0.875rem; background: var(--card); color: var(--card-foreground);
+}
+[data-slot="alert"]:has(> svg) { grid-template-columns: 1rem 1fr; column-gap: 0.75rem; }
+[data-slot="alert"] > svg { width: 1rem; height: 1rem; transform: translateY(0.125rem); }
+[data-slot="alert"][data-variant="destructive"] { color: var(--destructive); }
+[data-slot="alert-title"] { grid-column-start: 2; min-height: 1rem; font-weight: 500; letter-spacing: -0.01em; }
+[data-slot="alert-description"] { grid-column-start: 2; display: grid; gap: 0.25rem; color: var(--muted-foreground); }
 
 /* Tabs */
-.MuiTabs-root { display: flex; min-height: 48px; overflow: hidden; border-bottom: 1px solid var(--mui-divider); }
-.MuiTabs-flexContainer { display: flex; }
-.MuiTab-root {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 90px; max-width: 360px; min-height: 48px;
-  padding: 12px 16px; border: 0; background: transparent; cursor: pointer; text-decoration: none;
-  font-family: inherit; font-weight: 500; font-size: 0.875rem; line-height: 1.25; letter-spacing: 0.02857em; text-transform: uppercase;
-  color: var(--mui-text-secondary);
+[data-slot="tabs"] { display: flex; flex-direction: column; gap: 0.5rem; }
+[data-slot="tabs-list"] {
+  display: inline-flex; align-items: center; justify-content: center; width: fit-content; height: 2.25rem;
+  padding: 3px; border-radius: var(--radius); background: var(--muted); color: var(--muted-foreground);
 }
-.MuiTab-root.Mui-selected, .MuiTab-root[aria-selected="true"] { color: var(--mui-primary-text); box-shadow: inset 0 -2px 0 var(--mui-primary); }
+[data-slot="tabs-trigger"] {
+  display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: 0.375rem;
+  height: calc(100% - 1px); padding: 0.25rem 0.5rem; border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 2px); background: transparent; color: inherit;
+  font: inherit; font-size: 0.875rem; font-weight: 500; white-space: nowrap; cursor: pointer; text-decoration: none;
+}
+[data-slot="tabs-trigger"][data-state="active"], [data-slot="tabs-trigger"][aria-selected="true"] {
+  background: var(--background); color: var(--foreground); box-shadow: var(--shadow-sm);
+}
+[data-slot="tabs-content"] { flex: 1; outline: none; }
 
 /* Table */
-.MuiTableContainer-root { width: 100%; overflow-x: auto; }
-.MuiTable-root { width: 100%; border-collapse: collapse; border-spacing: 0; display: table; }
-.MuiTableCell-root {
-  display: table-cell; padding: 16px; text-align: left; vertical-align: inherit;
-  border-bottom: 1px solid rgba(224,224,224,1); font-size: 0.875rem; line-height: 1.43; letter-spacing: 0.01071em;
-}
-.MuiTableCell-head { font-weight: 500; line-height: 1.5rem; color: var(--mui-text-primary); }
-.MuiTableCell-sizeSmall { padding: 6px 16px; }
-.MuiTableRow-hover:hover { background: rgba(0,0,0,0.04); }
-.MuiTableRow-root.Mui-selected { background: color-mix(in srgb, var(--mui-primary) 8%, transparent); }
+[data-slot="table-container"] { position: relative; width: 100%; overflow-x: auto; }
+[data-slot="table"] { width: 100%; caption-side: bottom; border-collapse: collapse; font-size: 0.875rem; }
+[data-slot="table-header"] [data-slot="table-row"] { border-bottom: 1px solid var(--border); }
+[data-slot="table-row"] { border-bottom: 1px solid var(--border); transition: background-color .15s; }
+[data-slot="table-body"] [data-slot="table-row"]:last-child { border-bottom: 0; }
+[data-slot="table-body"] [data-slot="table-row"]:hover { background: color-mix(in oklab, var(--muted) 50%, transparent); }
+[data-slot="table-row"][data-state="selected"] { background: var(--muted); }
+[data-slot="table-head"] { height: 2.5rem; padding: 0 0.5rem; text-align: left; vertical-align: middle; font-weight: 500; white-space: nowrap; color: var(--foreground); }
+[data-slot="table-cell"] { padding: 0.5rem; vertical-align: middle; white-space: nowrap; }
+[data-slot="table-footer"] { background: color-mix(in oklab, var(--muted) 50%, transparent); font-weight: 500; border-top: 1px solid var(--border); }
+[data-slot="table-caption"] { margin-top: 1rem; color: var(--muted-foreground); font-size: 0.875rem; }
 
-/* Lists, divider, avatar, progress, badges */
-.MuiList-root { margin: 0; padding: 8px 0; list-style: none; position: relative; }
-.MuiListItem-root { display: flex; align-items: center; gap: 16px; position: relative; padding: 8px 16px; text-align: left; }
-.MuiListItemButton-root { display: flex; align-items: center; gap: 16px; width: 100%; padding: 8px 16px; border: 0; background: transparent; cursor: pointer; text-align: left; color: inherit; text-decoration: none; font: inherit; }
-.MuiListItemButton-root:hover { background: rgba(0,0,0,0.04); }
-.MuiListItemButton-root.Mui-selected { background: color-mix(in srgb, var(--mui-primary) 8%, transparent); }
-.MuiListItemIcon-root { display: inline-flex; min-width: 40px; color: rgba(0,0,0,0.54); }
-.MuiListItemText-root { flex: 1 1 auto; min-width: 0; margin: 4px 0; }
-.MuiListItemText-primary { display: block; font-size: 1rem; line-height: 1.5; }
-.MuiListItemText-secondary { display: block; font-size: 0.875rem; line-height: 1.43; color: var(--mui-text-secondary); }
-.MuiDivider-root { margin: 0; flex-shrink: 0; border: 0; border-bottom: 1px solid var(--mui-divider); }
-.MuiDivider-vertical { border-bottom: 0; border-right: 1px solid var(--mui-divider); align-self: stretch; height: auto; }
-.MuiAvatar-root {
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; overflow: hidden;
-  width: 40px; height: 40px; border-radius: 50%; background: #bdbdbd; color: #fff; font-size: 1.25rem; line-height: 1;
-}
-.MuiAvatar-img { width: 100%; height: 100%; object-fit: cover; }
-.MuiLinearProgress-root { position: relative; overflow: hidden; display: block; height: 4px; background: color-mix(in srgb, var(--mui-primary) 30%, #fff); }
-.MuiLinearProgress-bar { height: 100%; background: var(--mui-primary); }
-.MuiBadge-badge {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px;
-  border-radius: 10px; background: var(--mui-primary); color: var(--mui-primary-contrast); font-size: 0.75rem; font-weight: 500;
-}
+/* Separator, Avatar, Progress, Skeleton */
+[data-slot="separator"] { flex-shrink: 0; background: var(--border); border: 0; margin: 0; height: 1px; width: 100%; }
+[data-slot="separator"][data-orientation="vertical"] { height: auto; width: 1px; align-self: stretch; }
+[data-slot="avatar"] { position: relative; display: flex; width: 2rem; height: 2rem; flex-shrink: 0; overflow: hidden; border-radius: 9999px; }
+[data-slot="avatar-image"] { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
+[data-slot="avatar-fallback"] { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border-radius: 9999px; background: var(--muted); font-size: 0.75rem; font-weight: 500; }
+[data-slot="progress"] { position: relative; height: 0.5rem; width: 100%; overflow: hidden; border-radius: 9999px; background: color-mix(in oklab, var(--primary) 20%, transparent); }
+[data-slot="progress-indicator"] { height: 100%; background: var(--primary); }
+[data-slot="skeleton"] { border-radius: calc(var(--radius) - 2px); background: var(--accent); }
 
-/* Navigation */
-.MuiBottomNavigation-root { display: flex; justify-content: center; height: 56px; background: var(--mui-background); box-shadow: 0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12); }
-.MuiBottomNavigationAction-root {
-  flex: 1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  max-width: 168px; padding: 6px 12px; border: 0; background: transparent; color: var(--mui-text-secondary);
-  font-family: inherit; font-size: 0.75rem; text-decoration: none; cursor: pointer;
-}
-.MuiBottomNavigationAction-root.Mui-selected { color: var(--mui-primary); font-size: 0.875rem; }
-.MuiBreadcrumbs-ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--mui-text-secondary); }
-.MuiLink-root { color: var(--mui-primary-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--mui-primary) 40%, transparent); }
+/* Breadcrumb */
+[data-slot="breadcrumb-list"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; color: var(--muted-foreground); }
+[data-slot="breadcrumb-item"] { display: inline-flex; align-items: center; gap: 0.375rem; }
+[data-slot="breadcrumb-link"] { color: inherit; text-decoration: none; }
+[data-slot="breadcrumb-link"]:hover { color: var(--foreground); }
+[data-slot="breadcrumb-page"] { color: var(--foreground); font-weight: 400; }
 
 /* Overlays shown statically */
-.MuiDialog-paper { margin: 32px auto; max-width: 600px; background: var(--mui-background); border-radius: 4px; box-shadow: 0px 11px 15px -7px rgba(0,0,0,0.2),0px 24px 38px 3px rgba(0,0,0,0.14),0px 9px 46px 8px rgba(0,0,0,0.12); }
-.MuiDialogTitle-root { margin: 0; padding: 16px 24px; font-size: 1.25rem; font-weight: 500; line-height: 1.6; }
-.MuiDialogContent-root { padding: 20px 24px; }
-.MuiDialogActions-root { display: flex; justify-content: flex-end; gap: 8px; padding: 8px; }
-.MuiSnackbarContent-root {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 16px; border-radius: 4px;
-  background: rgb(50,50,50); color: #fff; font-size: 0.875rem; box-shadow: 0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12);
+[data-slot="dialog-overlay"], [data-slot="sheet-overlay"] { position: fixed; inset: 0; background: rgb(0 0 0 / 0.5); }
+[data-slot="dialog-content"] {
+  display: grid; gap: 1rem; width: 100%; max-width: 32rem; padding: 1.5rem; margin: 0 auto;
+  background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg);
 }
+[data-slot="dialog-header"], [data-slot="sheet-header"] { display: flex; flex-direction: column; gap: 0.5rem; }
+[data-slot="dialog-footer"], [data-slot="sheet-footer"] { display: flex; justify-content: flex-end; gap: 0.5rem; }
+[data-slot="dialog-title"], [data-slot="sheet-title"] { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1; }
+[data-slot="dialog-description"], [data-slot="sheet-description"] { margin: 0; color: var(--muted-foreground); font-size: 0.875rem; }
+[data-slot="sheet-content"] { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; background: var(--background); box-shadow: var(--shadow-lg); }
+[data-slot="popover-content"], [data-slot="dropdown-menu-content"], [data-slot="tooltip-content"] {
+  border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); background: var(--popover); color: var(--popover-foreground);
+  padding: 0.25rem; box-shadow: var(--shadow-lg);
+}
+[data-slot="popover-content"] { padding: 1rem; width: 18rem; }
+[data-slot="tooltip-content"] { background: var(--foreground); color: var(--background); padding: 0.375rem 0.75rem; font-size: 0.75rem; border: 0; }
+[data-slot="dropdown-menu-item"] { display: flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.5rem; border-radius: calc(var(--radius) - 4px); font-size: 0.875rem; }
+[data-slot="dropdown-menu-item"]:hover { background: var(--accent); color: var(--accent-foreground); }
 
-:root { --mui-primary: #F2652A; --mui-primary-contrast: #0A0A0A; --mui-primary-text: #C65322; --mui-secondary: #FFB81C; --mui-secondary-contrast: #0A0A0A; --mui-secondary-text: #996E11; --brand-primary: #F2652A; --brand-primary-foreground: #0A0A0A; --brand-primary-text: #C65322; --brand-secondary: #FFB81C; --brand-secondary-foreground: #0A0A0A; --brand-secondary-text: #996E11; --brand-accent: #1E1E1E; --brand-accent-foreground: #FFFFFF; --brand-accent-text: #1E1E1E; }
+:root { --primary: #F52E2E; --primary-foreground: #0A0A0A; --ring: #F52E2E; --primary-text: #E12A2A; --brand-primary: #F52E2E; --brand-primary-foreground: #0A0A0A; --brand-primary-text: #E12A2A; --brand-secondary: #F59E0B; --brand-secondary-foreground: #0A0A0A; --brand-secondary-text: #A26807; --brand-accent: #1E1E1E; --brand-accent-foreground: #FFFFFF; --brand-accent-text: #1E1E1E; }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" /><style>:root{--brand-primary:#F2652A;--brand-primary-foreground:#fff;--brand-secondary:#FFB81C;--brand-secondary-foreground:#1E1E1E;--brand-accent:#1E1E1E;--brand-accent-foreground:#fff}*{box-sizing:border-box}body{margin:0;font-family:Roboto,Arial,sans-serif;background:#fafafa;color:#1E1E1E}main{padding:24px 0 64px}.section{background:#fff;border-radius:12px;padding:20px;margin-bottom:24px}.grid{display:grid;gap:24px}@media(min-width:1024px){.grid-2{grid-template-columns:1.1fr 1.9fr}}.appbar{background:var(--brand-accent);color:#fff}.appbar .MuiToolbar-root{display:flex;align-items:center;gap:12px;padding:10px 24px;flex-wrap:wrap;row-gap:10px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}.appbar .MuiChip-label{color:#fff}.appbar .MuiChip-outlined{border-color:rgba(255,255,255,.4)}.intro{margin:0 0 8px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:12px;color:#4a4a4a}.legend span{display:inline-flex;align-items:center;gap:8px}.dot{width:14px;height:14px;border-radius:3px;display:inline-block}.d-free{background:#fff;box-shadow:inset 0 0 0 1px #ddd}.d-taken{background:#e1e1e1}.d-adj{background:#fff8e1;box-shadow:inset 0 0 0 2px var(--brand-secondary)}.d-sel{background:var(--brand-primary)}.seat-grid{display:grid;grid-template-columns:repeat(8,minmax(48px,1fr));gap:12px;margin-top:16px}.seat{height:56px;border-radius:10px;font-weight:500}.seat.seat-free{background:#fff;box-shadow:inset 0 0 0 1px #ddd;color:#1E1E1E}.seat.seat-taken{background:#e1e1e1;color:#626262;cursor:not-allowed}.seat.seat-adjacent{background:#fff8e1;box-shadow:inset 0 0 0 2px var(--brand-secondary);color:#1E1E1E}.seat.seat-selected{background:var(--brand-primary);color:var(--brand-primary-foreground)}.action-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:stretch}#bookBtn{flex:1 1 auto;height:56px}.summary-chips{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){main{padding:16px 0 48px}.section{padding:16px}.seat-grid{grid-template-columns:repeat(4,1fr);gap:10px}.seat{height:52px}.action-row{flex-direction:column}#bookBtn{width:100%}}</style></head><body><header class="MuiPaper-root MuiAppBar-root MuiAppBar-colorDefault appbar"><div class="MuiContainer-root MuiContainer-maxWidthLg MuiToolbar-root"><span class="brand"><svg width="26" height="26" viewbox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 20,7 12,11.5 4,7" fill="#FFB81C"></polygon><polygon points="4,7 12,11.5 12,21.5 4,17" fill="#F2652A"></polygon><polygon points="20,7 12,11.5 12,21.5 20,17" fill="#c8531f"></polygon></svg>Hermit Craft</span><span class="MuiChip-root MuiChip-outlined"><span class="MuiChip-label">Season 12 • 18 Jan 2026</span></span><div style="margin-left:auto;display:flex;gap:8px"><button type="button" class="MuiButton-root MuiButton-outlined MuiButton-sizeSmall">Sign in</button><button type="button" class="MuiButton-root MuiButton-contained MuiButton-colorSecondary MuiButton-sizeSmall">My bookings</button></div></div></header><main><div class="MuiContainer-root MuiContainer-maxWidthLg"><h1 class="MuiTypography-root MuiTypography-h4 intro">Reserve your seat</h1><p class="MuiTypography-root MuiTypography-body1" style="margin:0 0 24px">Hermit Craft Seasonal Event — 18 Jan 2026, 19:00 UTC. Find a friend and sit next to them.</p><div class="grid grid-2"><section class="section MuiPaper-root MuiPaper-elevation1" aria-labelledby="attTitle"><div class="MuiCardHeader-root"><div class="MuiCardHeader-content"><h2 class="MuiTypography-root MuiTypography-h6 MuiCardHeader-title" id="attTitle">Event attendees</h2><p class="MuiTypography-root MuiTypography-body2 MuiCardHeader-subheader">92 booked • 128 seats</p></div></div><div class="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth" style="margin:8px 0 16px"><label class="MuiInputLabel-root MuiOutlinedInput-notched" for="search">Search player</label><div class="MuiOutlinedInput-root MuiInputBase-root MuiOutlinedInput-notched"><input class="MuiOutlinedInput-input MuiInputBase-input" id="search" type="search" placeholder="Mint, Alex, etc" /></div></div><div role="radiogroup" aria-label="Role filter" class="MuiToggleButtonGroup-root MuiToggleButtonGroup-exclusive MuiToggleButtonGroup-standard" style="margin-bottom:16px"><label class="MuiToggleButton-root MuiToggleButton-sizeMedium Mui-selected"><input type="radio" class="MuiCheckbox-input sr-only" name="role" value="all" checked />All</label><label class="MuiToggleButton-root MuiToggleButton-sizeMedium"><input type="radio" class="MuiCheckbox-input sr-only" name="role" value="builder" />Builder</label><label class="MuiToggleButton-root MuiToggleButton-sizeMedium"><input type="radio" class="MuiCheckbox-input sr-only" name="role" value="decorator" />Decorator</label><label class="MuiToggleButton-root MuiToggleButton-sizeMedium"><input type="radio" class="MuiCheckbox-input sr-only" name="role" value="survival" />Survival</label></div><ul class="MuiList-root"><li class="MuiListItem-root"><div class="MuiListItemButton-root"><div class="MuiListItemIcon-root"><div class="MuiAvatar-root" style="background:var(--brand-primary);color:#fff;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:500">M</div></div><div class="MuiListItemText-root"><span class="MuiListItemText-primary MuiTypography-root MuiTypography-body1">Mint</span><span class="MuiListItemText-secondary MuiTypography-root MuiTypography-caption">Builder • Seat B12</span></div><span class="MuiChip-root MuiChip-outlined" style="margin-left:8px"><span class="MuiChip-label">Friend</span></span></div></li><li class="MuiListItem-root"><div class="MuiListItemButton-root Mui-selected"><div class="MuiListItemIcon-root"><div class="MuiAvatar-root" style="background:var(--brand-secondary);color:#1E1E1E;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:500">A</div></div><div class="MuiListItemText-root"><span class="MuiListItemText-primary MuiTypography-root MuiTypography-body1">Alex_Redstone</span><span class="MuiListItemText-secondary MuiTypography-root MuiTypography-caption">Decorator • Seat C07</span></div><span class="MuiChip-root MuiChip-outlined MuiChip-colorPrimary" style="margin-left:8px"><span class="MuiChip-label">Selected</span></span></div></li><li class="MuiListItem-root"><div class="MuiListItemButton-root"><div class="MuiListItemIcon-root"><div class="MuiAvatar-root" style="background:#1E1E1E;color:#fff;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:500">J</div></div><div class="MuiListItemText-root"><span class="MuiListItemText-primary MuiTypography-root MuiTypography-body1">Juno_Survival</span><span class="MuiListItemText-secondary MuiTypography-root MuiTypography-caption">Survival • Seat C08</span></div></div></li><li class="MuiListItem-root"><div class="MuiListItemButton-root"><div class="MuiListItemIcon-root"><div class="MuiAvatar-root" style="background:#1E1E1E;color:#fff;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:500">K</div></div><div class="MuiListItemText-root"><span class="MuiListItemText-primary MuiTypography-root MuiTypography-body1">Kai_Builds</span><span class="MuiListItemText-secondary MuiTypography-root MuiTypography-caption">Builder • Seat D14</span></div></div></li></ul><div role="alert" class="MuiPaper-root MuiAlert-root MuiAlert-standardInfo" style="margin-top:16px"><div class="MuiAlert-message"><div class="MuiAlertTitle-root">Friend selected</div>Alex_Redstone is at C07. Adjacent seats C06, C08, B07, D07 are highlighted.</div></div></section><section class="section MuiPaper-root MuiPaper-elevation1" aria-labelledby="mapTitle"><div class="MuiCardHeader-root"><div class="MuiCardHeader-content"><h2 class="MuiTypography-root MuiTypography-h6 MuiCardHeader-title" id="mapTitle">Seat map</h2><p class="MuiTypography-root MuiTypography-body2 MuiCardHeader-subheader">Click a free seat to select. Adjacent to Alex_Redstone.</p></div></div><div class="legend" aria-hidden="true"><span><i class="dot d-free"></i>Free</span><span><i class="dot d-taken"></i>Taken</span><span><i class="dot d-adj"></i>Adjacent</span><span><i class="dot d-sel"></i>Selected</span></div><p class="MuiTypography-root MuiTypography-caption" style="margin-top:8px">White free, grey taken, gold outline adjacent, orange selected.</p><div class="seat-grid" role="group" aria-label="Seat map, rows A to D, 8 seats per row"><button type="button" class="MuiButton-root MuiButton-text seat seat-taken" aria-label="A1, taken" aria-disabled="true">A1</button><button type="button" class="MuiButton-root MuiButton-text seat seat-taken" aria-label="A2, taken" aria-disabled="true">A2</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="A3, free" aria-pressed="false">A3</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="A4, free" aria-pressed="false">A4</button><button type="button" class="MuiButton-root MuiButton-text seat seat-taken" aria-label="A5, taken" aria-disabled="true">A5</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="A6, free" aria-pressed="false">A6</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="A7, free" aria-pressed="false">A7</button><button type="button" class="MuiButton-root MuiButton-text seat seat-taken" aria-label="A8, taken" aria-disabled="true">A8</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="B1, free" aria-pressed="false">B1</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="B2, free" aria-pressed="false">B2</button><button type="button" class="MuiButton-root MuiButton-text seat seat-taken" aria-label="B3, taken" aria-disabled="true">B3</button><button type="button" class="MuiButton-root MuiButton-text seat seat-taken" aria-label="B4, taken" aria-disabled="true">B4</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="B5, free" aria-pressed="false">B5</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="B6, free" aria-pressed="false">B6</button><button type="button" class="MuiButton-root MuiButton-text seat seat-adjacent" aria-label="B7, adjacent" aria-pressed="false">B7</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="B8, free" aria-pressed="false">B8</button><button type="button" class="MuiButton-root MuiButton-text seat seat-taken" aria-label="C1, taken" aria-disabled="true">C1</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="C2, free" aria-pressed="false">C2</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="C3, free" aria-pressed="false">C3</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="C4, free" aria-pressed="false">C4</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="C5, free" aria-pressed="false">C5</button><button type="button" class="MuiButton-root MuiButton-text seat seat-adjacent seat-selected" aria-label="C6, adjacent, selected" aria-pressed="true">C6</button><button type="button" class="MuiButton-root MuiButton-text seat seat-taken" aria-label="C7, Alex_Redstone" aria-disabled="true">C7</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="C8, free" aria-pressed="false">C8</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="D1, free" aria-pressed="false">D1</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="D2, free" aria-pressed="false">D2</button><button type="button" class="MuiButton-root MuiButton-text seat seat-taken" aria-label="D3, taken" aria-disabled="true">D3</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="D4, free" aria-pressed="false">D4</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="D5, free" aria-pressed="false">D5</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="D6, free" aria-pressed="false">D6</button><button type="button" class="MuiButton-root MuiButton-text seat seat-adjacent" aria-label="D7, adjacent" aria-pressed="false">D7</button><button type="button" class="MuiButton-root MuiButton-text seat seat-free" aria-label="D8, free" aria-pressed="false">D8</button></div><div class="action-row"><button type="button" id="bookBtn" class="MuiButton-root MuiButton-contained MuiButton-sizeLarge MuiButton-fullWidth">Book seat C6</button><button type="button" class="MuiButton-root MuiButton-outlined MuiButton-sizeLarge">Clear selection</button></div><div class="MuiCardActions-root summary-chips" style="margin-top:12px"><span class="MuiChip-root MuiChip-outlined"><span class="MuiChip-label">Role: Decorator</span></span><span class="MuiChip-root MuiChip-outlined"><span class="MuiChip-label">Price: 12 MC</span></span><span class="MuiChip-root MuiChip-outlined"><span class="MuiChip-label">Next to Alex_Redstone</span></span></div><p class="MuiTypography-root MuiTypography-caption" style="margin-top:12px">Payment due in 5 minutes. Free to cancel until 1 hour before the event.</p></section></div></div></main><footer style="padding:24px;background:var(--brand-accent);color:#fff"><div class="MuiContainer-root MuiContainer-maxWidthLg" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><div>© 2026 Hermit Craft Booking</div><div style="display:flex;gap:12px"><a class="MuiLink-root" href="#" style="color:#fff">Terms</a><a class="MuiLink-root" href="#" style="color:#fff">Support</a></div></div></footer></body></html>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+<style>
+:root{--background:#ffffff;--foreground:#1E1E1E;--card:#ffffff;--primary:#F52E2E;--primary-foreground:#ffffff;--primary-text:#b80000;--secondary:#F59E0B;--secondary-text:#b45309;--muted:#f5f5f5;--muted-foreground:#666;--accent:#1E1E1E;--border:#e5e5e5;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--foreground);background:var(--background);line-height:1.5}
+[data-layout="container"]{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo svg{width:28px;height:28px}
+.nav-links{display:flex;gap:24px;font-weight:500}
+.nav-links a{color:var(--foreground);text-decoration:none}
+main{padding:32px 0 80px}
+.hero{padding:32px 0 24px}
+.hero h1{font-size:32px;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted-foreground);max-width:640px}
+.grid{display:grid;gap:24px}
+@media(min-width:1024px){.grid-2{grid-template-columns:1.1fr 1fr}.grid-3{grid-template-columns:1.2fr 1fr 1fr}}
+.card-grid{display:grid;gap:16px}
+@media(min-width:768px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+.map{height:320px;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(135deg,#fff7ed,#fff);display:flex;align-items:center;justify-content:center;color:var(--muted-foreground);font-weight:500}
+.pass{display:grid;gap:12px}
+footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted-foreground);font-size:14px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:768px){.hero h1{font-size:26px}.nav-links{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div data-layout="container">
+<div class="nav">
+<div class="logo">
+<svg viewbox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="var(--primary)"></rect></svg>
+KMUTT Library
+</div>
+<nav class="nav-links" aria-label="Primary">
+<a href="#">Find rooms</a>
+<a href="#">My bookings</a>
+<a href="#">Help</a>
+</nav>
+<span data-slot="avatar"><span data-slot="avatar-fallback">KT</span></span>
+</div>
+</div>
+</header>
+<main>
+<div data-layout="container">
+<section class="hero">
+<h1>Find a free room in seconds</h1>
+<p>Pick a time, see what’s free on the map and list, then book. No extra clicks.</p>
+</section>
+
+<section>
+<div data-slot="card">
+<div data-slot="card-header">
+<h3 data-slot="card-title">When do you need it?</h3>
+<p data-slot="card-description">Choose date and time. Availability updates instantly.</p>
+</div>
+<div data-slot="card-content">
+<div class="grid grid-2">
+<div data-slot="form-item">
+<label data-slot="label" for="date">Date</label>
+<input data-slot="input" id="date" type="date" value="2025-11-04" />
+</div>
+<div data-slot="form-item">
+<div data-slot="label" id="time-label">Time slot</div>
+<div role="radiogroup" aria-labelledby="time-label" data-slot="toggle-group" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+<label data-slot="toggle-group-item" data-state="off"><input type="radio" class="sr-only" data-slot="radio-group-item" name="time" value="08:00" />08:00</label>
+<label data-slot="toggle-group-item" data-state="off"><input type="radio" class="sr-only" data-slot="radio-group-item" name="time" value="10:00" />10:00</label>
+<label data-slot="toggle-group-item" data-state="on"><input type="radio" class="sr-only" data-slot="radio-group-item" name="time" value="14:00" checked />14:00</label>
+<label data-slot="toggle-group-item" data-state="off"><input type="radio" class="sr-only" data-slot="radio-group-item" name="time" value="18:00" />18:00</label>
+<label data-slot="toggle-group-item" data-state="off"><input type="radio" class="sr-only" data-slot="radio-group-item" name="time" value="20:00" />20:00</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="margin-top:24px">
+<div class="grid grid-2">
+<div>
+<h2 style="font-size:20px;margin:0 0 12px">Room map</h2>
+<div class="map" aria-label="Library floor map placeholder">Floor 3 • Study pods</div>
+</div>
+<div>
+<h2 style="font-size:20px;margin:0 0 12px">Available rooms for 14:00</h2>
+<div class="card-grid">
+<div data-slot="card">
+<div data-slot="card-header">
+<h3 data-slot="card-title">Pod A-12</h3>
+<div data-slot="card-action"><span data-slot="badge" data-variant="secondary">Available</span></div>
+</div>
+<div data-slot="card-content">
+<p>2 seats • Whiteboard • Quiet zone</p>
+<p style="color:var(--muted-foreground);font-size:14px">Free 13:00–16:00</p>
+</div>
+<div data-slot="card-footer">
+<button type="button" data-slot="button" data-variant="outline" data-size="sm">View</button>
+<button type="button" data-slot="button" data-variant="default" data-size="sm">Select</button>
+</div>
+</div>
+
+<div data-slot="card" style="outline:2px solid var(--primary);outline-offset:2px">
+<div data-slot="card-header">
+<h3 data-slot="card-title">Pod B-04</h3>
+<div data-slot="card-action"><span data-slot="badge" data-variant="default">Selected</span></div>
+</div>
+<div data-slot="card-content">
+<p>1 seat • Power • Sleep allowed</p>
+<p style="color:var(--muted-foreground);font-size:14px">Free 12:00–18:00</p>
+</div>
+<div data-slot="card-footer">
+<button type="button" data-slot="button" data-variant="default" data-size="sm">Book Pod B-04</button>
+</div>
+</div>
+
+<div data-slot="card">
+<div data-slot="card-header">
+<h3 data-slot="card-title">Pod C-09</h3>
+<div data-slot="card-action"><span data-slot="badge" data-variant="outline">Busy</span></div>
+</div>
+<div data-slot="card-content">
+<p>4 seats • Projector</p>
+<p style="color:var(--muted-foreground);font-size:14px">Next free 17:00</p>
+</div>
+<div data-slot="card-footer">
+<button type="button" data-slot="button" data-variant="ghost" data-size="sm" disabled>Unavailable</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="margin-top:32px">
+<h2 style="font-size:20px;margin:0 0 12px">Confirm your booking</h2>
+<div data-slot="dialog-content" role="dialog" aria-modal="true" aria-labelledby="dialog-title" style="border:1px solid var(--border);border-radius:var(--radius);padding:20px;max-width:560px">
+<div data-slot="dialog-header">
+<h3 data-slot="dialog-title" id="dialog-title">Pod B-04 • 4 Nov 2025, 14:00–16:00</h3>
+<p data-slot="dialog-description">You’re booking a single seat. You can cancel up to 15 minutes before.</p>
+</div>
+<div data-slot="dialog-body" style="margin:16px 0">
+<div data-slot="alert" data-variant="default">
+<div data-slot="alert-title">All set</div>
+<div>Room is free for your chosen time. No need to check each room.</div>
+</div>
+</div>
+<div data-slot="dialog-footer" style="display:flex;gap:12px;justify-content:flex-end">
+<button type="button" data-slot="button" data-variant="outline">Cancel</button>
+<button type="button" data-slot="button" data-variant="default">Confirm booking</button>
+</div>
+</div>
+</section>
+
+<section style="margin-top:32px">
+<h2 style="font-size:20px;margin:0 0 12px">Your booking pass</h2>
+<div data-slot="card">
+<div data-slot="card-header">
+<h3 data-slot="card-title">Booking confirmed</h3>
+<p data-slot="card-description">Show this pass at the desk.</p>
+</div>
+<div data-slot="card-content">
+<div class="pass">
+<div><strong>Room:</strong> Pod B-04</div>
+<div><strong>When:</strong> 4 Nov 2025, 14:00–16:00</div>
+<div><strong>Guest:</strong> Kongtap S.</div>
+<div><strong>QR:</strong> <span aria-hidden="true">[ QR ]</span></div>
+</div>
+</div>
+<div data-slot="card-footer">
+<button type="button" data-slot="button" data-variant="secondary" data-size="sm">Download pass</button>
+<button type="button" data-slot="button" data-variant="ghost" data-size="sm">Go to My account</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<div data-layout="container">© 2025 KMUTT Library • Room booking • Concise, friendly support</div>
+</footer>
+</body>
+</html>

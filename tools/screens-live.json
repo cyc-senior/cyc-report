@@ -3,9 +3,10 @@
   "out": "figures/ch3-methodology/screens",
   "viewport": { "width": 1440, "height": 900, "scale": 2 },
   "beforeEach": "document.querySelectorAll('nextjs-portal').forEach(e => e.remove())",
+  "//": "KMUTT Lib Space Booking US3. Writes to the DB and calls the LLM: drafts the prompt (the story must have no saved draft), approves it, builds A and B, then sends two pinned comments on A. File names keep their old 'us4' names because the report references them.",
   "vars": {
-    "project": "af4a12e3-c445-4c81-abaa-5034d554f9e3",
-    "story": "e5a717a2-117d-4ccf-8e02-4925f74a0033"
+    "project": "6a63c6b0-cad8-4cb8-bd40-5c13f56081dd",
+    "story": "9895d9f6-f509-4577-a94e-b8a22211eb3a"
   },
   "shots": [
     {
@@ -14,7 +15,9 @@
       "final": false,
       "wait": 2000,
       "actions": [
-        { "waitFor": "js:[...document.querySelectorAll('button')].some(b => b.innerText.includes('Approve & generate') && !b.disabled) && !document.querySelector('.animate-pulse')", "timeout": 60000 },
+        { "wait": 20000 },
+        { "snap": "prompt-drafting" },
+        { "waitFor": "js:[...document.querySelectorAll('button')].some(b => b.innerText.includes('Approve & generate') && !b.disabled) && !document.querySelector('.animate-pulse')", "timeout": 180000 },
         { "wait": 3000 },
         { "snap": "prompt" },
         { "clickText": "Approve & generate", "after": 3000 },
@@ -23,13 +26,23 @@
         { "snap": "build-trace-1" },
         { "wait": 90000 },
         { "snap": "build-trace-2" },
-        { "wait": 150000 },
-        { "snap": "build-trace-3" },
-        { "waitFor": "js:!document.body.innerText.includes('Building Variant') && !/Generating Variant [AB]…/.test(document.body.innerText)", "timeout": 2400000 },
-        { "wait": 8000 },
-        { "snap": "refine-new" },
-        { "clickText": "B", "after": 4000 },
-        { "snap": "refine-new-b" }
+        { "waitFor": "js:document.body.innerText.includes('Variant A and Variant B are ready')", "timeout": 600000 },
+        { "wait": 6000 },
+        { "click": "[role=tablist][aria-label=Design] button:nth-child(2)", "after": 4000 },
+        { "snap": "refine-us4-b" },
+        { "click": "[role=tablist][aria-label=Design] button:nth-child(1)", "after": 4000 },
+        { "click": "button[aria-label='Add a comment on the design']", "after": 800 },
+        { "mouse": [1123, 504], "after": 800 },
+        { "type": "Show which time slots are already full" },
+        { "key": "Enter", "after": 800 },
+        { "mouse": [806, 659], "after": 800 },
+        { "type": "Show the free pods on the map instead of an empty box" },
+        { "key": "Enter", "after": 1500 },
+        { "snap": "refine-pins" },
+        { "click": "button[aria-label^='Send ']", "after": 3000 },
+        { "waitFor": "js:/Done in A v2/.test(document.body.innerText)", "timeout": 600000 },
+        { "wait": 6000 },
+        { "snap": "refine-us4" }
       ]
     }
   ]

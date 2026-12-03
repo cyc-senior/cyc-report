@@ -1,57 +1,84 @@
-// Local stand-in for the CPE AI Gateway, only for screenshots of a build when the gateway model is down.
-// OpenAI-compatible POST /v1/chat/completions (streaming). For html_design it streams scripted reasoning,
-// then returns A.html / B.html: the US4 v1 designs qwen3.8-27b generated on 28 Nov 2026 (ui_variants b092c166, ca617d49).
+// Local stand-in for the CPE AI Gateway, only for screenshots when the gateway model is down.
+// OpenAI-compatible POST /v1/chat/completions (streaming), answering by schema:
+//   StructuredPromptReview  scripted reasoning, then draft.json (the saved qwen3.8-27b draft of the story)
+//   html_design             scripted reasoning, then A.html / B.html (the KMUTT Lib Space Booking US3 designs
+//                           qwen3.8-27b generated on 27 Nov 2026, ui_variants 7b73890e / 400e61cb)
+//   html_design (refine)    scripted reasoning, then A-v2.html (A with the two pinned comments applied)
+// Start the backend with LLM_BASE_URL=http://localhost:4010/v1 to use it; restart without it afterwards.
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 
 const DIR = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
 const PORT = 4010
-const THINK_MS = Number(process.env.THINK_MS ?? 45000)
-const WRITE_MS = Number(process.env.WRITE_MS ?? 30000)
+const read = (f) => fs.readFileSync(path.join(DIR, f), 'utf8').trim()
+const ms = (name, fallback) => Number(process.env[name] ?? fallback)
 
-const designs = {
+const scripts = {
+  draft: {
+    thinkMs: ms('DRAFT_THINK_MS', 40000), writeMs: ms('DRAFT_WRITE_MS', 15000),
+    thought: `The story: a student planning a study session wants to see which rooms are free at the time they need, so they can book one without checking every room.
+
+The problem statement gives a number: 4 in 10 students who start a booking leave before they finish, because they open rooms one by one. The success measure is booking a room for a set time in under 60 seconds without help.
+
+Design intent: shadcn components, WCAG 2.2 AA, brand red #F52E2E for primary actions, friendly and clear tone. Platforms are desktop and mobile.
+
+The prompt must name one difference between A and B. The natural one here is how much the student sees at once: A puts time, availability and booking on a single page; B walks through time, then room, then confirm.
+
+Screens in scope: Find a room, Room details, Booking confirmed. Persona Mint, 20, books between classes, so the time picker has to come first and the free rooms must update right away.`,
+    answer: () => read('draft.json'),
+  },
   1: {
-    title: 'Hermit Craft Booking — Seat Map & Attendees (Single-Page Direct Flow)',
-    rationale: 'One page: attendee list and seat map side by side, so a player finds a friend and books the seat next to them without leaving the page.',
-    html: fs.readFileSync(path.join(DIR, 'A.html'), 'utf8').trim(),
+    thinkMs: ms('THINK_MS', 45000), writeMs: ms('WRITE_MS', 30000),
+    thought: `Alternative 1 of 2: single-page direct flow. Everything the student needs is on one page: pick a date and a time slot, see the free rooms for that slot, select one and book.
+
+The time slot comes first because the story is about a set time. A toggle group of slots is faster than a time input on mobile.
+
+Below it, the room map and the list of available rooms for the chosen slot side by side. Each room card shows seats, features and when it is free, with View and Select. The selected room is outlined in the primary colour and its button becomes Book Pod B-04.
+
+shadcn only: Input for the date, ToggleGroup for slots, Card, Badge, Button. Primary actions in #F52E2E; white text on it needs the darker shade for AA.
+
+Landmarks: header with Find rooms and My bookings, main with headings in order. Now write the HTML.`,
+    answer: () => JSON.stringify({
+      title: 'KMUTT Lib Space Booking – Find a Room',
+      rationale: 'One page: time slot first, then the free rooms for that slot with a direct Book button, so a student books without opening rooms one by one.',
+      html: read('A.html'),
+    }),
   },
   2: {
-    title: 'Hermit Craft Booking — Guided Seat Selection (Staged Flow)',
-    rationale: 'Two steps: choose a friend first, then pick from the seats next to them, with a booking summary before confirming.',
-    html: fs.readFileSync(path.join(DIR, 'B.html'), 'utf8').trim(),
+    thinkMs: ms('THINK_MS', 45000), writeMs: ms('WRITE_MS', 30000),
+    thought: `Alternative 2 of 2: staged guided flow. Same story and persona, but one decision per step: 1 choose a time, 2 choose a room, 3 confirm.
+
+A stepper at the top shows the three steps and which one is current, so the student always knows how far they are.
+
+Step 2 lists only the rooms free for the chosen time, so there is no room to open and find taken. A booking summary before the confirm step repeats date, time and room.
+
+shadcn: Tabs-like stepper built from Button and Badge, Card for rooms, Button for next and back. Keep 44px touch targets for mobile. Primary red for the current step and the next action. Now write the HTML.`,
+    answer: () => JSON.stringify({
+      title: 'KMUTT Lib Space Booking – Staged Guided Flow',
+      rationale: 'Three steps: time, room, confirm. Each step shows only what the student needs for that choice.',
+      html: read('B.html'),
+    }),
+  },
+  refine: {
+    thinkMs: ms('REFINE_THINK_MS', 20000), writeMs: ms('REFINE_WRITE_MS', 20000),
+    thought: `Two pinned comments on Design A.
+
+1. On the time slots: show which slots are already full. The toggle group should keep all five times so the student sees the day, but 08:00 and 18:00 are fully booked, so those items get disabled with aria-disabled and a short "Full" label, not colour alone.
+
+2. On the room map: show the free pods instead of an empty box. Draw floor 3 as a grid of pod buttons for the chosen slot: free pods as outline buttons, the selected Pod B-04 filled, booked pods disabled. Add a small legend.
+
+Keep everything else unchanged: the room cards, the Book Pod B-04 button and the header.`,
+    answer: () => JSON.stringify({
+      title: 'KMUTT Lib Space Booking – Find a Room',
+      rationale: 'Full time slots are now marked and the room map shows every pod on floor 3 for the chosen time.\n- 08:00 and 18:00 are disabled and labelled **Full**, so students skip slots with no room.\n- The map draws each pod as a button: free pods outlined, **Pod B-04** filled as selected, booked pods faded.\n- A legend under the map explains the three states.',
+      html: read('A-v2.html'),
+    }),
   },
 }
 
-const thoughts = {
-  1: `The story is US4: a player wants to see who else booked the event and sit next to a friend. Persona is Mint, 20, a second-year student who books on her phone between classes, so the flow has to be quick and the touch targets large.
-
-This is alternative 1 of 2. The prompt says A and B must differ in one dimension: single-page direct flow versus staged guided flow. So A keeps everything on one page: the attendee list on the left with search and role filters, the seat map on the right.
-
-Design intent: MUI kit, brand orange as primary, WCAG 2.2 AA. I should build the controls from MUI markup only: TextField for search, ToggleButtonGroup for the role filter, ListItemButton for each attendee, Button for the seats.
-
-Seat states: free, taken, adjacent to the selected friend, selected. Colour alone is not enough for AA, so each state also needs a label and an outline. Adjacent seats get a gold outline, the selected seat is filled orange with a text label.
-
-The primary action "Book seat C6" should be full width under the map so it is the obvious next step. Add a Clear selection button next to it.
-
-Check contrast: white on the brand orange needs the darker shade for normal text. Use the brand text token for headings.
-
-Landmarks: header, main with two regions, each with a heading. Heading order h1 then h2. Now write the HTML.`,
-  2: `Alternative 2 of 2. Same story and persona, but the staged guided flow: step 1 choose a friend, step 2 pick a seat next to them.
-
-A stepper at the top shows "Choose friend" and "Pick seat" with their state, so Mint always knows where she is.
-
-Step 1 is done in this view: the selected friend card shows Alex Redstone, Builder, currently at B12, with a Back to attendees button.
-
-Step 2: the seat map only shows the rows around the friend, B11 to C18, and highlights the seats adjacent to B12. Occupied seats are disabled with aria-disabled and a label.
-
-Booking summary under the map repeats event, friend and chosen seat before confirming. That is the difference from A: fewer choices at once, one decision per step.
-
-MUI kit again: Stepper, Card, Chip for the role, Button for seats. Brand orange for the active step and the seat header. Keep 44px touch targets. Now write the HTML.`,
-}
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-const chunks = (text, n) => {
+const sleep = (t) => new Promise((r) => setTimeout(r, t))
+const pieces = (text, n) => {
   const size = Math.max(1, Math.ceil(text.length / n))
   const out = []
   for (let i = 0; i < text.length; i += size) out.push(text.slice(i, i + size))
@@ -59,17 +86,18 @@ const chunks = (text, n) => {
 }
 
 http.createServer(async (req, res) => {
-  if (req.method !== 'POST' || !req.url.endsWith('/chat/completions')) {
-    res.writeHead(404).end(); return
-  }
+  if (req.method !== 'POST' || !req.url.endsWith('/chat/completions')) { res.writeHead(404).end(); return }
   let raw = ''
   for await (const c of req) raw += c
   const body = JSON.parse(raw)
   const schema = body.response_format?.json_schema?.name
   const text = body.messages.map((m) => m.content).join('\n')
-  const index = Number(/design alternative (\d+) of/.exec(text)?.[1] ?? 1)
-  console.log(new Date().toISOString(), schema, 'alternative', index, 'stream', !!body.stream)
-  if (schema !== 'html_design' || !designs[index]) {
+  let key = null
+  if (schema === 'StructuredPromptReview') key = 'draft'
+  else if (schema === 'html_design') key = text.includes('Existing design to refine') ? 'refine' : Number(/design alternative (\d+) of/.exec(text)?.[1] ?? 1)
+  console.log(new Date().toISOString(), schema, '->', key)
+  const script = scripts[key]
+  if (!script) {
     res.writeHead(500, { 'content-type': 'application/json' })
     res.end(JSON.stringify({ error: { message: `mock: no script for ${schema}` } }))
     return
@@ -81,10 +109,10 @@ http.createServer(async (req, res) => {
   res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' })
   let closed = false
   req.on('close', () => { closed = true })
-  const think = chunks(thoughts[index], 120)
-  for (const t of think) { if (closed) return; send({ role: 'assistant', reasoning_content: t }); await sleep(THINK_MS / think.length) }
-  const answer = chunks(JSON.stringify(designs[index]), 150)
-  for (const c of answer) { if (closed) return; send({ content: c }); await sleep(WRITE_MS / answer.length) }
+  const think = pieces(script.thought, 120)
+  for (const t of think) { if (closed) return; send({ role: 'assistant', reasoning_content: t }); await sleep(script.thinkMs / think.length) }
+  const answer = pieces(script.answer(), 150)
+  for (const c of answer) { if (closed) return; send({ content: c }); await sleep(script.writeMs / answer.length) }
   send({}, 'stop')
   send({}, null, { prompt_tokens: 9000, completion_tokens: 12000, total_tokens: 21000 })
   res.write('data: [DONE]\n\n')
