@@ -18,16 +18,18 @@
         { "wait": 3000 },
         { "snap": "prompt" },
         { "clickText": "Approve & generate", "after": 3000 },
-        { "waitFor": "js:location.pathname.endsWith('/generate')", "timeout": 60000 },
-        { "wait": 20000 },
-        { "snap": "generate-trace-1" },
+        { "waitFor": "js:location.pathname.endsWith('/refine')", "timeout": 60000 },
+        { "wait": 25000 },
+        { "snap": "build-trace-1" },
         { "wait": 90000 },
-        { "snap": "generate-trace-2" },
-        { "wait": 180000 },
-        { "snap": "generate-trace-3" },
-        { "waitFor": "js:location.pathname.endsWith('/refine')", "timeout": 2400000 },
-        { "wait": 6000 },
-        { "snap": "refine-new" }
+        { "snap": "build-trace-2" },
+        { "wait": 150000 },
+        { "snap": "build-trace-3" },
+        { "waitFor": "js:!document.body.innerText.includes('Building Variant') && !/Generating Variant [AB]…/.test(document.body.innerText)", "timeout": 2400000 },
+        { "wait": 8000 },
+        { "snap": "refine-new" },
+        { "clickText": "B", "after": 4000 },
+        { "snap": "refine-new-b" }
       ]
     }
   ]

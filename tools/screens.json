@@ -32,7 +32,6 @@
     { "name": "refine-us4", "path": "/projects/{project}/rounds/{roundUs4}/refine", "wait": 6000 },
     { "name": "refine-us4-b", "path": "/projects/{project}/rounds/{roundUs4}/refine", "wait": 6000,
       "actions": [ { "clickText": "B", "after": 3000 } ] },
-    { "name": "generate-trace-us4", "path": "/projects/{project}/rounds/{roundUs4}/generate", "wait": 8000 },
     { "name": "swagger", "path": "http://localhost:4000/api", "wait": 2500 }
   ]
 }
