@@ -27,6 +27,8 @@ CROPS = {
     "prompt-drafting":  (NO_SIDEBAR, 0.065, 1.00, 1.00),
     "generate-trace":   (NO_SIDEBAR, 0.065, 1.00, 0.80),
     "swagger":          (0.00, 0.00, 1.00, 0.525),
+    # Refine page while a build runs (only the icon rail on the left).
+    "build-trace-2":    (0.035, 0.065, 1.00, 1.00),
 }
 
 

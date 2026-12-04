@@ -1,5 +1,5 @@
 % Sequence: structured prompt drafting and A/B generation
-% Source of truth: cyc-monorepo main 6d0593c, apps/backend/src/modules/rounds, apps/backend/src/modules/generation
+% Source of truth: cyc-monorepo feat/revamp-generate-page aa56430, apps/backend/src/modules/rounds, apps/backend/src/modules/generation, refine page
 % Build: cd tools/diagrams && xelatex seq-generation.tex && mv seq-generation.pdf ../../figures/ch3-methodology/
 \documentclass[border=4pt]{standalone}
 \input{seq-common}
@@ -29,6 +29,7 @@
   \msg{back}{DesignRound, GenerationJob (QUEUED)}{database}
   \msg{back}{เพิ่มงานเข้าคิว}{queue}
   \reply{back}{jobId}{front}
+  \reply{front}{เปิดหน้า Refine}{designer}
   \msg{front}{SSE generation-jobs/:jobId/events}{back}
   \msg{queue}{ส่งงานให้ worker}{worker}
   \msg{worker}{สถานะ RUNNING}{database}
@@ -41,12 +42,12 @@
     \begin{sdblock}{opt}{ไม่ผ่าน (แก้ได้ไม่เกิน 2 ครั้ง)}
       \msg{worker}{ส่งปัญหาที่พบให้โมเดลแก้}{gateway}
     \end{sdblock}
-    \msg{worker}{บันทึก UIVariant}{database}
+    \msg{worker}{บันทึก UIVariant ทันทีที่ผ่าน}{database}
   \end{sdblock}
   \msg{worker}{สถานะ SUCCEEDED}{database}
   \msg{worker}{progress ของแต่ละขั้น}{queue}
   \reply{queue}{queue events}{back}
   \reply{back}{generation trace ผ่าน SSE}{front}
-  \reply{front}{เปิดหน้า Refine A/B}{designer}
+  \reply{front}{แชตและหน้าตัวอย่างแสดงการสร้างทีละ variant}{designer}
 \end{sequencediagram}
 \end{document}

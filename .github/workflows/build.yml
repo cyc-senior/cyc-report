@@ -39,7 +39,7 @@ jobs:
     outputs:
       reports: ${{ steps.pick.outputs.reports }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: pick
@@ -66,7 +66,7 @@ jobs:
   diagrams:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Render Graphviz diagrams (*.dot, through Chrome for correct Thai shaping)
@@ -81,7 +81,7 @@ jobs:
             command -v python3 > /dev/null || apk add -q python3 || (apt-get update -qq && apt-get install -y -qq python3)
             python3 tools/render_diagrams.py tex'
           sudo chown -R "$(id -u):$(id -g)" figures tools
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: diagrams
           path: figures/ch3-methodology/*.pdf
@@ -98,6 +98,9 @@ jobs:
           git add $outs
           git diff --cached --quiet && { echo "Rendered PDFs are unchanged"; exit 0; }
           git commit -q -m "Render diagrams changed in ${GITHUB_SHA::7}" -m "$outs"
+          # Every diagram was re-rendered, but only those whose source changed are committed. The rest differ
+          # byte-wise (timestamps) and would make "git pull --rebase" refuse, so drop them; the artifact has them.
+          git checkout -- . && git clean -fdq figures tools
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
           echo "::error::Could not push the rendered diagrams"; exit 1
 
@@ -109,14 +112,14 @@ jobs:
       matrix:
         report: ${{ fromJSON(needs.pick.outputs.reports) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Use the diagrams rendered in this run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: diagrams
           path: figures/ch3-methodology
       - name: Compile ${{ matrix.report }}.tex (XeLaTeX + Biber)
-        uses: xu-cheng/latex-action@v3
+        uses: xu-cheng/latex-action@v4
         with:
           root_file: ${{ matrix.report }}.tex
           latexmk_use_xelatex: true
@@ -126,7 +129,7 @@ jobs:
         run: |
           n=$(grep -rho '\\todo{' content frontmatter | wc -l || true)
           echo "::notice title=${{ matrix.report }}::$n \\todo placeholders left in content/ and frontmatter/"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ${{ matrix.report }}-pdf
@@ -141,7 +144,7 @@ jobs:
     if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: '*-pdf'
       - name: Publish each PDF as the release "<report>-latest"
@@ -149,10 +152,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          for dir in *-pdf; do
-            r=${dir%-pdf}
-            pdf="$dir/$r.pdf"
-            [ -f "$pdf" ] || { echo "::warning::$r did not build, its release is left as it was"; continue; }
+          # download-artifact v5+ unpacks a single artifact straight into the folder and several into
+          # <name>/ folders, so look for the PDFs wherever they landed.
+          pdfs=$(find . -name '*.pdf' -not -path './figures/*')
+          [ -n "$pdfs" ] || { echo "::warning::no report PDF was built, releases are left as they were"; exit 0; }
+          for pdf in $pdfs; do
+            r=$(basename "$pdf" .pdf)
             tag="$r-latest"
             gh release delete "$tag" --cleanup-tag --yes 2>/dev/null || true
             latest=false; [ "$r" = "$CURRENT_REPORT" ] && latest=true

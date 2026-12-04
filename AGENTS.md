@@ -96,10 +96,20 @@ node tools/capture_screens.mjs --config tools/screens.json --email ... --probe  
 
 - Sign-in uses `pnpm dev:url --email` (no Google). The user signs in with Google, so pass **their** email as
   stored in the local DB (find it from a project they own); the link is never written to disk.
-- `tools/screens.json`: static pages. `tools/screens-pins.json`: comment pins on the refine page (unsent pins
-  live only in the temporary browser profile). `tools/screens-live.json`: drafts a prompt for a story,
-  clicks "Approve & generate" and snaps the generation trace while it runs. **This one writes to the DB and
-  calls the AI gateway (KMUTT VPN)**: use a story made for the purpose and ask the user first.
+- Example project: workspace "KMUTT Library", project "KMUTT Lib Space Booking", story US3 (same story as the
+  Figma hi-fi US1), owned by the user's account. File names keep their old `*-us4*` names because the report
+  references them.
+- `tools/screens.json`: static pages. `tools/screens-live.json`: drafts the prompt (the story must have no saved
+  draft), clicks "Approve & generate", snaps the build while it runs and Design B when done.
+  `tools/screens-pins.json`: pins two comments on Design A of that round (a pin is saved with the popover's
+  Comment button, not Enter), snaps them, sends them and snaps the refined A. **Live and pins write to the DB
+  and call the LLM**: ask the user first.
+- Gateway model down? `node tools/mock_llm/server.mjs` serves an OpenAI-compatible stand-in on :4010; start the
+  backend with `LLM_BASE_URL=http://localhost:4010/v1 pnpm dev:backend`. Queue, checks, SSE and UI are real.
+  The reasoning text is scripted; the prompt draft and the A/B HTML are the real qwen3.8-27b output of
+  27 Nov 2026; the refined A (`A-v2.html`) and its chat reply are hand-written. The 3 Dec 2026 screenshots
+  (prompt-drafting, prompt, build-trace-*, refine-us4*, refine-pins) were made this way. Restart the backend
+  without the override after.
 - Opening a story's prompt page starts a prompt draft when the story has none saved (it does not overwrite).
 - The ids in `vars` are local-DB ids; update them when the data changes. Each config hides the Next.js dev
   overlay through `beforeEach`.

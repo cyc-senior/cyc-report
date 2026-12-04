@@ -24,8 +24,8 @@
   \texttt{.../overview}, \texttt{.../intent}, \texttt{.../team} & ภาพรวมโปรเจกต์ แก้ไข design intent และสมาชิก \\ \hline
   \texttt{.../stories}, \texttt{.../stories/new}, \texttt{.../stories/:storyId} & จัดการ user story และ persona ของ story \\ \hline
   \texttt{.../stories/:storyId/prompt} & ตรวจและแก้ structured prompt ก่อนสร้าง UI \\ \hline
-  \texttt{.../rounds/:roundId/generate} & สั่งสร้าง UI และดู generation trace \\ \hline
-  \texttt{.../rounds/:roundId/refine} & ดูตัวอย่าง variant และปรับแก้ผ่านแชต \\ \hline
+  \texttt{.../rounds/:roundId/refine} & ติดตามการสร้าง UI ดูตัวอย่าง variant และปรับแก้ผ่านแชต \\ \hline
+  \texttt{/admin/llm-jobs} & สำหรับผู้ดูแลแพลตฟอร์ม: ติดตามและหยุดงาน Generative AI \\ \hline
 \end{xltabular}
 \endgroup
 \thaijustify{
@@ -33,16 +33,16 @@
 }
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.75\linewidth]{figures/ch3-methodology/screens/projects-crop.png}
+  \includegraphics[width=0.65\linewidth]{figures/ch3-methodology/screens/projects-crop.png}
   \caption{หน้ารายการโปรเจกต์ใน workspace}
   \label{fig:screen-projects}
 \end{figure}
 \thaijustify{
-  หน้า refine แบ่งเป็นแชตและหน้าตัวอย่างที่ปรับขนาดได้ นักออกแบบปักหมุดความคิดเห็นบนตำแหน่งใดก็ได้ของหน้าตัวอย่างแบบเดียวกับ Figma แล้วส่งหลายหมุดพร้อมกันเป็นคำสั่งปรับแก้ (รูปที่~\ref{fig:screen-refine-pins}) หมุดที่ส่งแล้วแสดงสถานะว่าถูกนำไปใช้ใน variant เวอร์ชันใด แถบด้านข้างย่อเป็น icon rail บนหน้านี้เพื่อเพิ่มพื้นที่แสดงผล และแสดงแถบเต็มชั่วคราวเมื่อชี้เมาส์ ส่วนหน้าอื่น breadcrumb ด้านบนแสดงลำดับชั้นของหน้าพร้อมรหัส user story และขั้นของรอบการออกแบบ ทุกหน้าที่แสดง user story ใช้การ์ดแบบเดียวกัน และลบ user story ได้จากเมนูของการ์ด โดยระบบเก็บข้อมูลไว้แบบ soft delete
+  หน้า refine แบ่งเป็นแชตและหน้าตัวอย่างที่ปรับขนาดได้ นักออกแบบปักหมุดความคิดเห็นบนตำแหน่งใดก็ได้ของหน้าตัวอย่างแบบเดียวกับ Figma แล้วส่งหลายหมุดพร้อมกันเป็นคำสั่งปรับแก้ (รูปที่~\ref{fig:screen-refine-pins}) หมุดที่ส่งแล้วแสดงสถานะว่าถูกนำไปใช้ใน variant เวอร์ชันใด หากการแก้ทำให้ component ของ UI kit มีหน้าตาต่างจาก kit แชตจะแจ้งว่าไม่ตรงกับ kit พร้อมปุ่มให้กลับไปใช้สไตล์ของ kit แถบด้านข้างย่อเป็น icon rail บนหน้านี้เพื่อเพิ่มพื้นที่แสดงผล และแสดงแถบเต็มชั่วคราวเมื่อชี้เมาส์ ส่วนหน้าอื่น breadcrumb ด้านบนแสดงลำดับชั้นของหน้าพร้อมรหัส user story และขั้นของรอบการออกแบบ ทุกหน้าที่แสดง user story ใช้การ์ดแบบเดียวกัน และลบ user story ได้จากเมนูของการ์ด โดยระบบเก็บข้อมูลไว้แบบ soft delete
 }
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.72\linewidth]{figures/ch3-methodology/screens/refine-pins.png}
+  \includegraphics[width=0.60\linewidth]{figures/ch3-methodology/screens/refine-pins.png}
   \caption{หมุดความคิดเห็นบนหน้าตัวอย่างของ variant ในหน้า refine}
   \label{fig:screen-refine-pins}
 \end{figure}

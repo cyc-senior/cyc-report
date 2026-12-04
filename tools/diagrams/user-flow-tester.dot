@@ -1,4 +1,7 @@
 // Tester and stakeholder user flow, from the tester screens 5B and 28-36 on the Figma page "Hi-fi v2" (29 Nov 2026).
+// Screen numbers are left out because they only exist in Figma. Client, Developer and PM are one
+// Stakeholder (viewer) role that reads the reports the Designer sends.
+// Small empty circles (m*) are merge points, where several paths join before a screen.
 // Render: python tools/dot_to_pdf.py tools/diagrams/user-flow-tester.dot figures/ch3-methodology/user-flow-tester.pdf  (dot -Tpdf mis-shapes Thai on macOS)
 digraph UF {
   graph [rankdir=TB, nodesep=0.3, ranksep=0.25, fontname="TH Sarabun New", fontsize=20, newrank=true];
@@ -6,24 +9,25 @@ digraph UF {
   edge  [fontname="TH Sarabun New", fontsize=15, color="#555555", arrowsize=0.6];
 
   subgraph cluster_t { label="Usability Tester (ไม่ต้องมีบัญชี)"; style="rounded,dashed"; color="#999999";
-    t5 [label="5B Add your details"]; t28 [label="28 Welcome and consent (PDPA)"];
-    t29 [label="29 Task on Design 1"]; t29a [label="29A Task on Design 2"]; t30 [label="30 Which design"];
-    t30a [label="30A Why, targeted question"]; t30b [label="30B Targeted component"];
-    t31 [label="31 Free feedback\n(ปักหมุดหรือทั้งหน้า)"]; t32 [label="32 Round done"];
+    t5 [label="Add your details"]; t28 [label="Welcome and consent (PDPA)"];
+    t29 [label="Task on Design 1"]; t29a [label="Task on Design 2"]; t30 [label="Which design"];
+    t30a [label="Why, targeted question"]; t30b [label="Targeted component"];
+    t31 [label="Free feedback\n(ปักหมุดหรือทั้งหน้า)"]; t32 [label="Round done"];
     d6 [label="ครบรอบหรือไม่มี\nความเห็นใหม่?", shape=diamond, style="", width=1.9, margin="0.02,0.02"];
-    d5 [label="แนวโน้มความคิดเห็น?", shape=diamond, style="", width=1.6, margin="0.02,0.02"];
-    t34 [label="34 Waiting for designer"]; t33 [label="33 Next round ready"];
-    t35 [label="35 Last round, submit"]; t36 [label="36 Session complete"];
-    t5 -> t28 -> t29 -> t29a -> t30 -> t30a -> t30b -> t31 -> t32 -> d6;
+    d5 [label="มีแนวโน้มผิดปกติ?", shape=diamond, style="", width=1.9, margin="0.02,0.02"];
+    t34 [label="Waiting for designer"]; t33 [label="Next round ready"];
+    t35 [label="Last round, submit"]; t36 [label="Session complete"];
+    m29 [shape=circle, style="", label="", width=0.2, height=0.2, fixedsize=true]; m33 [shape=circle, style="", label="", width=0.2, height=0.2, fixedsize=true];
+    t5 -> t28 -> m29 -> t29 -> t29a -> t30 -> t30a -> t30b -> t31 -> t32 -> d6;
     d6 -> t35 [label=" ใช่"]; t35 -> t36;
-    d6 -> d5 [label=" ไม่"]; d5 -> t33 [label=" ปกติ"]; d5 -> t34 [label="ผิดปกติ"]; t34 -> t33;
-    t33 -> t29 [constraint=false];
+    d6 -> d5 [label=" ไม่"]; d5 -> m33 [label=" ไม่"]; d5 -> t34 [label="ใช่"]; t34 -> m33; m33 -> t33;
+    t33 -> m29 [constraint=false, loopwest=true];
     {rank=same; d5; t34} {rank=same; t35; t33}
   }
-  subgraph cluster_s { label="Client, Developer และ Project Manager"; style="rounded,dashed"; color="#999999";
-    sR [label="R Reports"]; d7 [label="บทบาท?", shape=diamond, style="", width=1.3, margin="0.02,0.02"];
-    s37 [label="37 Client report"]; s38 [label="38 Developer handoff"]; s39 [label="39 PM progress"];
-    sR -> d7; d7 -> s37 [label="Client"]; d7 -> s38 [label="Developer"]; d7 -> s39 [label="PM"];
+  subgraph cluster_s { label="Stakeholder (viewer): Client, Developer และ Project Manager"; style="rounded,dashed"; color="#999999";
+    sR [label="Reports ที่ Designer ส่งให้"]; d7 [label="ประเภทรายงาน?", shape=diamond, style="", width=1.7, margin="0.02,0.02"];
+    s37 [label="Client report"]; s38 [label="Developer handoff"]; s39 [label="PM progress"];
+    sR -> d7; d7 -> s37 [label="รายงานผล"]; d7 -> s38 [label="ส่งมอบงาน"]; d7 -> s39 [label="ความคืบหน้า"];
   }
   t36 -> sR [style=invis, weight=20];
 }

@@ -1,20 +1,21 @@
 % !TeX root = ../../progress-sem1.tex
 % Section: AI pipeline development, matching "การพัฒนา AI pipeline" in the example.
 % Input from chapters/03-methodology.tex, before "การพัฒนาระบบ".
+% Facts from cyc-monorepo main 7cc20c2 (PR #39, 2 Dec 2026) plus PR #40 (98a857f, 3 Dec 2026), which merges before submission.
 
 \section{การพัฒนา AI pipeline}\label{sec:ai-pipeline}
 \thaijustify{
-  AI ในแพลตฟอร์มทำงานสี่ส่วน ได้แก่ การร่าง user story การร่าง structured prompt การสร้าง UI variant และการวิเคราะห์ข้อเสนอแนะของผู้เข้าร่วมทดสอบ ในภาคการศึกษาที่ 1 คณะผู้จัดทำพัฒนาสามส่วนแรกจนใช้งานผ่านหน้าจอได้ และพัฒนาส่วนการวิเคราะห์ข้อเสนอแนะไว้ที่ backend
+  Generative AI ในแพลตฟอร์มทำงานสี่ส่วน ได้แก่ การร่าง user story การร่าง structured prompt การสร้าง UI variant และการวิเคราะห์ข้อเสนอแนะของผู้เข้าร่วมทดสอบ ในภาคการศึกษาที่ 1 คณะผู้จัดทำพัฒนาสามส่วนแรกจนใช้งานผ่านหน้าจอได้ และพัฒนาส่วนการวิเคราะห์ข้อเสนอแนะไว้ที่ backend
 }
 
-\subsection{วิเคราะห์ความต้องการของระบบที่ใช้ AI}
+\subsection{วิเคราะห์ความต้องการของระบบที่ใช้ Generative AI}
 \thaijustify{
-  ผลลัพธ์ของ AI ต้องนำไปใช้ต่อในระบบได้ทันที จึงกำหนดให้โมเดลตอบเป็น JSON ตาม schema (structured output) และ UI ที่สร้างต้องเป็น HTML ที่ใช้ component ของ UI kit ที่นักออกแบบเลือก ใช้สีแบรนด์ตาม design intent และผ่านมาตรฐานการเข้าถึงที่กำหนด นอกจากนี้งานแต่ละชิ้นใช้เวลาหลายนาที ระบบจึงต้องแสดงความคืบหน้าแบบ real-time และให้ผู้ใช้ยกเลิกงานได้
+  ผลลัพธ์ของ Generative AI ต้องนำไปใช้ต่อในระบบได้ทันที จึงกำหนดให้โมเดลตอบเป็น JSON ตาม schema (structured output) และ UI ที่สร้างต้องเป็น HTML ที่ใช้ component ของ UI kit ที่นักออกแบบเลือก ใช้สีแบรนด์ตาม design intent และผ่านมาตรฐานการเข้าถึงที่กำหนด นอกจากนี้งานแต่ละชิ้นใช้เวลาหลายนาที ระบบจึงต้องแสดงความคืบหน้าแบบ real-time และให้ผู้ใช้ยกเลิกงานได้
 }
 
-\subsection{การเลือกโมเดลและบริการ AI}\label{sec:model-selection}
+\subsection{การเลือกโมเดลและบริการ Generative AI}\label{sec:model-selection}
 \thaijustify{
-  ระบบเรียกโมเดลผ่าน CPE AI Gateway ของภาควิชา ซึ่งให้บริการ API แบบเดียวกับ OpenAI จึงเปลี่ยนโมเดลได้ด้วยการตั้งค่า \texttt{LLM\_MODEL} และ \texttt{LLM\_ANALYSIS\_MODEL} โดยไม่ต้องแก้โค้ด คณะผู้จัดทำใช้ qwen3.8-27b เพียงโมเดลเดียวสำหรับทุกงาน ดังสรุปในตารางที่~\ref{tab:model-tasks} ระบบเปิดขั้นการคิด (reasoning) ของโมเดลไว้เป็นค่าเริ่มต้นเพื่อแสดงความคิดของโมเดลใน generation trace
+  ระบบเรียกโมเดลผ่าน CPE AI Gateway ของภาควิชา ซึ่งให้บริการ API แบบเดียวกับ OpenAI จึงเปลี่ยนโมเดลได้ด้วยการตั้งค่า \texttt{LLM\_MODEL} โดยไม่ต้องแก้โค้ด คณะผู้จัดทำใช้ qwen3.8-27b เพียงโมเดลเดียวสำหรับทุกงาน ดังสรุปในตารางที่~\ref{tab:model-tasks} และใช้ระบบเปิดขั้นการคิด (reasoning) ของโมเดลไว้เป็นค่าเริ่มต้นเพื่อแสดงความคิดของโมเดลใน generation trace ส่วนการปรับแก้ UI ที่มีอยู่แล้วตั้งค่าแยกได้ด้วย \texttt{LLM\_REFINE\_DISABLE\_THINKING} และ \texttt{LLM\_REFINE\_REASONING\_EFFORT} เพื่อปิดขั้นการคิดหรือลดระดับการคิดเฉพาะการแก้ไขเล็กน้อย ซึ่งทำให้ตอบได้เร็วขึ้นและไม่ใช้ token จนเขียน HTML ไม่ครบ
 }
 \begingroup
 \small
@@ -26,37 +27,37 @@
   \hline
   \textbf{งาน} & \textbf{โมเดล} & \textbf{เหตุผล} \\ \hline
   \endhead
-  สร้างและปรับแก้ UI (HTML) & qwen3.8-27b & คะแนนงานเขียนโค้ดสูงกว่า muse-glimmer-30b (ตารางที่~\ref{tab:model-choice}) และเรียกซ้ำได้โดยไม่มีค่าใช้จ่ายเมื่อ UI ไม่ผ่านการตรวจ \\ \hline
+  สร้างและปรับแก้ UI (HTML) & qwen3.8-27b & คะแนนงานเขียนโค้ดสูง (ตารางที่~\ref{tab:model-choice}) และเรียกซ้ำได้โดยไม่มีค่าใช้จ่ายเมื่อ UI ไม่ผ่านการตรวจ \\ \hline
   ร่าง structured prompt, user story และ persona ของผู้ใช้เป้าหมาย & qwen3.8-27b & ต้องการผลลัพธ์เป็น JSON ตาม schema ที่ระบบนำไปใช้ต่อได้ทันที \\ \hline
   วิเคราะห์ข้อเสนอแนะ และสังเคราะห์ Persona Artifact (ภาคการศึกษาที่ 2) & qwen3.8-27b & context window ยาว จึงส่งข้อเสนอแนะของผู้เข้าร่วมทดสอบหลายคนในคำขอเดียวได้~\cite{qwentheam2026qwen38} \\ \hline
 \end{xltabular}
 \endgroup
 \thaijustify{
-  ในช่วงเสนอโครงงาน คณะผู้จัดทำวางแผนแบ่งงานให้สองโมเดล คือ muse-glimmer-30b สำหรับสร้าง UI และ qwen3.8-27b สำหรับงานอื่น แต่เมื่อเปรียบเทียบผลการทดสอบของทั้งสองโมเดล (ตารางที่~\ref{tab:model-choice}) qwen3.8-27b ได้คะแนนสูงกว่าในทุก benchmark ที่วัดร่วมกัน รวมถึงงานเขียนโค้ด ซึ่งใกล้เคียงกับการสร้าง UI เป็น HTML และมี context window ยาวกว่า จึงส่งข้อเสนอแนะจากผู้เข้าร่วมทดสอบหลายคนเข้าไปวิเคราะห์ในคำขอเดียวได้ ข้อด้อยคือจำนวน token สูงสุดของผลลัพธ์ต่อคำขอน้อยกว่า แต่ระบบสร้าง HTML ทีละ variant และจำกัดผลลัพธ์ไว้ที่ 16,000 tokens ต่อคำขอ ซึ่งยังอยู่ในขีดจำกัดของ qwen3.8-27b
+  คณะผู้จัดทำเลือก qwen3.8-27b เนื่องจากได้คะแนนสูงในงานเขียนโค้ด (ตารางที่~\ref{tab:model-choice}) ซึ่งใกล้เคียงกับการสร้าง UI เป็น HTML และมี context window ยาวถึง 262K tokens จึงส่งข้อเสนอแนะจากผู้เข้าร่วมทดสอบหลายคนเข้าไปวิเคราะห์ในคำขอเดียวได้ ข้อจำกัดคือผลลัพธ์ต่อคำขอได้สูงสุดประมาณ 33K tokens แต่ระบบสร้าง HTML ทีละ variant และจำกัดผลลัพธ์ไว้ที่ 16,000 tokens ต่อคำขอ ซึ่งยังอยู่ในขีดจำกัดของ qwen3.8-27b
 }
 \begin{table}[H]
   \centering
-  \caption{เปรียบเทียบ qwen3.8-27b กับ muse-glimmer-30b~\cite{opencode2026qwenmuse}}
+  \caption{คุณสมบัติและผลการทดสอบของ qwen3.8-27b~\cite{opencode2026qwen38}}
   \label{tab:model-choice}
-  \begin{tabular}{|l|c|c|}
+  \begin{tabular}{|l|c|}
     \hline
-    \textbf{รายการ} & \textbf{qwen3.8-27b} & \textbf{muse-glimmer-30b} \\ \hline
-    SWE-bench Pro (งานแก้โค้ด) & \textbf{61.7} & 51.2 \\ \hline
-    Terminal-Bench (งานบน terminal) & \textbf{73.0} & 51.7 \\ \hline
-    OSWorld-Verified (งานใช้คอมพิวเตอร์) & \textbf{84.3} & 65.9 \\ \hline
-    GPQA Diamond (การให้เหตุผล) & \textbf{89.2} & 83.5 \\ \hline
-    Context window (tokens) & \textbf{262K} & 131K \\ \hline
-    ผลลัพธ์สูงสุดต่อคำขอ (tokens) & 33K & \textbf{131K} \\ \hline
-    ข้อมูลนำเข้า & ข้อความ ภาพ วิดีโอ & ข้อความ ภาพ \\ \hline
+    \textbf{รายการ} & \textbf{qwen3.8-27b} \\ \hline
+    SWE-bench Pro (งานแก้โค้ด) & 61.7 \\ \hline
+    Terminal-Bench (งานบน terminal) & 73.0 \\ \hline
+    OSWorld-Verified (งานใช้คอมพิวเตอร์) & 84.3 \\ \hline
+    GPQA Diamond (การให้เหตุผล) & 89.2 \\ \hline
+    Context window (tokens) & 262K \\ \hline
+    ผลลัพธ์สูงสุดต่อคำขอ (tokens) & 33K \\ \hline
+    ข้อมูลนำเข้า & ข้อความ ภาพ วิดีโอ \\ \hline
   \end{tabular}
 \end{table}
 \thaijustify{
-  นอกจากนี้ ภาควิชาเปิดให้ใช้โมเดลผ่าน gateway โดยไม่มีค่าใช้จ่าย ราคาต่อ token จึงไม่ใช่ปัจจัยในการเลือก และไม่ต้องส่งข้อเสนอแนะของผู้เข้าร่วมทดสอบไปยังผู้ให้บริการภายนอก การใช้โมเดลเดียวยังทำให้ปรับ prompt และทดสอบระบบได้ง่ายกว่าการดูแลสองโมเดล ทั้งนี้ คะแนนในตารางเป็นตัวเลขที่ผู้พัฒนาโมเดลรายงานเอง ในภาคการศึกษาที่ 2 คณะผู้จัดทำจะวัดคุณภาพผลลัพธ์ของ qwen3.8-27b กับงานของโครงงานเองด้วยชุดข้อมูลประเมิน โดยใช้ตัวชี้วัดที่ระบบเก็บได้ ได้แก่ สัดส่วนของ variant ที่ผ่านการตรวจอัตโนมัติตั้งแต่ครั้งแรก จำนวนรอบที่โมเดลต้องแก้ไข และคะแนนที่นักออกแบบให้กับ UI ที่สร้าง
+  นอกจากนี้ ภาควิชาเปิดให้ใช้โมเดลผ่าน gateway โดยไม่มีค่าใช้จ่าย ราคาต่อ token จึงไม่ใช่ปัจจัยในการเลือก และไม่ต้องส่งข้อเสนอแนะของผู้เข้าร่วมทดสอบไปยังผู้ให้บริการภายนอก การใช้โมเดลเดียวยังทำให้ปรับ prompt และทดสอบระบบได้ง่าย ทั้งนี้ คะแนนในตารางเป็นตัวเลขที่ผู้พัฒนาโมเดลรายงานเอง ในภาคการศึกษาที่ 2 คณะผู้จัดทำจะวัดคุณภาพผลลัพธ์ของ qwen3.8-27b กับงานของโครงงานเองด้วยชุดข้อมูลประเมิน โดยใช้ตัวชี้วัดที่ระบบเก็บได้ ได้แก่ สัดส่วนของ variant ที่ผ่านการตรวจอัตโนมัติตั้งแต่ครั้งแรก จำนวนรอบที่โมเดลต้องแก้ไข และคะแนนที่นักออกแบบให้กับ UI ที่สร้าง
 }
 
 \subsection{การร่าง Structured Prompt}
 \thaijustify{
-  เมื่อนักออกแบบเลือก user story ระบบรวม design intent, persona ของผู้ใช้เป้าหมาย และ user story เป็น context แล้วให้โมเดลร่าง structured prompt งานนี้รันเป็น background job บน BullMQ หน้าจอจึงกลับมาเชื่อมต่อกับงานเดิมผ่าน SSE ได้หากผู้ใช้ออกจากหน้าแล้วกลับมา ระบบแสดงจำนวน token ระหว่างร่าง และไม่บันทึกความคิดดิบของโมเดลลงฐานข้อมูล (รูปที่~\ref{fig:screen-prompt-drafting})
+  เมื่อนักออกแบบเลือก user story ระบบรวม design intent, persona ของผู้ใช้เป้าหมาย และ user story เป็น context แล้วให้โมเดลร่าง structured prompt งานนี้รันเป็น background job บน BullMQ หน้าจอจึงกลับมาเชื่อมต่อกับงานเดิมผ่าน SSE ได้หากผู้ใช้ออกจากหน้าแล้วกลับมา ระบบแสดงจำนวน token ระหว่างร่าง และไม่บันทึกความคิดดิบของโมเดลลงฐานข้อมูล นักออกแบบหยุดการร่างได้ และหากงานไม่มีความคืบหน้าเกินสองนาที หน้าจอจะแจ้งว่าโมเดลอาจไม่ว่างหรือค้าง พร้อมให้หยุดแล้วสั่งร่างใหม่ และหากงานในคิวหายไประหว่างทาง ระบบบันทึกการร่างนั้นว่าล้มเหลวแทนการรอไม่สิ้นสุด (รูปที่~\ref{fig:screen-prompt-drafting})
 }
 \begin{figure}[!htb]
   \centering
@@ -67,23 +68,23 @@
 
 \subsection{การสร้าง UI Variant พร้อมการตรวจและแก้ไขอัตโนมัติ}
 \thaijustify{
-  การสร้าง UI เป็นไปตามขั้นตอนในรูปที่~\ref{fig:generation-pipeline} หากนักออกแบบยังไม่ได้เลือก persona ของผู้ใช้เป้าหมาย ระบบให้ AI ร่าง persona จาก prompt ก่อน จากนั้นสร้างหน้าจอแบบ high-fidelity เป็น HTML ทีละ variant ค่าเริ่มต้นคือสอง variant (A และ B) สำหรับ comparative usability testing HTML ที่ได้จะถูก sanitize และตรวจโครงสร้าง การใช้ component ของ UI kit สีแบรนด์ การรองรับอุปกรณ์ และการเข้าถึงตามมาตรฐานใน design intent หากไม่ผ่าน ระบบส่งปัญหาที่พบกลับให้โมเดลแก้ได้สูงสุดสองครั้ง และหากยังไม่ผ่านจะเริ่มสร้าง variant นั้นใหม่อีกหนึ่งครั้งโดยแจ้งโมเดลว่าครั้งก่อนผิดพลาดตรงไหน
+  การสร้าง UI เป็นไปตามขั้นตอนในรูปที่~\ref{fig:generation-pipeline} หากนักออกแบบยังไม่ได้เลือก persona ของผู้ใช้เป้าหมาย ระบบให้ Generative AI ร่าง persona จาก prompt ก่อน จากนั้นสร้างหน้าจอแบบ high-fidelity เป็น HTML ทีละ variant ค่าเริ่มต้นคือสอง variant (A และ B) สำหรับ comparative usability testing HTML ที่ได้จะถูก sanitize และตรวจโครงสร้าง การใช้ component ของ UI kit สีแบรนด์ การรองรับอุปกรณ์ และการเข้าถึงตามมาตรฐานใน design intent หากไม่ผ่าน ระบบส่งปัญหาที่พบกลับให้โมเดลแก้ได้สูงสุดสองครั้ง และหากยังไม่ผ่านจะเริ่มสร้าง variant นั้นใหม่อีกหนึ่งครั้งโดยแจ้งโมเดลว่าครั้งก่อนผิดพลาดตรงไหน ทุกครั้งที่ลองสร้างถูกเก็บพร้อมเวลาเริ่ม เวลาสิ้นสุด และสาเหตุที่หยุด stylesheet ของ UI kit ถูกวางไว้ก่อน CSS ของหน้าจอ การปรับรูปแบบ component ที่นักออกแบบขอจึงไม่ถูก UI kit ทับ และระบบรายงานว่า component ใดของ UI kit ถูกปรับรูปแบบไปจากเดิม หน้าจอที่ได้เป็น prototype ที่โต้ตอบได้ ซึ่งรันใน iframe แบบ sandbox ที่อนุญาต script แต่ไม่ให้เข้าถึง origin ของแพลตฟอร์ม
 }
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=0.78\linewidth]{figures/ch3-methodology/generation-pipeline.pdf}
-  \caption{ขั้นตอนการสร้าง UI variant ด้วย AI}
+  \caption{ขั้นตอนการสร้าง UI variant ด้วย Generative AI}
   \label{fig:generation-pipeline}
 \end{figure}
 
 \subsection{Generation Trace}
 \thaijustify{
-  ระหว่างสร้าง UI หน้าจอแสดงความคิดของโมเดลและสถานะของแต่ละขั้นแบบ real-time ผ่าน SSE พร้อมเวลาที่ใช้จริงและผลการตรวจจริงของแต่ละ variant รอบการแก้ไขภายในจะไม่แสดงให้ผู้ใช้เห็น เพื่อให้ trace อ่านง่าย และหาก backend เริ่มสร้าง variant ใหม่ trace จะติดตามงานใหม่ต่อโดยอัตโนมัติ (รูปที่~\ref{fig:screen-generate-trace})
+  เมื่อนักออกแบบอนุมัติ prompt ระบบเปิดหน้า refine ทันที และแสดงการสร้าง UI ในแชตของหน้านั้นทีละ variant (Generating Variant A แล้วจึง B) แต่ละ variant มีตัวจับเวลาของตัวเองและเวลารวม ซึ่งตรงกันทุกเบราว์เซอร์และหลังโหลดหน้าใหม่ เพราะอิงเวลาของ server ระหว่างสร้าง หน้าตัวอย่างแสดง generation trace ของ variant นั้นแทน ได้แก่ ความคิดของโมเดล การสร้าง HTML การตรวจ และการแก้ไข แบบ real-time ผ่าน SSE และล็อกตัวเลือกเวอร์ชัน อุปกรณ์ และ variant ไว้จนกว่าจะเสร็จ (รูปที่~\ref{fig:screen-generate-trace}) ระบบบันทึกแต่ละ variant ทันทีที่ผ่านการตรวจ หากต้องลองใหม่หรือเริ่มสร้างใหม่ แต่ละครั้งแสดงเป็นข้อความแยกพร้อมเหตุผลที่ครั้งก่อนหยุด และนักออกแบบยกเลิกงานได้จากแชต นอกจากนี้ผู้ดูแลแพลตฟอร์ม (platform admin) ดูงาน Generative AI ทั้งหมดในระบบพร้อมเวลาที่ใช้ และสั่งหยุดงานที่ค้างได้จากหน้า LLM jobs
 }
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=0.75\linewidth]{figures/ch3-methodology/screens/generate-trace-crop.png}
-  \caption{Generation trace ระหว่างสร้าง variant A และ B}
+  \includegraphics[width=0.75\linewidth]{figures/ch3-methodology/screens/build-trace-2-crop.png}
+  \caption{หน้า refine ระหว่างสร้าง variant: แชตแสดงความคืบหน้าของแต่ละ variant และหน้าตัวอย่างแสดง generation trace}
   \label{fig:screen-generate-trace}
 \end{figure}
 
