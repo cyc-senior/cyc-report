@@ -152,10 +152,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          for dir in *-pdf; do
-            r=${dir%-pdf}
-            pdf="$dir/$r.pdf"
-            [ -f "$pdf" ] || { echo "::warning::$r did not build, its release is left as it was"; continue; }
+          # download-artifact v5+ unpacks a single artifact straight into the folder and several into
+          # <name>/ folders, so look for the PDFs wherever they landed.
+          pdfs=$(find . -name '*.pdf' -not -path './figures/*')
+          [ -n "$pdfs" ] || { echo "::warning::no report PDF was built, releases are left as they were"; exit 0; }
+          for pdf in $pdfs; do
+            r=$(basename "$pdf" .pdf)
             tag="$r-latest"
             gh release delete "$tag" --cleanup-tag --yes 2>/dev/null || true
             latest=false; [ "$r" = "$CURRENT_REPORT" ] && latest=true
