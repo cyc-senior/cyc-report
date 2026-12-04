@@ -27,12 +27,12 @@
     \textbf{ส่วนของระบบ} & \textbf{เทคโนโลยี} & \textbf{หน้าที่} \\ \hline
     Frontend & Next.js 16, React 19, TypeScript & หน้าจอของผู้ใช้ทุกบทบาท \\ \hline
     UI library & shadcn/ui (Radix UI), Tailwind CSS, Hugeicons & component และไอคอนตาม design system ของแพลตฟอร์ม \\ \hline
-    Backend & NestJS 11, TypeScript & REST API, การยืนยันตัวตน, การควบคุมสิทธิ์ และงาน AI \\ \hline
+    Backend & NestJS 11, TypeScript & REST API, การยืนยันตัวตน, การควบคุมสิทธิ์ และงาน Generative AI \\ \hline
     ฐานข้อมูล & PostgreSQL 17, Prisma 7 & จัดเก็บข้อมูลทั้งหมด และจัดการ migration ของ schema \\ \hline
     Cache และคิวงาน & Redis 7, BullMQ & cache ของ response และคิวงานที่ใช้เวลานาน เช่น การสร้าง UI \\ \hline
     การสื่อสารแบบ real-time & Server-Sent Events (SSE) & ส่งความคืบหน้าและความคิดของโมเดลระหว่างประมวลผลไปยังหน้าจอ \\ \hline
     การยืนยันตัวตน & Passport (Google OAuth 2.0), JWT & เข้าสู่ระบบและออก access token กับ refresh token \\ \hline
-    บริการ AI & CPE AI Gateway (API แบบเดียวกับ OpenAI) & qwen3.8-27b สร้าง UI ร่าง structured prompt, user story และ persona ของผู้ใช้เป้าหมาย และวิเคราะห์ข้อเสนอแนะ (ตารางที่~\ref{tab:model-tasks}) \\ \hline
+    บริการ Generative AI & CPE AI Gateway (API แบบเดียวกับ OpenAI) & qwen3.8-27b สร้าง UI ร่าง structured prompt, user story และ persona ของผู้ใช้เป้าหมาย และวิเคราะห์ข้อเสนอแนะ (ตารางที่~\ref{tab:model-tasks}) \\ \hline
     เอกสาร API & Swagger (OpenAPI) & เอกสารและเครื่องมือทดลองเรียก API \\ \hline
     การทดสอบ & Jest & unit test และ end-to-end test ของ backend \\ \hline
     CI & GitHub Actions & ตรวจชื่อ pull request, lint และ build ทุก pull request \\ \hline

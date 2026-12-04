@@ -16,7 +16,7 @@
     \item \textbf{Data model}\\*
       ออกแบบ schema ของฐานข้อมูลครอบคลุมทุก milestone ตั้งแต่ผู้ใช้จนถึงรายงาน (หัวข้อ~\ref{sec:er-diagram}) และจัดการการเปลี่ยนแปลงด้วย migration โดยกำหนดให้ migration ที่ merge แล้วแก้ไขไม่ได้ เพื่อให้ฐานข้อมูลของทุกคนตรงกัน
     \item \textbf{Design system}\\*
-      ใช้ shadcn/ui เป็นพื้นฐานของหน้าจอแพลตฟอร์มและเตรียม UI kit สองชุด คือ shadcn/ui และ MUI ให้ AI ใช้สร้างหน้าจอตามที่นักออกแบบเลือก
+      ใช้ shadcn/ui เป็นพื้นฐานของหน้าจอแพลตฟอร์มและเตรียม UI kit สองชุด คือ shadcn/ui และ MUI ให้ Generative AI ใช้สร้างหน้าจอตามที่นักออกแบบเลือก
     \item \textbf{PDPA}\\*
       ออกแบบการเก็บความยินยอมของผู้เข้าร่วมทดสอบพร้อมเวอร์ชันของข้อความ เพื่อใช้ใน M4
     \item \textbf{CI}\\*
@@ -54,7 +54,7 @@
   \label{fig:screen-project-new}
 \end{figure}
 \thaijustify{
-  ความต้องการทางการออกแบบของโปรเจกต์ประกอบด้วยเป้าหมายของการออกแบบ design system ที่เลือก (shadcn/ui หรือ MUI) มาตรฐานการเข้าถึง (ค่าเริ่มต้น WCAG 2.1 AA) แนวทางการออกแบบ สีแบรนด์ที่กำหนดเองได้ CI และ tone of voice (รูปที่~\ref{fig:screen-design-intent}) ทุกครั้งที่แก้ไข ระบบจะเพิ่มเลขเวอร์ชันของความต้องการทางการออกแบบ และงานสร้าง UI แต่ละครั้งเก็บสำเนาของฉบับที่ใช้ไว้ ทำให้ความต้องการทางการออกแบบเป็น context ที่ AI นำไปใช้ซ้ำได้ และตรวจสอบย้อนหลังได้ว่า UI แต่ละชุดสร้างจากความต้องการทางการออกแบบฉบับใด
+  ความต้องการทางการออกแบบของโปรเจกต์ประกอบด้วยเป้าหมายของการออกแบบ design system ที่เลือก (shadcn/ui หรือ MUI) มาตรฐานการเข้าถึง (ค่าเริ่มต้น WCAG 2.1 AA) แนวทางการออกแบบ สีแบรนด์ที่กำหนดเองได้ CI และ tone of voice (รูปที่~\ref{fig:screen-design-intent}) ทุกครั้งที่แก้ไข ระบบจะเพิ่มเลขเวอร์ชันของความต้องการทางการออกแบบ และงานสร้าง UI แต่ละครั้งเก็บสำเนาของฉบับที่ใช้ไว้ ทำให้ความต้องการทางการออกแบบเป็น context ที่ Generative AI นำไปใช้ซ้ำได้ และตรวจสอบย้อนหลังได้ว่า UI แต่ละชุดสร้างจากความต้องการทางการออกแบบฉบับใด
 }
 \begin{figure}[H]
   \centering
@@ -83,12 +83,12 @@
   \label{fig:screen-story}
 \end{figure}
 \thaijustify{
-  จากนั้น AI ร่าง structured prompt จาก design intent, persona และ user story เป็นงานเบื้องหลังในคิว BullMQ และส่งความคิดของโมเดลพร้อมจำนวน token มาแสดงแบบ real-time ผ่าน SSE ซึ่งกลับมาติดตามต่อได้หากออกจากหน้าไปก่อน นักออกแบบหยุดการร่างได้ เลือก persona ของผู้ใช้เป้าหมาย ตรวจ และแก้ prompt ก่อนสั่งสร้าง UI (รูปที่~\ref{fig:screen-prompt})
+  จากนั้น Generative AI ร่าง structured prompt จาก design intent, persona และ user story เป็นงานเบื้องหลังในคิว BullMQ และส่งความคิดของโมเดลพร้อมจำนวน token มาแสดงแบบ real-time ผ่าน SSE ซึ่งกลับมาติดตามต่อได้หากออกจากหน้าไปก่อน นักออกแบบหยุดการร่างได้ เลือก persona ของผู้ใช้เป้าหมาย ตรวจ และแก้ prompt ก่อนสั่งสร้าง UI (รูปที่~\ref{fig:screen-prompt})
 }
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\linewidth]{figures/ch3-methodology/screens/prompt-crop.png}
-  \caption{หน้าจอตรวจ structured prompt ที่ AI ร่างก่อนสั่งสร้าง variant A และ B}
+  \caption{หน้าจอตรวจ structured prompt ที่ Generative AI ร่างก่อนสั่งสร้าง variant A และ B}
   \label{fig:screen-prompt}
 \end{figure}
 \thaijustify{
@@ -101,7 +101,7 @@
   \centering
   \subfloat[Variant A: single-page direct flow]{\includegraphics[width=0.49\linewidth]{figures/ch3-methodology/screens/refine-us4.png}}\hfill
   \subfloat[Variant B: staged guided flow]{\includegraphics[width=0.49\linewidth]{figures/ch3-methodology/screens/refine-us4-b.png}}
-  \caption{หน้าจอปรับแก้ variant ผ่านแชต (ซ้าย) พร้อมหน้าตัวอย่าง (ขวา) ของ two-alternative UI ที่ AI สร้างจาก user story เดียวกัน}
+  \caption{หน้าจอปรับแก้ variant ผ่านแชต (ซ้าย) พร้อมหน้าตัวอย่าง (ขวา) ของ two-alternative UI ที่ Generative AI สร้างจาก user story เดียวกัน}
   \label{fig:screen-refine}
 \end{figure}
 
@@ -133,17 +133,17 @@
   \texttt{/workspaces} & จัดการ workspace, สมาชิก, คำเชิญ และรูปประจำ workspace \\ \hline
   \texttt{/projects}, \texttt{/projects/:id/members} & จัดการโปรเจกต์และสมาชิกในโปรเจกต์ \\ \hline
   \texttt{/projects/:id/design-intent}, \texttt{personas}, \texttt{user-stories} & ความต้องการทางการออกแบบ, persona และ user story \\ \hline
-  \texttt{/projects/:id/story-generations} & ให้ AI ร่าง user story (มี SSE) \\ \hline
+  \texttt{/projects/:id/story-generations} & ให้ Generative AI ร่าง user story (มี SSE) \\ \hline
   \texttt{/projects/:id/rounds} & รอบการออกแบบ, การร่างและหยุดการร่าง prompt (งานในคิวพร้อม SSE) และการอนุมัติรอบ \\ \hline
   \texttt{/projects/:id/rounds/:id/generation-jobs} & สั่ง ติดตาม (SSE) และยกเลิกงานสร้าง UI \\ \hline
   \texttt{/projects/:id/variants} & ดู ปรับแก้ อนุมัติ และดูประวัติเวอร์ชันของ variant \\ \hline
   \texttt{/projects/:id/test-sessions} & เซสชันการทดสอบ ภารกิจ ผู้เข้าร่วม และผลการทดสอบ \\ \hline
   \texttt{/testing} & API ของผู้เข้าร่วมทดสอบ: เข้าร่วม, ให้ความยินยอม, ทำภารกิจ, ส่งพฤติกรรมและข้อเสนอแนะ \\ \hline
-  \texttt{/projects/:id/analyses}, \texttt{themes} & วิเคราะห์ข้อเสนอแนะด้วย AI และจัดการประเด็น \\ \hline
+  \texttt{/projects/:id/analyses}, \texttt{themes} & วิเคราะห์ข้อเสนอแนะด้วย Generative AI และจัดการประเด็น \\ \hline
   \texttt{/projects/:id/rounds/:id/iterate}, \texttt{decisions} & เริ่มรอบถัดไปจากประเด็นที่เลือก และประวัติการตัดสินใจ \\ \hline
   \texttt{/projects/:id/shared-rounds}, \texttt{handoff}, \texttt{status}, \texttt{reports} & มุมมองและรายงานของ Client, Developer และ Project Manager \\ \hline
   \texttt{/projects/:id/audit-logs}, \texttt{/health} & บันทึกกิจกรรม และตรวจสถานะระบบ \\ \hline
-  \texttt{/admin/llm-jobs} & ผู้ดูแลแพลตฟอร์มดูงาน AI ทั้งระบบพร้อมเวลาที่ใช้ และสั่งหยุดงาน \\ \hline
+  \texttt{/admin/llm-jobs} & ผู้ดูแลแพลตฟอร์มดูงานของ Generative AI ทั้งหมดในระบบพร้อมเวลาที่ใช้ทำงาน และสั่งหยุดงาน \\ \hline
 \end{xltabular}
 \endgroup
 \thaijustify{
